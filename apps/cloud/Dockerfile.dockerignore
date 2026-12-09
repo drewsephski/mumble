@@ -1,0 +1,9 @@
+# Only what the Dockerfile copies. Keeps .env files out of the build.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!patches
+!apps/cloud/package.json
+!apps/cloud/src
+!apps/cloud/public
