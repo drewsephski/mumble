@@ -1,0 +1,139 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1750751926568,
+      "tag": "0000_worried_black_bird",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1757443963743,
+      "tag": "0001_short_betty_ross",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1757500655155,
+      "tag": "0002_cheerful_betty_brant",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1774266872355,
+      "tag": "0003_faithful_donald_blake",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1774744286877,
+      "tag": "0004_simple_chronomancer",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1779621178923,
+      "tag": "0005_neat_emma_frost",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1779888372909,
+      "tag": "0006_bright_kate_bishop",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1784879862020,
+      "tag": "0007_odd_mastermind",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1786467605745,
+      "tag": "0008_cold_morbius",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1788050905918,
+      "tag": "0009_known_robbie_robertson",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1788126291783,
+      "tag": "0010_foamy_dreadnoughts",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1788643418674,
+      "tag": "0011_notes_ids",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1788643418675,
+      "tag": "0012_settings_ids",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1788757069089,
+      "tag": "0013_notes_markdown",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1788757069090,
+      "tag": "0014_notes_sync",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1789197667388,
+      "tag": "0015_activity_pending",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1789369680705,
+      "tag": "0016_dictation_stats_cache",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1789709766914,
+      "tag": "0017_notes_auto_adoption",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1792643663064,
+      "tag": "0018_vocabulary_source",
+      "breakpoints": true
+    }
+  ]
+}

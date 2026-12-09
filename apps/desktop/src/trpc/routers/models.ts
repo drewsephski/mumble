@@ -1,0 +1,538 @@
+import { observable } from "@trpc/server/observable";
+import { z } from "zod";
+import { createRouter, procedure } from "../trpc";
+import type { Context } from "../context";
+import {
+  findAvailableLanguageModel,
+  type AvailableLanguageModel,
+  type AvailableWhisperModel,
+  type DownloadProgress,
+} from "../../constants/models";
+import type { AppSettingsData, Model } from "../../db/schema";
+import type { ValidationResult } from "../../types/providers";
+import { isLocalModelSupported } from "../../utils/os-version";
+import {
+  REMOTE_PROVIDERS,
+  type RemoteProvider,
+} from "../../constants/remote-providers";
+
+type ProviderConfigKey = keyof NonNullable<
+  AppSettingsData["modelProvidersConfig"]
+>;
+
+const remoteProviderSchema = z.enum([
+  REMOTE_PROVIDERS.openRouter,
+  REMOTE_PROVIDERS.ollama,
+  REMOTE_PROVIDERS.openAICompatible,
+]);
+
+const syncedProviderModelSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  providerType: z.string(),
+  providerInstanceId: z.string(),
+  provider: z.string(),
+  size: z.string().optional().nullable(),
+  context: z.string().optional().nullable(),
+  description: z.string().optional().nullable(),
+  originalModel: z.unknown().optional().nullable(),
+});
+
+async function removeProviderEndpoint(
+  ctx: Context,
+  provider: RemoteProvider,
+  configKey: ProviderConfigKey,
+): Promise<true> {
+  const modelService = ctx.services.modelService;
+  if (!modelService) {
+    throw new Error("Model manager service not initialized");
+  }
+
+  await modelService.removeProviderModels(provider);
+
+  const settingsService = ctx.services.settingsService;
+  if (settingsService) {
+    const currentConfig = await settingsService.getModelProvidersConfig();
+    const updatedConfig = { ...currentConfig };
+    delete updatedConfig[configKey];
+    await settingsService.setModelProvidersConfig(updatedConfig);
+  }
+
+  return true;
+}
+
+export const modelsRouter = createRouter({
+  // Unified models fetching
+  getModels: procedure
+    .input(
+      z.object({
+        provider: z.string().optional(),
+        type: z.enum(["language", "embedding"]).optional(),
+      }),
+    )
+    .query(async ({ input, ctx }): Promise<Model[]> => {
+      const modelService = ctx.services.modelService;
+      if (!modelService) {
+        throw new Error("Model manager service not available");
+      }
+
+      // For language/embedding models (provider models)
+      let models = await modelService.getSyncedProviderModels();
+
+      // Filter by provider if specified
+      if (input.provider) {
+        models = models.filter((m) => m.provider === input.provider);
+      }
+
+      // Filter by type if specified
+      if (input.type) {
+        models = models.filter((m) => m.type === input.type);
+      }
+
+      return models;
+    }),
+
+  // Downloadable local language models (llama.cpp)
+  getAvailableLanguageModels: procedure.query(
+    async ({ ctx }): Promise<AvailableLanguageModel[]> => {
+      const modelService = ctx.services.modelService;
+      return modelService?.getAvailableLanguageModels() || [];
+    },
+  ),
+
+  // Legacy endpoints (kept for backward compatibility)
+  getAvailableModels: procedure.query(
+    async ({ ctx }): Promise<AvailableWhisperModel[]> => {
+      const modelService = ctx.services.modelService;
+      return modelService?.getAvailableModels() || [];
+    },
+  ),
+
+  getDownloadedModels: procedure.query(
+    async ({ ctx }): Promise<Record<string, Model>> => {
+      const modelService = ctx.services.modelService;
+      if (!modelService) {
+        throw new Error("Model manager service not available");
+      }
+      return await modelService.getDownloadedModels();
+    },
+  ),
+
+  // Check if model is downloaded
+  isModelDownloaded: procedure
+    .input(z.object({ modelId: z.string() }))
+    .query(async ({ input, ctx }) => {
+      const modelService = ctx.services.modelService;
+      return modelService
+        ? await modelService.isModelDownloaded(input.modelId)
+        : false;
+    }),
+
+  // Get download progress
+  getDownloadProgress: procedure
+    .input(z.object({ modelId: z.string() }))
+    .query(async ({ input, ctx }) => {
+      const modelService = ctx.services.modelService;
+      return modelService?.getDownloadProgress(input.modelId) || null;
+    }),
+
+  // Get active downloads
+  getActiveDownloads: procedure.query(
+    async ({ ctx }): Promise<DownloadProgress[]> => {
+      const modelService = ctx.services.modelService;
+      return modelService?.getActiveDownloads() || [];
+    },
+  ),
+
+  // Get models directory
+  getModelsDirectory: procedure.query(async ({ ctx }) => {
+    const modelService = ctx.services.modelService;
+    return modelService?.getModelsDirectory() || "";
+  }),
+
+  // Transcription model selection methods
+  isTranscriptionAvailable: procedure.query(async ({ ctx }) => {
+    const modelService = ctx.services.modelService;
+    return modelService ? await modelService.isAvailable() : false;
+  }),
+
+  // Whether local models (speech and language) can run on this OS.
+  // false on macOS < 15 (bindings are built for macOS 15+); true elsewhere.
+  isLocalModelSupported: procedure.query(
+    async (): Promise<boolean> => isLocalModelSupported(),
+  ),
+
+  getTranscriptionModels: procedure.query(async ({ ctx }) => {
+    const modelService = ctx.services.modelService;
+    return modelService
+      ? await modelService.getAvailableModelsForTranscription()
+      : [];
+  }),
+
+  getSelectedModel: procedure.query(async ({ ctx }) => {
+    const modelService = ctx.services.modelService;
+    return modelService ? await modelService.getSelectedModel() : null;
+  }),
+
+  // Mutations
+  downloadModel: procedure
+    .input(z.object({ modelId: z.string() }))
+    .mutation(async ({ input, ctx }) => {
+      const modelService = ctx.services.modelService;
+      if (!modelService) {
+        throw new Error("Model manager service not initialized");
+      }
+      return await modelService.downloadModel(input.modelId);
+    }),
+
+  cancelDownload: procedure
+    .input(z.object({ modelId: z.string() }))
+    .mutation(async ({ input, ctx }) => {
+      const modelService = ctx.services.modelService;
+      if (!modelService) {
+        throw new Error("Model manager service not initialized");
+      }
+      return modelService.cancelDownload(input.modelId);
+    }),
+
+  deleteModel: procedure
+    .input(z.object({ modelId: z.string() }))
+    .mutation(async ({ input, ctx }) => {
+      const modelService = ctx.services.modelService;
+      if (!modelService) {
+        throw new Error("Model manager service not initialized");
+      }
+      // The llama worker keeps the model file open (memory-mapped).
+      if (findAvailableLanguageModel(input.modelId)) {
+        await ctx.services.transcriptionService.releaseLocalLanguageModel();
+      }
+      return modelService.deleteModel(input.modelId);
+    }),
+
+  setSelectedModel: procedure
+    .input(z.object({ modelId: z.string().nullable() }))
+    .mutation(async ({ input, ctx }) => {
+      const modelService = ctx.services.modelService;
+      if (!modelService) {
+        throw new Error("Model manager service not initialized");
+      }
+      await modelService.setSelectedModel(input.modelId);
+
+      // Notify transcription service about model change (fire-and-forget to avoid blocking UI)
+      await ctx.services.transcriptionService.handleModelChange();
+
+      return true;
+    }),
+
+  // Provider validation endpoints
+  validateOpenRouterConnection: procedure
+    .input(z.object({ apiKey: z.string() }))
+    .mutation(async ({ input, ctx }): Promise<ValidationResult> => {
+      const modelService = ctx.services.modelService;
+      if (!modelService) {
+        throw new Error("Model manager service not initialized");
+      }
+      return await modelService.validateOpenRouterConnection(input.apiKey);
+    }),
+
+  validateOllamaConnection: procedure
+    .input(z.object({ url: z.string() }))
+    .mutation(async ({ input, ctx }): Promise<ValidationResult> => {
+      const modelService = ctx.services.modelService;
+      if (!modelService) {
+        throw new Error("Model manager service not initialized");
+      }
+      return await modelService.validateOllamaConnection(input.url);
+    }),
+
+  validateOpenAICompatibleConnection: procedure
+    .input(z.object({ baseURL: z.string().url(), apiKey: z.string() }))
+    .mutation(async ({ input, ctx }): Promise<ValidationResult> => {
+      const modelService = ctx.services.modelService;
+      if (!modelService) {
+        throw new Error("Model manager service not initialized");
+      }
+      return await modelService.validateOpenAICompatibleConnection(
+        input.baseURL,
+        input.apiKey,
+      );
+    }),
+
+  // Provider model fetching
+  fetchOpenRouterModels: procedure
+    .input(z.object({ apiKey: z.string() }))
+    .query(async ({ input, ctx }) => {
+      const modelService = ctx.services.modelService;
+      if (!modelService) {
+        throw new Error("Model manager service not initialized");
+      }
+      return await modelService.fetchOpenRouterModels(input.apiKey);
+    }),
+
+  fetchOllamaModels: procedure
+    .input(z.object({ url: z.string() }))
+    .query(async ({ input, ctx }) => {
+      const modelService = ctx.services.modelService;
+      if (!modelService) {
+        throw new Error("Model manager service not initialized");
+      }
+      return await modelService.fetchOllamaModels(input.url);
+    }),
+
+  fetchOpenAICompatibleModels: procedure
+    .input(z.object({ baseURL: z.string().url(), apiKey: z.string() }))
+    .query(async ({ input, ctx }) => {
+      const modelService = ctx.services.modelService;
+      if (!modelService) {
+        throw new Error("Model manager service not initialized");
+      }
+      return await modelService.fetchOpenAICompatibleModels(
+        input.baseURL,
+        input.apiKey,
+      );
+    }),
+
+  // Provider model database sync
+  getSyncedProviderModels: procedure.query(
+    async ({ ctx }): Promise<Model[]> => {
+      const modelService = ctx.services.modelService;
+      if (!modelService) {
+        throw new Error("Model manager service not initialized");
+      }
+      return await modelService.getSyncedProviderModels();
+    },
+  ),
+
+  syncProviderModelsToDatabase: procedure
+    .input(
+      z.object({
+        provider: remoteProviderSchema,
+        models: z.array(syncedProviderModelSchema),
+      }),
+    )
+    .mutation(async ({ input, ctx }) => {
+      const modelService = ctx.services.modelService;
+      if (!modelService) {
+        throw new Error("Model manager service not initialized");
+      }
+      await modelService.syncProviderModelsToDatabase(
+        input.provider,
+        input.models,
+      );
+      return true;
+    }),
+
+  getDefaultEmbeddingModel: procedure.query(async ({ ctx }) => {
+    const modelService = ctx.services.modelService;
+    if (!modelService) {
+      throw new Error("Model manager service not initialized");
+    }
+    return await modelService.getDefaultEmbeddingModel();
+  }),
+
+  setDefaultEmbeddingModel: procedure
+    .input(z.object({ modelId: z.string().nullable() }))
+    .mutation(async ({ input, ctx }) => {
+      const modelService = ctx.services.modelService;
+      if (!modelService) {
+        throw new Error("Model manager service not initialized");
+      }
+      await modelService.setDefaultEmbeddingModel(input.modelId);
+      return true;
+    }),
+
+  // Remove provider model
+  removeProviderModel: procedure
+    .input(z.object({ modelId: z.string() }))
+    .mutation(async ({ input, ctx }) => {
+      const modelService = ctx.services.modelService;
+      if (!modelService) {
+        throw new Error("Model manager service not initialized");
+      }
+      await modelService.removeProviderModel(input.modelId);
+      return true;
+    }),
+
+  // Remove provider endpoints
+  removeOpenRouterProvider: procedure.mutation(({ ctx }) =>
+    removeProviderEndpoint(ctx, REMOTE_PROVIDERS.openRouter, "openRouter"),
+  ),
+
+  removeOllamaProvider: procedure.mutation(({ ctx }) =>
+    removeProviderEndpoint(ctx, REMOTE_PROVIDERS.ollama, "ollama"),
+  ),
+
+  removeOpenAICompatibleProvider: procedure.mutation(({ ctx }) =>
+    removeProviderEndpoint(
+      ctx,
+      REMOTE_PROVIDERS.openAICompatible,
+      "openAICompatible",
+    ),
+  ),
+
+  // Subscriptions using Observables
+  // Using Observable instead of async generator due to Symbol.asyncDispose conflict
+  // Modern Node.js (20+) adds Symbol.asyncDispose to async generators natively,
+  // which conflicts with electron-trpc's attempt to add the same symbol.
+  // While Observables are deprecated in tRPC, they work without this conflict.
+  // TODO: Remove this workaround when electron-trpc is updated to handle native Symbol.asyncDispose
+  // eslint-disable-next-line deprecation/deprecation
+  onDownloadProgress: procedure.subscription(({ ctx }) => {
+    return observable<{ modelId: string; progress: DownloadProgress }>(
+      (emit) => {
+        const modelService = ctx.services.modelService;
+        if (!modelService) {
+          throw new Error("Model manager service not initialized");
+        }
+
+        const handleDownloadProgress = (
+          modelId: string,
+          progress: DownloadProgress,
+        ) => {
+          emit.next({ modelId, progress });
+        };
+
+        modelService.on("download-progress", handleDownloadProgress);
+
+        // Cleanup function
+        return () => {
+          modelService?.off("download-progress", handleDownloadProgress);
+        };
+      },
+    );
+  }),
+
+  // Using Observable instead of async generator due to Symbol.asyncDispose conflict
+  // eslint-disable-next-line deprecation/deprecation
+  onDownloadComplete: procedure.subscription(({ ctx }) => {
+    return observable<{
+      modelId: string;
+      downloadedModel: Model;
+    }>((emit) => {
+      const modelService = ctx.services.modelService;
+      if (!modelService) {
+        throw new Error("Model manager service not initialized");
+      }
+
+      const handleDownloadComplete = (
+        modelId: string,
+        downloadedModel: Model,
+      ) => {
+        emit.next({ modelId, downloadedModel });
+      };
+
+      modelService.on("download-complete", handleDownloadComplete);
+
+      // Cleanup function
+      return () => {
+        modelService?.off("download-complete", handleDownloadComplete);
+      };
+    });
+  }),
+
+  // Using Observable instead of async generator due to Symbol.asyncDispose conflict
+  // eslint-disable-next-line deprecation/deprecation
+  onDownloadError: procedure.subscription(({ ctx }) => {
+    return observable<{ modelId: string; error: string }>((emit) => {
+      const modelService = ctx.services.modelService;
+      if (!modelService) {
+        throw new Error("Model manager service not initialized");
+      }
+
+      const handleDownloadError = (modelId: string, error: Error) => {
+        emit.next({ modelId, error: error.message });
+      };
+
+      modelService.on("download-error", handleDownloadError);
+
+      // Cleanup function
+      return () => {
+        modelService?.off("download-error", handleDownloadError);
+      };
+    });
+  }),
+
+  // Using Observable instead of async generator due to Symbol.asyncDispose conflict
+  // eslint-disable-next-line deprecation/deprecation
+  onDownloadCancelled: procedure.subscription(({ ctx }) => {
+    return observable<{ modelId: string }>((emit) => {
+      const modelService = ctx.services.modelService;
+      if (!modelService) {
+        throw new Error("Model manager service not initialized");
+      }
+
+      const handleDownloadCancelled = (modelId: string) => {
+        emit.next({ modelId });
+      };
+
+      modelService.on("download-cancelled", handleDownloadCancelled);
+
+      // Cleanup function
+      return () => {
+        modelService?.off("download-cancelled", handleDownloadCancelled);
+      };
+    });
+  }),
+
+  // Using Observable instead of async generator due to Symbol.asyncDispose conflict
+  // eslint-disable-next-line deprecation/deprecation
+  onModelDeleted: procedure.subscription(({ ctx }) => {
+    return observable<{ modelId: string }>((emit) => {
+      const modelService = ctx.services.modelService;
+      if (!modelService) {
+        throw new Error("Model manager service not initialized");
+      }
+
+      const handleModelDeleted = (modelId: string) => {
+        emit.next({ modelId });
+      };
+
+      modelService.on("model-deleted", handleModelDeleted);
+
+      // Cleanup function
+      return () => {
+        modelService?.off("model-deleted", handleModelDeleted);
+      };
+    });
+  }),
+
+  // Using Observable instead of async generator due to Symbol.asyncDispose conflict
+  // eslint-disable-next-line deprecation/deprecation
+  onSelectionChanged: procedure.subscription(({ ctx }) => {
+    return observable<{
+      oldModelId: string | null;
+      newModelId: string | null;
+      reason:
+        | "manual"
+        | "auto-first-download"
+        | "auto-after-deletion"
+        | "cleared";
+      modelType: "speech" | "language" | "embedding";
+    }>((emit) => {
+      const modelService = ctx.services.modelService;
+      if (!modelService) {
+        throw new Error("Model manager service not initialized");
+      }
+
+      const handleSelectionChanged = (
+        oldModelId: string | null,
+        newModelId: string | null,
+        reason:
+          | "manual"
+          | "auto-first-download"
+          | "auto-after-deletion"
+          | "cleared",
+        modelType: "speech" | "language" | "embedding",
+      ) => {
+        emit.next({ oldModelId, newModelId, reason, modelType });
+      };
+
+      modelService.on("selection-changed", handleSelectionChanged);
+
+      // Cleanup function
+      return () => {
+        modelService?.off("selection-changed", handleSelectionChanged);
+      };
+    });
+  }),
+});

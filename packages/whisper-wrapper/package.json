@@ -1,0 +1,38 @@
+{
+  "name": "@amical/whisper-wrapper",
+  "version": "0.0.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "native",
+    "src",
+    "addon"
+  ],
+  "binary": {
+    "napi_versions": [
+      8
+    ]
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "preinstall": "node ./scripts/apply-patches.js",
+    "postinstall": "node ./bin/build-addon.js",
+    "build:native": "node ./scripts/build-native.js",
+    "build:native:cuda": "node ./scripts/build-native.js --cuda",
+    "build:native:vulkan": "node ./scripts/build-native.js --vulkan",
+    "test:load": "node -e \"require('./dist/index.js')\""
+  },
+  "dependencies": {
+    "cmake-js": "^7.4.0",
+    "minimatch": "10.0.3",
+    "node-api-headers": "^1.5.0"
+  },
+  "devDependencies": {
+    "@amical/typescript-config": "workspace:*",
+    "@types/node": "^24.10.1",
+    "@typescript/native": "npm:typescript@7.0.2",
+    "typescript": "npm:@typescript/typescript6@6.0.2"
+  }
+}

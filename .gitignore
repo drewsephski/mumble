@@ -1,0 +1,62 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Local env files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Testing
+coverage
+
+# Turbo
+.turbo
+
+# Vercel
+.vercel
+
+# CMake-js cache
+.cmake-js/
+**/.cmake-js/
+
+# Tool helpers
+.worktrees/
+.home/
+**/.home/
+
+# Build Outputs
+.next/
+out/
+build
+dist
+packages/whisper-wrapper/native/
+packages/llama-wrapper/native/
+packages/native-helpers/windows-helper-tests/bin/
+packages/native-helpers/windows-helper-tests/obj/
+
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Misc
+.DS_Store
+*.pem
+CLAUDE.md
+.serena
+.local
+.claude
+.specify
+.superpowers
+amical.db
+AGENTS.md
+
+# Temp files
+/tmp

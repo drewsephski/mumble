@@ -1,0 +1,249 @@
+import React, { useState, useEffect, useRef } from "react";
+import { Button } from "@/components/ui/button";
+import { Kbd, KbdGroup } from "@/components/ui/kbd";
+import { Pencil, Trash2, X } from "lucide-react";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { api } from "@/trpc/react";
+import { toast } from "sonner";
+import { keycodeToDisplay, sortKeycodesForDisplay } from "@/utils/keycode-map";
+import {
+  handleActiveKeysEmission,
+  initialShortcutRecordingState,
+} from "@/utils/shortcut-recording";
+import { useTranslation } from "react-i18next";
+import type { I18nMessage } from "@/utils/shortcut-validation";
+
+interface ShortcutInputProps {
+  value?: number[];
+  onChange: (value: number[]) => void;
+  isRecordingShortcut?: boolean;
+  onRecordingShortcutChange: (recording: boolean) => void;
+  allowUnassign: boolean;
+}
+
+const MAX_KEY_COMBINATION_LENGTH = 4;
+
+type ValidationResult = {
+  valid: boolean;
+  error?: I18nMessage;
+};
+
+/**
+ * Basic format validation only - business logic validation happens on backend
+ */
+function validateShortcutFormat(keys: number[]): ValidationResult {
+  if (keys.length === 0) {
+    return {
+      valid: false,
+      error: { key: "settings.shortcuts.validation.noKeysDetected" },
+    };
+  }
+
+  if (keys.length > MAX_KEY_COMBINATION_LENGTH) {
+    return {
+      valid: false,
+      error: {
+        key: "settings.shortcuts.validation.tooManyKeys",
+        params: { max: MAX_KEY_COMBINATION_LENGTH },
+      },
+    };
+  }
+
+  return { valid: true };
+}
+
+function RecordingDisplay({
+  activeKeys,
+  onCancel,
+  pressKeysText,
+  cancelLabel,
+}: {
+  activeKeys: number[];
+  onCancel: () => void;
+  pressKeysText: string;
+  cancelLabel: string;
+}) {
+  return (
+    <div
+      className="inline-flex items-center gap-2 rounded-md bg-primary/5 px-3 py-1 ring-2 ring-primary"
+      tabIndex={0}
+    >
+      {activeKeys.length > 0 ? (
+        <KbdGroup>
+          {sortKeycodesForDisplay(activeKeys).map((key, index) => (
+            <Kbd key={index}>{keycodeToDisplay(key)}</Kbd>
+          ))}
+        </KbdGroup>
+      ) : (
+        <span className="text-sm text-muted-foreground">{pressKeysText}</span>
+      )}
+      <Button
+        variant="ghost"
+        size="sm"
+        className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
+        onClick={onCancel}
+        aria-label={cancelLabel}
+        title={cancelLabel}
+      >
+        <X className="h-3 w-3" />
+      </Button>
+    </div>
+  );
+}
+
+function ShortcutDisplay({
+  value,
+  onEdit,
+  unassignedText,
+  editLabel,
+}: {
+  value?: number[];
+  onEdit: () => void;
+  unassignedText: string;
+  editLabel: string;
+}) {
+  const hasShortcut = !!value?.length;
+
+  return (
+    <>
+      {hasShortcut ? (
+        <KbdGroup onClick={onEdit} className="group cursor-pointer">
+          {sortKeycodesForDisplay(value).map((key, index) => (
+            <Kbd
+              key={index}
+              className="transition-colors group-hover:bg-muted/70"
+            >
+              {keycodeToDisplay(key)}
+            </Kbd>
+          ))}
+        </KbdGroup>
+      ) : (
+        <span className="text-sm text-muted-foreground">{unassignedText}</span>
+      )}
+      <Button
+        variant="ghost"
+        size="sm"
+        className="h-6 w-6 p-0"
+        onClick={onEdit}
+        aria-label={editLabel}
+        title={editLabel}
+      >
+        <Pencil className="h-3 w-3" />
+      </Button>
+    </>
+  );
+}
+
+export function ShortcutInput({
+  value,
+  onChange,
+  isRecordingShortcut = false,
+  onRecordingShortcutChange,
+  allowUnassign,
+}: ShortcutInputProps) {
+  const { t } = useTranslation();
+  const [activeKeys, setActiveKeys] = useState<number[]>([]);
+  // Recording state lives in a ref (not closure-captured state) so rapid
+  // emissions can never read a stale snapshot between renders.
+  const recordingStateRef = useRef(initialShortcutRecordingState);
+  const setRecordingStateMutation =
+    api.settings.setShortcutRecordingState.useMutation();
+
+  const handleStartRecording = () => {
+    onRecordingShortcutChange(true);
+    setRecordingStateMutation.mutate(true);
+  };
+
+  const handleCancelRecording = () => {
+    onRecordingShortcutChange(false);
+    setActiveKeys([]);
+    setRecordingStateMutation.mutate(false);
+  };
+
+  const handleClearShortcut = () => {
+    handleCancelRecording();
+    onChange([]);
+  };
+
+  // Subscribe to key events when recording. Keys held before recording
+  // started (e.g. the previous chord still being released after a quick
+  // re-edit) are ignored until the set drains to empty — see
+  // handleActiveKeysEmission.
+  api.settings.activeKeysUpdates.useSubscription(undefined, {
+    enabled: isRecordingShortcut,
+    onData: (keys: number[]) => {
+      const { state, completedKeys } = handleActiveKeysEmission(
+        recordingStateRef.current,
+        keys,
+      );
+      recordingStateRef.current = state;
+      setActiveKeys(state.activeKeys);
+
+      // A key was released: validate the combination held just before it
+      if (completedKeys) {
+        const result = validateShortcutFormat(completedKeys);
+
+        if (result.valid) {
+          // Basic format is valid - let parent handle backend validation
+          onChange(completedKeys);
+        } else {
+          toast.error(
+            result.error
+              ? t(result.error.key, result.error.params)
+              : t("settings.shortcuts.validation.invalidKeyCombination"),
+          );
+        }
+
+        onRecordingShortcutChange(false);
+        setRecordingStateMutation.mutate(false);
+      }
+    },
+    onError: (error) => {
+      console.error("Error subscribing to active keys", error);
+    },
+  });
+
+  // Reset state when recording starts
+  useEffect(() => {
+    if (isRecordingShortcut) {
+      recordingStateRef.current = initialShortcutRecordingState;
+      setActiveKeys([]);
+    }
+  }, [isRecordingShortcut]);
+
+  return (
+    <TooltipProvider>
+      <div className="inline-flex items-center gap-2">
+        {isRecordingShortcut ? (
+          <>
+            <RecordingDisplay
+              activeKeys={activeKeys}
+              onCancel={handleCancelRecording}
+              pressKeysText={t("settings.shortcuts.input.pressKeys")}
+              cancelLabel={t("settings.shortcuts.input.cancel")}
+            />
+            {allowUnassign && !!value?.length && (
+              <Button
+                variant="ghost"
+                size="sm"
+                className="h-6 w-6 p-0 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+                onClick={handleClearShortcut}
+                aria-label={t("settings.shortcuts.input.clear")}
+                title={t("settings.shortcuts.input.clear")}
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+              </Button>
+            )}
+          </>
+        ) : (
+          <ShortcutDisplay
+            value={value}
+            onEdit={handleStartRecording}
+            unassignedText={t("settings.shortcuts.input.unassigned")}
+            editLabel={t("settings.shortcuts.input.edit")}
+          />
+        )}
+      </div>
+    </TooltipProvider>
+  );
+}

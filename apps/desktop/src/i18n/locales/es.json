@@ -1,0 +1,1328 @@
+{
+  "app": {
+    "loading": "Cargando Amical..."
+  },
+  "errors": {
+    "generic": "Algo salió mal. Por favor, inténtalo de nuevo.",
+    "renderer": {
+      "title": "Algo salió mal",
+      "description": "Amical encontró un error inesperado.",
+      "tryAgain": "Intentar de nuevo",
+      "reload": "Recargar ventana",
+      "supportNote": "Si esto sigue ocurriendo, contacta a soporte."
+    }
+  },
+  "menu": {
+    "file": "Archivo",
+    "edit": "Editar",
+    "view": "Vista",
+    "window": "Ventana",
+    "help": "Ayuda",
+    "settings": "Configuración",
+    "checkForUpdates": "Buscar actualizaciones...",
+    "openAllDevTools": "Abrir todas las herramientas de desarrollo",
+    "chooseLanguages": "Elegir idiomas…",
+    "microphoneSettings": "Configuración del micrófono…",
+    "speech": "Voz",
+    "version": "Versión {{version}}"
+  },
+  "tray": {
+    "tooltip": "Amical",
+    "openConsole": "Abrir Amical",
+    "copyLastTranscript": "Copiar última transcripción",
+    "hideWidgetForHour": "Ocultar widget durante 1 hora",
+    "showWidget": "Mostrar widget",
+    "about": "Acerca de",
+    "quit": "Salir"
+  },
+  "updater": {
+    "updateAvailable": "Actualización disponible",
+    "requiredUpdate": "Actualización requerida",
+    "appBlocked": "Esta versión de Amical ya no cuenta con soporte. Actualiza ahora para continuar.",
+    "finishingRecording": "Termina tu grabación actual. Amical la guardará antes de que actualices.",
+    "requiredUpdateFailed": "No se pudo completar la actualización. Inténtalo de nuevo.",
+    "checking": "Buscando actualizaciones…",
+    "downloading": "Descargando…",
+    "restarting": "Reiniciando…",
+    "tryAgain": "Intentar de nuevo",
+    "updateNow": "Actualizar ahora",
+    "manualDownload": "Descargar manualmente",
+    "manualDownloadFailed": "No se pudo abrir la página de descarga. Inténtalo de nuevo.",
+    "quit": "Salir de Amical",
+    "versionAvailable": "La versión {{version}} está disponible.",
+    "versionRequired": "Se requiere la versión {{version}}.",
+    "restartAndUpdate": "Reiniciar y actualizar",
+    "later": "Más tarde"
+  },
+  "onboarding": {
+    "app": {
+      "loading": "Preparando todo…",
+      "unknownScreen": "Pantalla desconocida"
+    },
+    "navigation": {
+      "back": "Atrás",
+      "continue": "Continuar",
+      "done": "Listo",
+      "skip": "Omitir"
+    },
+    "toast": {
+      "loadStateFailed": "No se pudo cargar el estado de configuración inicial",
+      "savePreferencesFailed": "No se pudieron guardar tus preferencias. Por favor, inténtalo de nuevo.",
+      "completed": "¡Todo listo!",
+      "completeFailed": "No se pudo completar la configuración inicial. Por favor, inténtalo de nuevo.",
+      "resetSuccess": "Configuración inicial restablecida correctamente",
+      "resetFailed": "No se pudo restablecer la configuración inicial"
+    },
+    "welcome": {
+      "title": "¿Cómo usarás Amical?",
+      "subtitle": "Selecciona todo lo que corresponda.",
+      "toast": {
+        "selectAtLeastOne": "Selecciona al menos una opción para continuar"
+      },
+      "useCases": {
+        "draftingEmails": "Redactar correos",
+        "sendingMessages": "Enviar mensajes",
+        "promptingAi": "Escribir prompts de IA",
+        "codingWithAi": "Programar con IA",
+        "writingDocuments": "Escribir documentos",
+        "takingNotes": "Tomar notas",
+        "postsComments": "Publicaciones y comentarios",
+        "somethingElse": "Otra cosa"
+      },
+      "somethingElsePlaceholder": "Cuéntanos más…"
+    },
+    "permissions": {
+      "title": "Activa las funciones principales",
+      "subtitle": "Amical necesita un par de permisos para escuchar y escribir.",
+      "status": {
+        "granted": "Permiso concedido"
+      },
+      "actions": {
+        "request": "Solicitar permiso",
+        "requesting": "Solicitando…",
+        "openSettings": "Abrir configuración"
+      },
+      "microphone": {
+        "title": "Micrófono",
+        "description": "Para que Amical pueda oír tu dictado",
+        "windowsBlocked": "Windows impide que Amical use el micrófono. Abre la configuración y permite que Amical acceda al micrófono. Si Amical aparece más de una vez, activa cada entrada."
+      },
+      "accessibility": {
+        "title": "Accesibilidad",
+        "description": "Para que Amical pueda pegar texto en cualquier aplicación"
+      }
+    },
+    "discovery": {
+      "title": "¿Cómo nos conociste?",
+      "subtitle": "Ayuda a Amical a llegar a más personas como tú.",
+      "sources": {
+        "searchEngine": "Motor de búsqueda (Google, Bing, etc.)",
+        "reddit": "Reddit",
+        "xTwitter": "X / Twitter",
+        "socialMedia": "Redes sociales (Instagram, LinkedIn, etc.)",
+        "aiAssistant": "Chat de IA (ChatGPT, Claude, etc.)",
+        "wordOfMouth": "Recomendación de un amigo o colega",
+        "blogArticle": "Entrada de blog o artículo",
+        "github": "GitHub",
+        "other": "Otro"
+      },
+      "toast": {
+        "selectSource": "Por favor selecciona cómo descubriste Amical",
+        "otherDetailsRequired": "Por favor proporciona detalles para \"Otro\""
+      },
+      "other": {
+        "placeholder": "Cuéntanos más…",
+        "charCount": "{{count}}/{{max}} caracteres"
+      }
+    },
+    "modelSelection": {
+      "recommended": "Recomendado",
+      "localUnsupported": "Requiere macOS 15 o posterior",
+      "cards": {
+        "cloud": {
+          "name": "Cloud",
+          "tag": "La experiencia completa de Amical",
+          "bullets": [
+            "La transcripción más precisa",
+            "Formato con IA integrado",
+            "Nada que descargar ni configurar"
+          ],
+          "caveat": "Necesita internet y una cuenta gratuita"
+        },
+        "local": {
+          "name": "Local",
+          "tag": "Privado y sin conexión",
+          "bullets": [
+            "Funciona completamente en tu dispositivo",
+            "No necesita cuenta"
+          ],
+          "caveats": [
+            "La velocidad y la precisión dependen de tu hardware",
+            "Descarga única"
+          ],
+          "caveatLead": "El formato con IA requiere configuración adicional"
+        }
+      },
+      "title": "Elige cómo funciona Amical",
+      "subtitle": "La mayoría empieza con Cloud. Puedes cambiar cuando quieras en Configuración."
+    },
+    "signIn": {
+      "title": "Inicia sesión en Amical",
+      "subtitle": "Se necesita una cuenta para usar Amical Cloud.",
+      "button": "Iniciar sesión",
+      "fine": "El inicio de sesión se abre en tu navegador · Plan gratuito incluido · sin tarjeta de crédito",
+      "waiting": "Esperando a que termines de iniciar sesión en tu navegador…",
+      "verdict": "Sesión iniciada",
+      "switchAccount": "Usar otra cuenta",
+      "toast": {
+        "loginInBrowser": "Completa el inicio de sesión en tu navegador",
+        "authenticated": "¡Autenticación exitosa!"
+      },
+      "error": {
+        "loginStartFailed": "No se pudo abrir el inicio de sesión. Por favor, inténtalo de nuevo."
+      }
+    },
+    "telemetry": {
+      "title": "Ayuda a mejorar Amical",
+      "subtitle": "Los datos de uso y los informes de errores nos ayudan a encontrar problemas y mejorar Amical.",
+      "share": "Compartir datos de uso anónimos",
+      "decline": "No compartir"
+    },
+    "download": {
+      "title": "Preparando tu modelo",
+      "subtitle": "Amical está descargando un modelo de voz. Esto ocurre una sola vez; después, el dictado funciona completamente sin conexión.",
+      "modelTag": "Rápido, preciso y funciona en tu dispositivo",
+      "ready": "Modelo listo",
+      "alreadyInstalled": "Ya instalado",
+      "error": "No se pudo descargar el modelo: {{message}}",
+      "retry": "Reintentar"
+    },
+    "micTest": {
+      "title": "Prueba tu micrófono",
+      "subtitle": "Di unas palabras a tu volumen normal.",
+      "hint": "¿Auriculares conectados? Las barras siguen al micrófono seleccionado.",
+      "change": "Cambiar micrófono",
+      "caption": "Tu micrófono funciona si las barras se iluminan"
+    },
+    "shortcut": {
+      "title": "Configura tu atajo de dictado",
+      "subtitle": "Mantén presionado tu atajo para comprobar que funciona.",
+      "changeHotkey": "Cambiar atajo",
+      "hint": "Puedes añadir más atajos después en Configuración.",
+      "noShortcut": "Aún no hay atajo configurado. Haz clic en \"Cambiar atajo\" para elegir uno.",
+      "caption": "Tu atajo funciona si la tecla se ilumina"
+    },
+    "spokenLanguage": {
+      "title": "¿Qué idiomas hablas?",
+      "subtitle": "Para la mejor precisión, añade los idiomas en los que sueles dictar.",
+      "change": "Cambiar idiomas",
+      "hint": "Dicta en cualquiera de ellos en cualquier momento, sin cambiar nada.",
+      "autoDetect": "Detección automática",
+      "none": "Aún no hay idiomas seleccionados"
+    },
+    "dictationTest": {
+      "email": {
+        "title": "Dicta tu primer mensaje",
+        "subtitle": "Mantén presionado tu atajo, habla con naturalidad y suéltalo al terminar.",
+        "tip": "Habla como si hablaras con un colega. Amical se encarga de la puntuación.",
+        "cta": "Mantén presionado {{keys}} y habla",
+        "mockHeader": "Correo",
+        "to": "Para: John Doe",
+        "subject": "Asunto: Seguimiento rápido",
+        "ghost": "Hola John, em, solo quería saber... ¿pudiste, eh, revisar la propuesta? Sin prisa, avísame cuando puedas."
+      },
+      "notes": {
+        "title": "Prueba a susurrar",
+        "subtitle": "Mantén presionado tu atajo y susurra. Amical sigue captando cada palabra.",
+        "tip": "Ideal en oficinas abiertas, cuando trabajas hasta tarde o en cualquier lugar donde prefieras no hacer ruido.",
+        "cta": "Mantén presionado {{keys}} y susurra",
+        "mockHeader": "Notas",
+        "ghost": "Em, necesito comprar lo siguiente... agua, leche, pan, tostadas.",
+        "listTitle": "Lista de compras"
+      },
+      "simple": {
+        "title": "Prueba tu primer dictado",
+        "subtitle": "Mantén presionado tu atajo, habla con naturalidad y suéltalo al terminar.",
+        "tip": "Puedes configurar el formato con IA conectando un modelo de IA en Configuración más adelante o cambiando a Amical Cloud.",
+        "cta": "Mantén presionado {{keys}} y habla",
+        "mockHeader": "Notas",
+        "ghost": "Comprar agua, leche, pan y tostadas de camino a casa."
+      }
+    },
+    "draft": {
+      "insertCta": "Pulsa {{keys}} para insertar tu borrador",
+      "intro": {
+        "title": "Conoce Borrador",
+        "contrast1Lead": "El dictado",
+        "contrast1Rest": "escribe lo que dices.",
+        "contrast2Lead": "Borrador",
+        "contrast2Rest": "redacta lo que quieres decir.",
+        "howTo": "Dile a Amical qué quieres comunicar y escribirá el mensaje por ti, con el tono y el contexto adecuados.",
+        "demoPlaceholder": "Tú dices…",
+        "demoInstruction": "Escribe un seguimiento cordial para John sobre la propuesta",
+        "demoDraft": "Hola John:\n\nSolo quería dar seguimiento a la propuesta que envié la semana pasada. ¿Has podido revisarla?\n\nUn saludo,\nAlex",
+        "replay": "Repetir"
+      },
+      "shortcut": {
+        "title": "Configura tu atajo de Borrador",
+        "subtitle": "Mantén presionado tu atajo de Borrador para comprobar que funciona.",
+        "hint": "Es independiente de tu atajo de dictado ({{keys}}). Puedes cambiar ambos después en Configuración.",
+        "caption": "Tu atajo funciona si las teclas se iluminan"
+      },
+      "compose": {
+        "title": "Redacta tu primer correo",
+        "subtitle": "Mantén tu atajo de Borrador, di lo que quieres y suéltalo.",
+        "tip": "Prueba: «Dile a Sarah que el cronograma se retrasó una semana y que el plan actualizado llega el viernes». Amical escribe el correo. Tú solo lo apruebas.",
+        "cta": "Mantén {{keys}} y di lo que quieres",
+        "mockHeader": "Correo",
+        "to": "Para: Sarah Chen",
+        "subject": "Asunto: Cronograma del proyecto",
+        "ghost": "Dile a Sarah que el cronograma se retrasó una semana y que el plan actualizado llega el viernes."
+      },
+      "selection": {
+        "title": "Reescribe lo que sea",
+        "subtitle": "Borrador también funciona con texto seleccionado. Selecciónalo, mantén tu atajo de Borrador y di cómo cambiarlo.",
+        "tip": "Esta respuesta suena un poco seca. Prueba: «Hazla más amable y discúlpate por el retraso».",
+        "cta": "Mantén {{keys}} y di cómo cambiarlo",
+        "mockHeader": "Correo",
+        "to": "Para: Mark Rivera",
+        "subject": "Asunto: Re: Estado del informe",
+        "seedText": "Hola, el informe no está listo. Necesito más tiempo. Lo envío la próxima semana.",
+        "selectHint": "Primero, selecciona este texto"
+      }
+    },
+    "completion": {
+      "title": "Todo listo",
+      "subtitle": "Mantén presionado tu atajo en cualquier lugar para empezar. Puedes cambiar todo esto en Configuración.",
+      "start": "Comenzar a usar Amical",
+      "summary": {
+        "speechModel": "Modelo de voz",
+        "shortcut": "Atajo de dictado",
+        "microphone": "Micrófono",
+        "cloudModel": "Amical Cloud",
+        "localModel": "{{model}}",
+        "shortcutValue": "Mantén presionado {{key}}"
+      }
+    },
+    "phases": {
+      "getStarted": "Empezar",
+      "setUp": "Preparar",
+      "configure": "Configurar",
+      "tryIt": "Probar",
+      "draft": "Borrador",
+      "done": "Listo"
+    }
+  },
+  "widget": {
+    "draft": {
+      "label": "Borrador",
+      "insert": "Pegar",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "dismiss": "Descartar",
+      "listening": "Escuchando…",
+      "drafting": "Redactando…"
+    },
+    "hint": {
+      "dictate": "Mantén presionado {{keys}} para dictar"
+    },
+    "controls": {
+      "cancel": "Cancelar",
+      "finish": "Terminar"
+    },
+    "notifications": {
+      "discordAlt": "Discord",
+      "copyErrorId": "Copiar ID de error",
+      "recordingSaved": "Tu grabación fue guardada. Puedes acceder a ella en el Historial.",
+      "dismiss": "Descartar notificación",
+      "description": {
+        "noAudio": "Sin audio de \"{{microphone}}\"",
+        "emptyTranscript": "No se detectó voz de \"{{microphone}}\"",
+        "transcriptionFailed": "Ocurrió un error durante la transcripción",
+        "recordingDurationWarning": "Amical admite hasta {{maxMinutes}} minutos de dictado continuo. Inicia un nuevo dictado si es necesario.",
+        "recordingAutoStopped": "Se alcanzó la duración máxima de dictado. Inicia un nuevo dictado si es necesario."
+      },
+      "action": {
+        "logIn": "Iniciar sesión",
+        "support": "Soporte",
+        "viewUsage": "Ver uso",
+        "viewHistory": "Ver historial",
+        "settings": "Configuración",
+        "dictationSettings": "Configuración de Dictado",
+        "aiModels": "Modelos de IA",
+        "configureMicrophone": "Configurar micrófono",
+        "upgradePlan": "Mejorar plan",
+        "undo": "Deshacer",
+        "view": "Ver",
+        "copy": "Copiar"
+      },
+      "type": {
+        "noAudio": {
+          "title": "No se detectó audio",
+          "description": "Revisa la configuración de tu micrófono"
+        },
+        "emptyTranscript": {
+          "title": "No se detectó voz",
+          "description": "Intenta hablar más fuerte o más cerca del micrófono"
+        },
+        "recordingDurationWarning": {
+          "title": "El dictado se detendrá en {{minutes}} minutos",
+          "description": "Amical admite hasta {{maxMinutes}} minutos de dictado continuo. Inicia un nuevo dictado si es necesario."
+        },
+        "recordingAutoStopped": {
+          "title": "Dictado detenido automáticamente",
+          "description": "Se alcanzó la duración máxima de dictado. Inicia un nuevo dictado si es necesario."
+        },
+        "vocabularyLearned": {
+          "title": "Se agregó {{terms}} a tu vocabulario"
+        },
+        "pasteMissed": {
+          "title": "No se pudo pegar",
+          "description": "Tu transcripción está guardada. Cópiala y pégala en un campo de texto."
+        },
+        "bluetoothMic": {
+          "title": "Micrófono Bluetooth en uso",
+          "description": "Los micrófonos Bluetooth pueden reducir la precisión y añadir retraso. Un micrófono integrado o con cable funciona mejor."
+        }
+      },
+      "errorCode": {
+        "authRequired": {
+          "title": "Se requiere iniciar sesión",
+          "description": "Por favor inicia sesión para usar la transcripción en la nube"
+        },
+        "rateLimitExceeded": {
+          "title": "Límite de uso excedido",
+          "description": "Has alcanzado tu límite de transcripciones"
+        },
+        "quotaExceeded": {
+          "title": "Límite del plan alcanzado",
+          "description": "Has usado todas las palabras de transcripción de tu plan actual. Mejora tu plan para seguir dictando."
+        },
+        "internalServerError": {
+          "title": "Error del servidor",
+          "description": "Por favor inténtalo más tarde"
+        },
+        "idleTimeout": {
+          "title": "Transcripción estancada",
+          "description": "No se recibió audio durante un tiempo. Inténtalo de nuevo."
+        },
+        "unknown": {
+          "title": "La transcripción falló",
+          "description": "Algo salió mal"
+        },
+        "networkError": {
+          "title": "Error de conexión",
+          "description": "Verifica tu conexión a internet"
+        },
+        "modelMissing": {
+          "title": "No hay modelo seleccionado",
+          "description": "Selecciona un modelo de transcripción."
+        },
+        "retryInProgress": {
+          "title": "Reintento en curso",
+          "description": "Espera a que termine el reintento antes de iniciar una nueva grabación."
+        },
+        "workerInitializationFailed": {
+          "title": "Error de inicialización",
+          "description": "No se pudo iniciar el motor de transcripción"
+        },
+        "workerCrashed": {
+          "title": "El motor de transcripción falló",
+          "description": "Por favor inténtalo de nuevo"
+        },
+        "localTranscriptionFailed": {
+          "title": "La transcripción local falló",
+          "description": "El procesamiento de audio de Whisper falló"
+        },
+        "localTranscriptionUnsupported": {
+          "title": "Transcripción local no disponible",
+          "description": "Los modelos en el dispositivo requieren macOS 15 o posterior. Cambia a Amical Cloud."
+        },
+        "draftRequiresLanguageModel": {
+          "title": "Borrador requiere un modelo de lenguaje",
+          "description": "Cambia a Amical Cloud o elige un modelo de formato en la configuración de Dictado para usar Borrador."
+        }
+      }
+    }
+  },
+  "settings": {
+    "nav": {
+      "notes": {
+        "title": "Notas",
+        "description": "Administra tus notas"
+      },
+      "preferences": {
+        "title": "Preferencias",
+        "description": "Configura las preferencias generales y el comportamiento de la aplicación"
+      },
+      "dictation": {
+        "title": "Dictado",
+        "description": "Configura el reconocimiento de voz y los ajustes de dictado"
+      },
+      "shortcuts": {
+        "title": "Atajos",
+        "description": "Personaliza los atajos de teclado y las teclas rápidas"
+      },
+      "vocabulary": {
+        "title": "Vocabulario",
+        "description": "Administra el vocabulario personalizado y el reconocimiento de palabras"
+      },
+      "snippets": {
+        "title": "Fragmentos",
+        "description": "Expande disparadores cortos en texto más largo al dictar"
+      },
+      "formatting": {
+        "title": "Personalización",
+        "description": "Reglas de personalización por aplicación para tus dictados"
+      },
+      "aiModels": {
+        "title": "Modelos de IA",
+        "description": "Configura modelos y proveedores de IA"
+      },
+      "labs": {
+        "title": "Labs",
+        "description": "Prueba funciones experimentales"
+      },
+      "history": {
+        "title": "Historial",
+        "description": "Consulta y administra el historial de transcripciones"
+      },
+      "advanced": {
+        "title": "Avanzado",
+        "description": "Opciones de configuración avanzada"
+      },
+      "about": {
+        "title": "Acerca de",
+        "description": "Acerca de Amical e información de versión"
+      }
+    },
+    "sidebar": {
+      "docs": "Documentación",
+      "community": "Comunidad",
+      "discordAlt": "Discord",
+      "logoAlt": "Logo de Amical",
+      "brand": "Amical",
+      "backToApp": "Volver a la app",
+      "account": "Cuenta",
+      "signOut": "Cerrar sesión",
+      "signIn": "Iniciar sesión",
+      "accountLoading": "Cargando...",
+      "signInToast": {
+        "opening": "Abriendo el navegador para iniciar sesión...",
+        "failed": "No se pudo iniciar el proceso de inicio de sesión",
+        "success": "Sesión iniciada correctamente"
+      },
+      "signOutFailed": "No se pudo cerrar sesión",
+      "sessionExpired": {
+        "title": "Tu sesión ha caducado",
+        "description": "Vuelve a iniciar sesión con <strong>{{account}}</strong> para continuar.",
+        "existingAccount": "tu cuenta actual",
+        "signInFailed": "No se pudo iniciar sesión. Inténtalo de nuevo.",
+        "signOut": "Cerrar sesión",
+        "signingOut": "Cerrando sesión…",
+        "signIn": "Volver a iniciar sesión",
+        "openingBrowser": "Abriendo el navegador…"
+      },
+      "logoutDialog": {
+        "loggingOutTitle": "Cerrando sesión…",
+        "loggingOutDescription": "Amical se reiniciará en breve.",
+        "unsyncedTitle": "Tienes cambios sin sincronizar",
+        "unsyncedDescription": "Si cierras sesión sin sincronizar, estos cambios se descartarán de forma permanente. No se restaurarán cuando vuelvas a iniciar sesión.",
+        "syncingTitle": "Sincronizando los cambios sin guardar…",
+        "syncingDescription": "Esto puede tardar hasta 15 segundos. Amical cerrará sesión y se reiniciará cuando termine la sincronización.",
+        "cancel": "Cancelar",
+        "discardAndLogOut": "Descartar cambios y cerrar sesión"
+      },
+      "mobileApp": {
+        "label": "Obtener la app móvil",
+        "title": "Consigue Amical en tu teléfono",
+        "description": "Escanea el código con la cámara de tu teléfono para descargar Amical en iPhone o Android.",
+        "qrAlt": "Código QR para descargar la app móvil de Amical"
+      },
+      "referral": {
+        "label": "Recomienda y gana",
+        "loadFailed": "No se pudieron abrir las recomendaciones. Por favor, inténtalo de nuevo."
+      },
+      "inviteTeam": "Invitar al equipo",
+      "usageAndBilling": "Uso y facturación",
+      "supportChat": "Chatea con nosotros",
+      "usage": {
+        "label": "Dictado en la nube",
+        "wordsLeft_one": "Queda {{words}} palabra",
+        "wordsLeft_other": "Quedan {{words}} palabras",
+        "noWordsLeft": "No quedan palabras",
+        "detail": "{{used}} de {{limit}} palabras usadas - se restablece el {{date}}",
+        "detailRelative": "{{used}} de {{limit}} palabras usadas - se restablece {{when}}",
+        "upgradeUnlimited": "Mejorar a ilimitado",
+        "openFailed": "No se pudo abrir en el navegador"
+      },
+      "starNudge": {
+        "title": "Has dictado {{words}} palabras con Amical",
+        "body": "Amical es de código abierto. Si usas GitHub, una estrella ayuda a otras personas a encontrarlo.",
+        "cta": "Dar una estrella"
+      }
+    },
+    "search": {
+      "buttonLabel": "Buscar",
+      "buttonPlaceholder": "Buscar...",
+      "inputPlaceholder": "Buscar en configuración y notas...",
+      "noResults": "No se encontraron resultados.",
+      "appHeading": "Aplicación",
+      "settingsHeading": "Configuración",
+      "notesHeading": "Notas"
+    },
+    "preferences": {
+      "title": "Preferencias",
+      "description": "Personaliza el comportamiento y la apariencia de la aplicación",
+      "toast": {
+        "updated": "Preferencias actualizadas",
+        "updateFailed": "No se pudieron actualizar las preferencias. Por favor, inténtalo de nuevo."
+      },
+      "launchAtLogin": {
+        "label": "Iniciar al iniciar sesión",
+        "description": "Iniciar la aplicación automáticamente al iniciar sesión"
+      },
+      "showWidgetWhileInactive": {
+        "label": "Mostrar widget mientras está inactivo",
+        "description": "Mantener el widget visible en pantalla cuando no se está grabando"
+      },
+      "showInDock": {
+        "label": "Mostrar app en el dock",
+        "description": "Mostrar el ícono de la aplicación en el dock de macOS"
+      },
+      "muteSystemAudio": {
+        "label": "Silenciar audio del sistema durante la grabación",
+        "description": "Silenciar la salida del sistema mientras se captura audio del micrófono"
+      },
+      "muteDictationSounds": {
+        "label": "Silenciar sonidos de dictado",
+        "description": "Desactivar los sonidos de inicio y fin al grabar"
+      },
+      "autoDictateOnNewNote": {
+        "label": "Dictar automáticamente en nota nueva",
+        "description": "Iniciar el dictado automáticamente al crear una nueva nota"
+      },
+      "language": {
+        "label": "Idioma de visualización",
+        "description": "El idioma de la interfaz de Amical, no el del dictado.",
+        "options": {
+          "system": "Sistema",
+          "en": "English",
+          "de": "Deutsch",
+          "es": "Español",
+          "ja": "日本語",
+          "ko": "한국어",
+          "zh-TW": "繁體中文"
+        },
+        "restartDialog": {
+          "title": "Se requiere reiniciar",
+          "description": "Reinicia Amical para aplicar los cambios de idioma. También puedes aplicarlos en el próximo inicio.",
+          "restartNow": "Reiniciar ahora",
+          "later": "Aplicar en el próximo inicio"
+        },
+        "toast": {
+          "applyNextStart": "El idioma se aplicará en el próximo inicio.",
+          "restarting": "Reiniciando..."
+        }
+      },
+      "theme": {
+        "label": "Tema",
+        "description": "Elige tu esquema de colores preferido"
+      }
+    },
+    "labs": {
+      "title": "Labs",
+      "description": "Activa funciones experimentales antes de que se conviertan en predeterminadas.",
+      "toast": {
+        "updated": "Configuración de Labs actualizada",
+        "updateFailed": "No se pudo actualizar la configuración de Labs. Por favor, inténtalo de nuevo."
+      },
+      "selfCorrection": {
+        "label": "Autocorrección",
+        "description": "Aplica correcciones y revisiones habladas para que el dictado final refleje lo que querías decir.",
+        "cloudOnly": "Solo en la nube",
+        "cloudTooltip": "Solo se aplica al dictado de Amical Cloud. El dictado local no cambia.",
+        "ariaLabel": "Activar o desactivar autocorrección"
+      }
+    },
+    "advanced": {
+      "title": "Avanzado",
+      "description": "Opciones de configuración avanzada y funciones experimentales",
+      "cardTitle": "Configuración avanzada",
+      "cardDescription": "Opciones de configuración avanzada",
+      "preserveClipboard": {
+        "label": "Conservar el contenido del portapapeles",
+        "description": "Después de pegar una transcripción, restaura lo que antes estaba en el portapapeles."
+      },
+      "debugMode": {
+        "label": "Modo de depuración",
+        "description": "Habilitar registro detallado"
+      },
+      "updateChannel": {
+        "label": "Canal de actualización",
+        "description": "Elige de qué canal de versiones recibir actualizaciones",
+        "options": {
+          "stable": "Estable",
+          "beta": "Beta"
+        },
+        "toast": {
+          "updated": "Canal de actualización cambiado",
+          "updateFailed": "No se pudo cambiar el canal de actualización. Por favor, inténtalo de nuevo."
+        }
+      },
+      "historyRetention": {
+        "label": "Conservación del historial",
+        "description": "Elimina automáticamente del historial las transcripciones con una antigüedad superior al período seleccionado",
+        "options": {
+          "1d": "1 día",
+          "7d": "7 días",
+          "14d": "14 días",
+          "28d": "28 días",
+          "never": "Nunca"
+        }
+      },
+      "telemetry": {
+        "label": "Telemetría anónima",
+        "description": "Ayuda a mejorar Amical compartiendo datos de uso anónimos.",
+        "learnMore": "Más información"
+      },
+      "dataLocation": {
+        "label": "Ubicación de datos"
+      },
+      "logLocation": {
+        "label": "Ubicación del archivo de registro",
+        "download": "Descargar"
+      },
+      "machineId": {
+        "label": "ID de máquina",
+        "copy": "Copiar"
+      },
+      "loadingValue": "Cargando...",
+      "dangerZone": {
+        "title": "Zona de peligro",
+        "description": "Las acciones aquí son irreversibles y eliminarán todos tus datos"
+      },
+      "reset": {
+        "label": "Restablecer app",
+        "description": "Eliminar todos los datos y empezar de nuevo",
+        "button": "Restablecer app",
+        "dialog": {
+          "title": "¿Estás completamente seguro?",
+          "description": "Esta acción no se puede deshacer. Esto eliminará permanentemente:",
+          "items": {
+            "transcriptions": "Todas tus transcripciones",
+            "notes": "Todas tus notas",
+            "vocabulary": "Tu vocabulario",
+            "settings": "Toda la configuración y preferencias",
+            "models": "Modelos descargados"
+          },
+          "footer": "La app se reiniciará con una instalación nueva.",
+          "cancel": "Cancelar",
+          "confirm": "Sí, eliminar todo"
+        }
+      },
+      "toast": {
+        "settingsUpdated": "Configuración actualizada",
+        "settingsUpdateFailed": "No se pudo actualizar la configuración. Por favor, inténtalo de nuevo.",
+        "telemetryUpdated": "Configuración de telemetría actualizada",
+        "telemetryUpdateFailed": "No se pudo actualizar la configuración de telemetría. Por favor, inténtalo de nuevo.",
+        "resetting": "Restableciendo app...",
+        "resetSuccess": "App restablecida correctamente. Reiniciando...",
+        "resetFailed": "No se pudo restablecer la app. Por favor, inténtalo de nuevo.",
+        "logSaved": "Archivo de registro guardado correctamente",
+        "logSaveFailed": "No se pudo guardar el archivo de registro",
+        "machineIdCopied": "ID de máquina copiado al portapapeles"
+      }
+    },
+    "about": {
+      "title": "Acerca de",
+      "description": "Información de versión, recursos y enlaces de soporte",
+      "update": {
+        "checking": "Buscando actualizaciones…",
+        "downloading": "Descargando actualización…",
+        "upToDate": "Al día",
+        "ready": "Actualización lista — reinicia para instalar",
+        "error": "Error al actualizar, reinicia e inténtalo de nuevo",
+        "sidebarCta": "Actualización lista",
+        "checkButton": "Buscar actualizaciones",
+        "restartButton": "Reiniciar e instalar"
+      },
+      "currentVersion": "Versión actual",
+      "resources": {
+        "title": "Recursos",
+        "description": "Obtén ayuda, reporta problemas y mantente al día con los últimos cambios",
+        "changeLog": {
+          "title": "Registro de cambios",
+          "description": "Ver notas de versión y actualizaciones"
+        },
+        "github": {
+          "title": "Dar una estrella a Amical en GitHub",
+          "description": "Código fuente y seguimiento de problemas",
+          "alt": "GitHub"
+        },
+        "discord": {
+          "title": "Comunidad de Discord",
+          "description": "Únete a nuestra comunidad para soporte y discusiones",
+          "alt": "Discord"
+        }
+      },
+      "contact": {
+        "title": "Contacto",
+        "description": "Ponte en contacto con nuestro equipo para soporte y consultas",
+        "emailCta": "Envíanos un correo electrónico"
+      }
+    },
+    "history": {
+      "title": "Historial",
+      "description": "Tu historial de transcripciones recientes",
+      "item": {
+        "failed": "la transcripción falló",
+        "noWords": "no se detectaron palabras",
+        "dismissed": "descartado"
+      },
+      "readMore": "Leer más",
+      "actions": {
+        "copy": "Copiar",
+        "pauseAudio": "Pausar audio",
+        "playAudio": "Reproducir audio",
+        "downloadAudio": "Descargar audio",
+        "delete": "Eliminar",
+        "retry": "Reintentar transcripción",
+        "retryDisabledRecording": "Finaliza la grabación actual antes de volver a intentar la transcripción.",
+        "retryDisabledInProgress": "Espera a que termine el reintento actual.",
+        "report": "Reportar problema",
+        "reportDisabledTelemetry": "Activa la telemetría en Configuración avanzada para reportar problemas"
+      },
+      "report": {
+        "title": "Reportar problema de transcripción",
+        "description": "Describe qué salió mal con esta transcripción. Tu comentario nos ayuda a mejorar.",
+        "placeholder": "Ej., Faltaban palabras, idioma incorrecto detectado, resultado incoherente...",
+        "cancel": "Cancelar",
+        "submit": "Enviar"
+      },
+      "dialog": {
+        "title": "Detalles de la transcripción"
+      },
+      "deleteAll": {
+        "menuItem": "Eliminar todo el historial",
+        "dialog": {
+          "title": "¿Eliminar todo el historial de transcripciones?",
+          "description": "Esta acción no se puede deshacer. Todas las transcripciones y sus archivos de audio asociados se eliminarán de forma permanente.",
+          "cancel": "Cancelar",
+          "confirm": "Eliminar todo"
+        }
+      },
+      "toast": {
+        "deleted": "Transcripción eliminada",
+        "deleteFailed": "No se pudo eliminar la transcripción",
+        "allDeleted": "Se eliminó todo el historial de transcripciones",
+        "allDeleteFailed": "No se pudo eliminar el historial de transcripciones",
+        "downloaded": "Archivo de audio descargado",
+        "downloadFailed": "No se pudo descargar el archivo de audio",
+        "loadAudioFailed": "No se pudo cargar el archivo de audio",
+        "copied": "Copiado al portapapeles",
+        "copiedWithPasteTip": "Copiado. Pulsa {{shortcut}} para pegar tu última transcripción en cualquier app.",
+        "retrySuccess": "Transcripción reintentada correctamente",
+        "retryFailed": "No se pudo reintentar la transcripción",
+        "reportSuccess": "Reporte enviado correctamente. ¡Gracias por tu comentario!",
+        "reportFailed": "No se pudo enviar el reporte. Por favor, inténtalo de nuevo."
+      },
+      "search": {
+        "placeholder": "Buscar transcripciones..."
+      },
+      "stats": {
+        "wordsDictated": "Palabras dictadas"
+      },
+      "empty": {
+        "searchTitle": "No se encontraron transcripciones",
+        "searchDescription": "Intenta ajustar los términos de búsqueda.",
+        "defaultTitle": "Aún no hay historial de transcripciones",
+        "defaultDescription": "Tus transcripciones recientes aparecerán aquí."
+      },
+      "group": {
+        "today": "Hoy",
+        "yesterday": "Ayer",
+        "earlier": "Anteriores"
+      }
+    },
+    "dictation": {
+      "title": "Dictado",
+      "description": "Configura el dictado, el idioma, el micrófono y los ajustes de modelo de IA",
+      "language": {
+        "autoDetect": {
+          "label": "Detectar idioma automáticamente",
+          "description": "Detectar automáticamente el idioma hablado. Desactiva esta opción para seleccionar idiomas específicos."
+        },
+        "languagesLabel": "Idiomas",
+        "languagesPlaceholder": "Seleccionar idiomas...",
+        "noResults": "No se encontraron idiomas.",
+        "cloudOnlyHint": "Solo en la nube. Los modelos locales usan el idioma base."
+      },
+      "microphone": {
+        "label": "Micrófono",
+        "description": "Elige tu micrófono preferido.",
+        "placeholder": "Seleccionar un micrófono",
+        "systemDefault": "Predeterminado del sistema",
+        "systemDefaultWithName": "Predeterminado del sistema ({{deviceName}})",
+        "noDevices": "No hay micrófonos disponibles",
+        "noDevicesHelp": "No se detectaron micrófonos. Por favor verifica tus dispositivos de audio.",
+        "systemDefaultSubtitle": "Usa el micrófono predeterminado del sistema",
+        "disconnected": "Desconectado",
+        "priorityOrder": "Orden de prioridad",
+        "reorder": "Reordenar",
+        "reorderDone": "Listo",
+        "reorderHandle": "Arrastrar para reordenar",
+        "reorderHint": "Arrastra para establecer el orden de respaldo que usa Amical.",
+        "dialog": {
+          "title": "Configurar micrófono",
+          "description": "Amical graba con el micrófono de mayor prioridad que esté conectado."
+        },
+        "toast": {
+          "changed": "Micrófono cambiado a {{deviceName}}",
+          "systemDefault": "Usando micrófono predeterminado del sistema",
+          "changeFailed": "No se pudo cambiar el micrófono"
+        }
+      },
+      "formatting": {
+        "label": "Formato",
+        "badge": "Alfa",
+        "description": "Aplica puntuación y estructura a tus transcripciones.",
+        "cloudOptionLabel": "Amical Cloud",
+        "disabledTooltip": "Sincroniza un modelo de lenguaje o selecciona la transcripción de Amical Cloud para habilitar el formato.",
+        "disabledReason": {
+          "cloudAndSignIn": "Requiere transcripción de Amical Cloud e inicio de sesión",
+          "cloud": "Requiere transcripción de Amical Cloud",
+          "signIn": "Requiere iniciar sesión",
+          "notDownloaded": "No descargado. Descárgalo en Modelos de IA › Lenguaje."
+        },
+        "manageLanguageModels": "Administrar modelos de lenguaje",
+        "modelLabel": "Modelo de formato",
+        "modelDescription": "Elige el modelo usado para dar formato a tu transcripción.",
+        "modelPlaceholder": "Seleccionar un modelo...",
+        "localGroup": "En este equipo",
+        "requiresCloudSpeech": "Requiere transcripción de Amical Cloud.",
+        "switchSpeechModel": "Cambiar modelo de voz",
+        "signInCloud": "Inicia sesión para usar el formato de Amical Cloud.",
+        "signIn": "Iniciar sesión",
+        "cloudReadyFallback": "Usando formato de Amical Cloud. Si cambias el modelo de voz, el formato usará {{model}}.",
+        "cloudReadyNoFallback": "Usando formato de Amical Cloud. Si cambias el modelo de voz, elige otro modelo de formato.",
+        "noLanguageModels": "El formato no se ejecutará: no hay modelo de lenguaje disponible.",
+        "noFormattingModel": "El formato no se ejecutará: elige un modelo de formato.",
+        "syncLanguageModels": "Sincronizar modelos de lenguaje",
+        "downloadLocalModel": "Descargar modelo local",
+        "toast": {
+          "saveFailed": "No se pudo guardar la configuración de formato. Por favor, inténtalo de nuevo.",
+          "loginInBrowser": "Completa el inicio de sesión en tu navegador",
+          "loginStartFailed": "No se pudo iniciar el proceso de inicio de sesión"
+        }
+      }
+    },
+    "shortcuts": {
+      "title": "Atajos",
+      "description": "Configura atajos de teclado para dictado y modos manos libres",
+      "toast": {
+        "pushToTalkUpdated": "Atajo de pulsar para hablar actualizado",
+        "handsFreeUpdated": "Atajo de modo manos libres actualizado",
+        "pasteLastTranscriptUpdated": "Atajo de pegar última transcripción actualizado",
+        "newNoteUpdated": "Atajo de nueva nota actualizado",
+        "draftModeUpdated": "Atajo de Borrador actualizado",
+        "reset": "Atajos restablecidos a los predeterminados"
+      },
+      "pushToTalk": {
+        "label": "Pulsar para hablar",
+        "description": "Mantén presionado para dictar mientras la tecla está presionada"
+      },
+      "handsFree": {
+        "label": "Modo manos libres",
+        "description": "Inicia/detén el dictado presionando una vez para iniciar y otra vez para detener"
+      },
+      "pasteLastTranscript": {
+        "label": "Pegar última transcripción",
+        "description": "Pega tu transcripción más reciente en la aplicación activa"
+      },
+      "newNote": {
+        "label": "Nueva nota",
+        "description": "Abre la ventana de notas y crea una nota nueva"
+      },
+      "draft": {
+        "label": "Borrador",
+        "description": "Mantén presionado para dar una instrucción por voz; revisa el texto generado y luego insértalo"
+      },
+      "allowInjectedKeys": {
+        "label": "Permitir pulsaciones inyectadas",
+        "description": "Permite que las pulsaciones inyectadas activen tus atajos.",
+        "callout": "De forma predeterminada, Amical solo responde a pulsaciones físicas para evitar interferencias inesperadas de herramientas que inyectan teclas, como el escritorio remoto, los conmutadores KVM o los reasignadores de teclas. Actívalo si eso impide que tus atajos funcionen.",
+        "learnMore": "Más información"
+      },
+      "validation": {
+        "noKeysDetected": "No se detectaron teclas",
+        "tooManyKeys": "Demasiadas teclas: usa {{max}} o menos",
+        "invalidKeyCombination": "Combinación de teclas no válida",
+        "alreadyAssigned": "El atajo ya está asignado",
+        "conflictsWithSystem": "{{shortcut}} entra en conflicto con un atajo del sistema",
+        "addModifier": "Agrega una tecla modificadora como {{mod1}}, {{mod2}} o {{mod3}}",
+        "duplicateModifierPairs": "No se pueden usar las teclas {{modifier}} izquierda y derecha juntas",
+        "overlapsWithPushToTalk": "Esto se superpone con tu atajo de Pulsar para hablar y puede causar problemas"
+      },
+      "input": {
+        "pressKeys": "Presiona las teclas...",
+        "unassigned": "Sin asignar",
+        "edit": "Editar atajo",
+        "clear": "Quitar atajo",
+        "cancel": "Cancelar edición",
+        "add": "Añadir atajo"
+      },
+      "reset": {
+        "button": "Restablecer valores predeterminados",
+        "dialog": {
+          "title": "¿Restablecer todos los atajos?",
+          "description": "Esto reemplaza todos tus atajos por los predeterminados.",
+          "confirm": "Restablecer",
+          "cancel": "Cancelar"
+        }
+      }
+    },
+    "notes": {
+      "create": "Crear nota",
+      "loading": "Cargando nota...",
+      "defaultTitleWithDate": "Nota - {{date}}",
+      "untitledTitle": "Nota sin título",
+      "empty": {
+        "title": "Aún no hay notas",
+        "description": "Crea tu primera nota para comenzar"
+      },
+      "notFound": "Nota no encontrada",
+      "backToNotes": "Volver a notas",
+      "toast": {
+        "created": "Nota creada",
+        "createFailed": "No se pudo crear la nota: {{message}}",
+        "emojiUpdated": "Emoji actualizado",
+        "emojiUpdateFailed": "No se pudo actualizar el emoji: {{message}}",
+        "deleted": "Nota eliminada",
+        "deleteFailed": "No se pudo eliminar la nota: {{message}}",
+        "saveFailed": "No se pudieron guardar los cambios",
+        "upgradedToRichNotes": "Tus notas han sido actualizadas a notas enriquecidas con formato markdown.",
+        "loadFailed": "No se pudo cargar la nota"
+      },
+      "note": {
+        "removeEmoji": "Quitar emoji",
+        "titlePlaceholder": "Título de la nota...",
+        "bodyPlaceholder": "Comienza a escribir tu nota...",
+        "edited": "Editado {{date}}",
+        "actions": {
+          "openInNotesWindow": "Abrir en ventana de notas",
+          "delete": "Eliminar"
+        },
+        "deleteDialog": {
+          "title": "Eliminar nota",
+          "description": "¿Estás seguro de que quieres eliminar \"{{title}}\"? Esta acción no se puede deshacer y la nota se eliminará permanentemente.",
+          "cancel": "Cancelar",
+          "deleting": "Eliminando...",
+          "confirm": "Eliminar nota"
+        }
+      },
+      "upcomingEvents": {
+        "title": "Próximos eventos",
+        "takeNotes": "Tomar notas",
+        "empty": "No hay próximos eventos",
+        "connect": {
+          "title": "Conecta tu calendario",
+          "description": "Conecta tu calendario para comenzar",
+          "button": "Conectar calendario"
+        }
+      },
+      "recovery": {
+        "loadFailed": "No se pudo cargar la nota. Ciérrala y vuelve a abrirla para intentarlo de nuevo.",
+        "blocked": "No se pudo convertir esta nota. Sus datos originales se conservan para recuperarla.",
+        "details": "Detalles de recuperación",
+        "deletedNote": "Esta nota se eliminó o no está disponible en esta cuenta.",
+        "recovered": "Esta nota se eliminó en otro dispositivo. Tus cambios se guardaron como una copia en conflicto en tus notas.",
+        "format": "Este formato no se puede guardar como Markdown. Usa negrita, cursiva, tachado o código. Si pegaste texto con un formato no compatible, deshaz esa acción para poder guardar.",
+        "error": "No se pudieron guardar los cambios. Mantén esta ventana abierta e intenta editar de nuevo."
+      },
+      "cloud": {
+        "error": "Guardado en este dispositivo. Hay un problema con la sincronización en la nube: {{reason}}"
+      }
+    },
+    "vocabulary": {
+      "title": "Vocabulario",
+      "description": "Administra tu vocabulario personalizado y los reemplazos de palabras para el dictado.",
+      "addButton": "Agregar palabra",
+      "scope": {
+        "label": "Ámbito del vocabulario",
+        "all": "Todo",
+        "user": "Personal",
+        "org": "Organización",
+        "personalBadge": "Personal",
+        "organizationBadge": "Organización",
+        "addOrganization": "Agregar palabra de la organización",
+        "readOnly": "El vocabulario de la organización es de solo lectura para tu rol actual.",
+        "unavailable": "No hay vocabulario de organización disponible."
+      },
+      "loading": "Cargando vocabulario...",
+      "empty": "No se encontraron palabras en el vocabulario. Agrega tu primera palabra para comenzar.",
+      "toast": {
+        "added": "Palabra agregada al vocabulario",
+        "addFailed": "No se pudo agregar la palabra: {{message}}",
+        "updated": "Vocabulario actualizado",
+        "updateFailed": "No se pudo actualizar la palabra: {{message}}",
+        "deleted": "Palabra eliminada del vocabulario",
+        "deleteFailed": "No se pudo eliminar la palabra: {{message}}"
+      },
+      "dialog": {
+        "addTitle": "Agregar al vocabulario",
+        "editTitle": "Editar vocabulario",
+        "replacementLabel": "Convertir en reemplazo",
+        "misspellingPlaceholder": "Error ortográfico",
+        "correctSpellingPlaceholder": "Ortografía correcta",
+        "newWordPlaceholder": "Agregar una nueva palabra",
+        "cancel": "Cancelar",
+        "saving": "Guardando...",
+        "addWord": "Agregar palabra",
+        "saveChanges": "Guardar cambios"
+      },
+      "delete": {
+        "title": "Eliminar elemento del vocabulario",
+        "description": "¿Estás seguro de que quieres eliminar \"{{item}}\"? Esta acción no se puede deshacer.",
+        "cancel": "Cancelar",
+        "deleting": "Eliminando...",
+        "confirm": "Eliminar"
+      },
+      "learned": {
+        "badge": "Aprendida",
+        "tooltip": "Agregada a partir de tu corrección. Se escuchó como «{{heard}}»."
+      }
+    },
+    "snippets": {
+      "title": "Fragmentos",
+      "description": "Crea disparadores cortos que se expanden en texto más largo mientras dictas.",
+      "addButton": "Agregar",
+      "scope": {
+        "label": "Ámbito del fragmento",
+        "all": "Todo",
+        "user": "Personal",
+        "org": "Organización",
+        "personalBadge": "Personal",
+        "organizationBadge": "Organización",
+        "addOrganization": "Agregar fragmento de la organización",
+        "readOnly": "Los fragmentos de la organización son de solo lectura para tu rol actual.",
+        "unavailable": "No hay fragmentos de organización disponibles."
+      },
+      "loading": "Cargando fragmentos...",
+      "empty": "Todavía no hay fragmentos. Agrega tu primer fragmento para comenzar.",
+      "noResults": "Ningún fragmento coincide con \"{{query}}\".",
+      "search": {
+        "placeholder": "Buscar fragmentos"
+      },
+      "toast": {
+        "added": "Fragmento agregado",
+        "similarToExisting": "Similar al existente \"{{trigger}}\"",
+        "addFailed": "No se pudo agregar el fragmento: {{message}}",
+        "updated": "Fragmento actualizado",
+        "updateFailed": "No se pudo actualizar el fragmento: {{message}}",
+        "deleted": "Fragmento eliminado",
+        "deleteFailed": "No se pudo eliminar el fragmento: {{message}}",
+        "duplicateTrigger": "\"{{trigger}}\" ya existe"
+      },
+      "dialog": {
+        "addTitle": "Agregar fragmento",
+        "editTitle": "Editar fragmento",
+        "triggerLabel": "Disparador",
+        "triggerPlaceholder": "mi enlace de reunión",
+        "contentLabel": "Expansión",
+        "contentPlaceholder": "https://meet.example.com/abc-defg-hij",
+        "cancel": "Cancelar",
+        "saving": "Guardando...",
+        "addSnippet": "Agregar fragmento",
+        "saveChanges": "Guardar cambios"
+      },
+      "delete": {
+        "title": "Eliminar fragmento",
+        "description": "¿Estás seguro de que quieres eliminar el fragmento \"{{trigger}}\"? Esta acción no se puede deshacer.",
+        "cancel": "Cancelar",
+        "deleting": "Eliminando...",
+        "confirm": "Eliminar"
+      }
+    },
+    "aiModels": {
+      "title": "Modelos de IA",
+      "tabs": {
+        "speech": "Voz",
+        "language": "Lenguaje",
+        "embedding": "Embedding"
+      },
+      "modelTypes": {
+        "language": "lenguaje",
+        "embedding": "embedding"
+      },
+      "providers": {
+        "openRouter": "OpenRouter",
+        "ollama": "Ollama",
+        "openAICompatible": "Compatible con OpenAI"
+      },
+      "provider": {
+        "status": {
+          "connected": "Conectado",
+          "disconnected": "Desconectado"
+        },
+        "placeholders": {
+          "openRouter": "Clave API",
+          "ollama": "URL de Ollama (ej., http://localhost:11434)",
+          "openAICompatibleApiKey": "Clave API",
+          "openAICompatibleBaseURL": "URL base (ej., http://localhost:1234/v1)"
+        },
+        "buttons": {
+          "connect": "Conectar",
+          "validating": "Validando...",
+          "syncModels": "Sincronizar modelos",
+          "removeProvider": "Eliminar proveedor"
+        },
+        "removeDialog": {
+          "title": "Eliminar conexión del proveedor",
+          "description": "¿Estás seguro de que quieres eliminar tu conexión de {{provider}}? Esto desconectará y eliminará todos los modelos sincronizados de este proveedor. Esta acción no se puede deshacer.",
+          "cancel": "Cancelar",
+          "confirm": "Eliminar proveedor"
+        },
+        "toast": {
+          "configSaved": "¡Configuración de {{provider}} guardada correctamente!",
+          "configSaveFailed": "No se pudo guardar la configuración de {{provider}}. Por favor, inténtalo de nuevo.",
+          "validated": "¡Conexión de {{provider}} validada correctamente!",
+          "validationFailed": "La validación de {{provider}} falló: {{message}}",
+          "validationError": "Error de validación de {{provider}}: {{message}}",
+          "removed": "¡Proveedor {{provider}} eliminado correctamente!",
+          "removeFailed": "No se pudo eliminar el proveedor {{provider}}. Por favor, inténtalo de nuevo."
+        },
+        "validationFailed": "La validación falló"
+      },
+      "syncedModels": {
+        "title": "Modelos sincronizados",
+        "toast": {
+          "removed": "¡Modelo eliminado correctamente!",
+          "removeFailed": "No se pudo eliminar el modelo. Por favor, inténtalo de nuevo."
+        },
+        "empty": {
+          "title": "Aún no hay modelos sincronizados.",
+          "description": "Conéctate a un proveedor y sincroniza modelos para verlos aquí."
+        },
+        "table": {
+          "name": "Nombre",
+          "provider": "Proveedor",
+          "size": "Tamaño",
+          "context": "Contexto",
+          "actions": "Acciones",
+          "unknown": "Desconocido",
+          "remove": "Eliminar modelo"
+        },
+        "deleteDialog": {
+          "title": "Confirmar eliminación",
+          "description": "¿Estás seguro de que quieres eliminar \"{{modelName}}\" de tus modelos sincronizados? Esta acción no se puede deshacer.",
+          "cancel": "Cancelar",
+          "confirm": "Eliminar modelo"
+        }
+      },
+      "syncDialog": {
+        "title": "Seleccionar modelos de {{modelType}} de {{provider}}",
+        "description": "Elige qué modelos de {{modelType}} quieres sincronizar de {{provider}}.",
+        "fetching": "Obteniendo modelos{{available}}...",
+        "available": " disponibles",
+        "fetchFailed": "No se pudieron obtener los modelos",
+        "fetchFailedWithMessage": "No se pudieron obtener los modelos: {{message}}",
+        "searchPlaceholder": "Buscar modelos...",
+        "clear": "Limpiar",
+        "size": "Tamaño: {{size}}",
+        "context": "Contexto: {{context}}",
+        "cancel": "Cancelar",
+        "syncing": "Sincronizando...",
+        "syncButton": "Sincronizar {{count}} modelo",
+        "syncButton_other": "Sincronizar {{count}} modelos",
+        "toast": {
+          "synced": "¡Modelos sincronizados con la base de datos correctamente!",
+          "syncFailed": "No se pudieron sincronizar los modelos con la base de datos. Por favor, inténtalo de nuevo."
+        }
+      },
+      "speech": {
+        "loading": "Cargando modelos...",
+        "availableModels": "Modelos disponibles",
+        "localUnsupported": "Requiere macOS 15 o posterior",
+        "table": {
+          "model": "Modelo",
+          "features": "Características",
+          "speed": "Velocidad",
+          "accuracy": "Precisión"
+        },
+        "providerIconAlt": "Ícono de {{provider}}",
+        "cloudFormatting": {
+          "badge": "Formato disponible",
+          "tooltip": "El formato en la nube está disponible cuando este modelo está seleccionado.",
+          "signInTitle": "Inicia sesión para usar el modelo en la nube"
+        },
+        "actions": {
+          "downloadTitle": "Haz clic para descargar",
+          "downloadAria": "Descargar {{modelName}}",
+          "cancelDownloadTitle": "Haz clic para cancelar la descarga",
+          "cancelDownloadAria": "Cancelar descarga de {{modelName}}",
+          "deleteTitle": "Haz clic para eliminar el modelo",
+          "deleteAria": "Eliminar {{modelName}}"
+        },
+        "deleteDialog": {
+          "title": "Eliminar modelo",
+          "description": "¿Estás seguro de que quieres eliminar este modelo? Esta acción no se puede deshacer y necesitarás descargar el modelo de nuevo si quieres usarlo.",
+          "cancel": "Cancelar",
+          "confirm": "Eliminar"
+        },
+        "loginDialog": {
+          "title": "Se requiere iniciar sesión",
+          "description": "Para usar la transcripción de Amical Cloud, necesitas iniciar sesión con tu cuenta de Amical. Esto permite la transcripción segura en la nube con alta precisión.",
+          "browserNotice": "Después de hacer clic en \"Iniciar sesión\", serás redirigido a tu navegador para completar el proceso de inicio de sesión.",
+          "cloudBenefit": "Transcripción en la nube rápida y precisa",
+          "cancel": "Cancelar",
+          "openingBrowser": "Abriendo navegador...",
+          "signIn": "Iniciar sesión"
+        },
+        "toast": {
+          "downloadStartFailed": "No se pudo iniciar la descarga",
+          "downloadCancelFailed": "No se pudo cancelar la descarga",
+          "deleteFailed": "No se pudo eliminar el modelo",
+          "cloudSelected": "Amical Cloud seleccionado. Formato en la nube habilitado.",
+          "selectFailed": "No se pudo seleccionar el modelo",
+          "loginInBrowser": "Por favor completa el inicio de sesión en tu navegador",
+          "loginStartFailed": "No se pudo iniciar el proceso de inicio de sesión",
+          "downloadFailed": "La descarga falló: {{message}}",
+          "loginSuccess": "¡Inicio de sesión exitoso!"
+        },
+        "loadAtStartup": {
+          "label": "Cargar el modelo de voz al iniciar",
+          "description": "Carga el modelo de voz local al iniciar Amical para una transcripción más rápida."
+        }
+      },
+      "language": {
+        "tabs": {
+          "local": "Local",
+          "providers": "Proveedores"
+        },
+        "formattingModel": {
+          "description": "Añade modelos aquí. Elige cuál usar en Dictado › Formato.",
+          "change": "Cambiar",
+          "none": "Ninguno"
+        },
+        "local": {
+          "description": "Descarga un modelo para formatear tus dictados en este equipo.",
+          "table": {
+            "quality": "Calidad"
+          },
+          "footnote": "Se usa para formatear. Necesita unos 3 GB de memoria libre mientras se usa.",
+          "keepInMemory": {
+            "label": "Mantener en memoria",
+            "description": "Quitar el modelo de la memoria la libera. El modelo se vuelve a cargar cuando empiezas a dictar.",
+            "options": {
+              "always": "Siempre (cargar al iniciar)",
+              "minutes10": "Quitar de la memoria tras 10 minutos",
+              "minutes30": "Quitar de la memoria tras 30 minutos",
+              "hour1": "Quitar de la memoria tras 1 hora"
+            }
+          }
+        }
+      }
+    }
+  }
+}

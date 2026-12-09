@@ -1,0 +1,976 @@
+name: Release
+
+on:
+  pull_request:
+  push:
+    # Pushing to a preview/* branch auto-builds signed, notarized installers for
+    # testing. event_name is "push" (not "pull_request"), so the build job takes
+    # the signed path; the release job stays skipped (it needs a tag/dispatch),
+    # so nothing is published — grab the installers from the run's Artifacts.
+    branches:
+      - "preview/**"
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g., v0.0.6)"
+        required: true
+        type: string
+
+jobs:
+  build:
+    name: Build ${{ matrix.os == 'macos' && 'macOS' || 'Windows' }} (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        # bash, not pwsh: pwsh adds its module paths to PSModulePath, and a
+        # child powershell.exe (Expand-Archive in @posthog/cli postinstall and
+        # download-node-binaries.ts) then loads a module that fails in Windows
+        # PowerShell 5.1.
+        shell: bash
+    strategy:
+      matrix:
+        include:
+          - os: macos
+            arch: arm64
+            runner: macos-latest
+          - os: macos
+            arch: x64
+            runner: macos-15-intel
+          - os: windows
+            arch: x64
+            runner: windows-2025-vs2026
+          - os: windows
+            arch: arm64
+            runner: windows-11-vs2026-arm
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.tag || github.ref }}
+          fetch-depth: 0
+          submodules: recursive
+
+      - name: Verify architecture
+        if: matrix.os == 'macos'
+        run: |
+          CURRENT_ARCH=$(uname -m)
+          echo "Current shell architecture: $CURRENT_ARCH"
+          echo "Target architecture: ${{ matrix.arch }}"
+          echo "Arch command output: $(arch)"
+
+          if [[ "${{ matrix.arch }}" == "x64" ]]; then
+            if [[ "$CURRENT_ARCH" != "x86_64" ]]; then
+              echo "ERROR: Expected x86_64 architecture but got $CURRENT_ARCH"
+              exit 1
+            fi
+            echo "✓ Architecture verified: Running as native x86_64 on Intel hardware"
+          elif [[ "${{ matrix.arch }}" == "arm64" ]]; then
+            if [[ "$CURRENT_ARCH" != "arm64" ]]; then
+              echo "ERROR: Expected arm64 architecture but got $CURRENT_ARCH"
+              exit 1
+            fi
+            echo "✓ Architecture verified: Running as native arm64"
+          fi
+
+      - name: Record checked-out commit
+        shell: bash
+        run: echo "POSTHOG_RELEASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          # 24.2 to at least 24.6 (atm of writing this) has issues with symlink deref in nested directories
+          node-version: "24.1.0"
+          architecture: ${{ matrix.arch }}
+
+      - name: Setup pnpm
+        # Runs after Node.js: pnpm 11 needs Node.js 22 or later. The version
+        # comes from packageManager in package.json.
+        uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      - name: Install Vulkan SDK
+        if: matrix.os == 'windows' && matrix.arch == 'x64'
+        shell: pwsh
+        env:
+          VULKAN_VERSION: 1.4.363.0
+        run: |
+          curl.exe -fL -o "$env:RUNNER_TEMP\VulkanSDK-Installer.exe" "https://sdk.lunarg.com/sdk/download/$env:VULKAN_VERSION/windows/vulkansdk-windows-X64-$env:VULKAN_VERSION.exe"
+          & "$env:RUNNER_TEMP\VulkanSDK-Installer.exe" --root "C:\VulkanSDK\$env:VULKAN_VERSION" --accept-licenses --default-answer --confirm-command install
+          Add-Content $env:GITHUB_ENV "VULKAN_SDK=C:\VulkanSDK\$env:VULKAN_VERSION"
+          Add-Content $env:GITHUB_PATH "C:\VulkanSDK\$env:VULKAN_VERSION\Bin"
+
+      - name: Log Node.js architecture and platform
+        run: |
+          echo "=== Node.js Process Information ==="
+          node -e "console.log('process.arch:', process.arch)"
+          node -e "console.log('process.platform:', process.platform)"
+          echo ""
+
+      - name: Install dependencies
+        env:
+          GGML_NATIVE: OFF # ensure postinstall builds avoid i8mm on CI runners
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Electron binary
+        run: pnpm --filter @amical/desktop exec install-electron
+
+      - name: Smoke test Windows native dependencies
+        if: matrix.os == 'windows'
+        working-directory: apps/desktop
+        run: pnpm test:native-dependencies
+
+      - name: Build whisper and llama wrapper JS
+        run: pnpm --filter @amical/whisper-wrapper --filter @amical/llama-wrapper build
+
+      - name: Build whisper native binaries
+        env:
+          GGML_NATIVE: OFF # CI mac runners lack i8mm support; keep CPU features conservative here
+        run: pnpm --filter @amical/whisper-wrapper build:native
+
+      - name: Build whisper native binaries (vulkan)
+        if: matrix.os == 'windows' && matrix.arch == 'x64'
+        env:
+          GGML_NATIVE: OFF
+        run: pnpm --filter @amical/whisper-wrapper build:native:vulkan
+
+      - name: Build llama native binaries (vulkan)
+        # pnpm install already built the default llama variants (postinstall).
+        if: matrix.os == 'windows' && matrix.arch == 'x64'
+        env:
+          GGML_NATIVE: OFF
+          LLAMA_TARGETS: win32-x64-vulkan
+        run: pnpm --filter @amical/llama-wrapper build:native
+
+      - name: Smoke test whisper and llama native binaries
+        run: pnpm --filter @amical/whisper-wrapper --filter @amical/llama-wrapper test:load
+
+      - name: Download Node.js binaries
+        working-directory: apps/desktop
+        run: pnpm download-node
+
+      - name: Import Developer ID cert
+        if: matrix.os == 'macos' && github.event_name != 'pull_request'
+        uses: apple-actions/import-codesign-certs@v3
+        with:
+          p12-file-base64: ${{ secrets.DEVELOPER_CERT_BASE64 }}
+          p12-password: ${{ secrets.DEVELOPER_CERT_PASSPHRASE }}
+
+      - name: List signing identities (debug)
+        if: matrix.os == 'macos' && github.event_name != 'pull_request'
+        run: security find-identity -v -p codesigning
+
+      - name: Build artifacts (macOS release)
+        if: matrix.os == 'macos' && github.event_name != 'pull_request'
+        working-directory: apps/desktop
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+          SKIP_CODESIGNING: false
+          SKIP_NOTARIZATION: false
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          CODESIGNING_IDENTITY: ${{ secrets.CODESIGNING_IDENTITY }}
+          POSTHOG_HOST: https://app.posthog.com
+          TELEMETRY_ENABLED: true
+          POSTHOG_API_KEY: ${{ secrets.POSTHOG_API_KEY }}
+          POSTHOG_SOURCE_MAP_UPLOAD: ${{ (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && 'true' || 'false' }}
+          POSTHOG_PERSONAL_API_KEY: ${{ secrets.POSTHOG_PERSONAL_API_KEY }}
+          POSTHOG_PROJECT_ID: ${{ secrets.POSTHOG_PROJECT_ID }}
+          FEEDBACK_SURVEY_ID: ${{ secrets.FEEDBACK_SURVEY_ID }}
+          GLEAP_API_KEY: ${{ secrets.GLEAP_API_KEY }}
+          AUTH_CLIENT_ID: ${{ secrets.AUTH_CLIENT_ID }}
+          AUTHORIZATION_ENDPOINT: ${{ secrets.AUTHORIZATION_ENDPOINT }}
+          AUTH_TOKEN_ENDPOINT: ${{ secrets.AUTH_TOKEN_ENDPOINT }}
+          API_ENDPOINT: ${{ secrets.API_ENDPOINT }}
+          AUTH_REDIRECT_URI: ${{ secrets.AUTH_REDIRECT_URI }}
+          CORE_API_URL: ${{ secrets.CORE_API_URL }}
+          SEQUENZY_PUBLIC_KEY: ${{ secrets.SEQUENZY_PUBLIC_KEY }}
+          SEQUENZY_COMPANY_ID: ${{ secrets.SEQUENZY_COMPANY_ID }}
+        run: |
+          echo "Building macOS ${{ matrix.arch }} artifacts"
+          pnpm make:${{ matrix.arch }}
+
+      - name: Build artifacts (macOS PR)
+        if: matrix.os == 'macos' && github.event_name == 'pull_request'
+        working-directory: apps/desktop
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+          SKIP_CODESIGNING: "true"
+          SKIP_NOTARIZATION: "true"
+          TELEMETRY_ENABLED: "false"
+          POSTHOG_HOST: https://app.posthog.com
+          POSTHOG_API_KEY: ""
+          FEEDBACK_SURVEY_ID: ""
+          AUTH_CLIENT_ID: ""
+          AUTHORIZATION_ENDPOINT: ""
+          AUTH_TOKEN_ENDPOINT: ""
+          API_ENDPOINT: ""
+          AUTH_REDIRECT_URI: ""
+        run: |
+          echo "Building unsigned macOS ${{ matrix.arch }} PR artifacts"
+          pnpm make:${{ matrix.arch }}
+
+      - name: Build artifacts (Windows release)
+        if: matrix.os == 'windows' && github.event_name != 'pull_request'
+        working-directory: apps/desktop
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+          POSTHOG_HOST: https://app.posthog.com
+          TELEMETRY_ENABLED: true
+          POSTHOG_API_KEY: ${{ secrets.POSTHOG_API_KEY }}
+          POSTHOG_SOURCE_MAP_UPLOAD: ${{ (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && 'true' || 'false' }}
+          POSTHOG_PERSONAL_API_KEY: ${{ secrets.POSTHOG_PERSONAL_API_KEY }}
+          POSTHOG_PROJECT_ID: ${{ secrets.POSTHOG_PROJECT_ID }}
+          FEEDBACK_SURVEY_ID: ${{ secrets.FEEDBACK_SURVEY_ID }}
+          GLEAP_API_KEY: ${{ secrets.GLEAP_API_KEY }}
+          AUTH_CLIENT_ID: ${{ secrets.AUTH_CLIENT_ID }}
+          AUTHORIZATION_ENDPOINT: ${{ secrets.AUTHORIZATION_ENDPOINT }}
+          AUTH_TOKEN_ENDPOINT: ${{ secrets.AUTH_TOKEN_ENDPOINT }}
+          API_ENDPOINT: ${{ secrets.API_ENDPOINT }}
+          AUTH_REDIRECT_URI: ${{ secrets.AUTH_REDIRECT_URI }}
+          CORE_API_URL: ${{ secrets.CORE_API_URL }}
+          SEQUENZY_PUBLIC_KEY: ${{ secrets.SEQUENZY_PUBLIC_KEY }}
+          SEQUENZY_COMPANY_ID: ${{ secrets.SEQUENZY_COMPANY_ID }}
+        run: |
+          echo "Packaging unsigned Windows ${{ matrix.arch }} app"
+          pnpm package:windows:${{ matrix.arch }}
+
+      - name: Verify packaged Windows architecture (release)
+        if: matrix.os == 'windows' && github.event_name != 'pull_request'
+        working-directory: apps/desktop
+        run: pnpm verify:windows-package ${{ matrix.arch }}
+
+      - name: Build Windows package signing catalog
+        if: matrix.os == 'windows' && github.event_name != 'pull_request'
+        id: windows_package_catalog
+        shell: pwsh
+        run: |
+          $packageRoot = Join-Path $env:GITHUB_WORKSPACE "apps\desktop\out\Amical-win32-${{ matrix.arch }}"
+          $catalogPath = Join-Path $packageRoot "artifact-signing-package-catalog.txt"
+
+          $isPortableExecutable = {
+            param([string]$Path)
+            try {
+              $stream = [System.IO.File]::OpenRead($Path)
+              try {
+                $buffer = New-Object byte[] 2
+                $read = $stream.Read($buffer, 0, 2)
+                return $read -eq 2 -and $buffer[0] -eq 0x4D -and $buffer[1] -eq 0x5A
+              } finally {
+                $stream.Dispose()
+              }
+            } catch {
+              return $false
+            }
+          }
+
+          $targets = Get-ChildItem -Path $packageRoot -Recurse -File |
+            Where-Object { $_.Extension -in '.exe', '.node' } |
+            Where-Object { & $isPortableExecutable $_.FullName } |
+            ForEach-Object { [System.IO.Path]::GetRelativePath($packageRoot, $_.FullName) }
+
+          if (-not $targets) {
+            throw "No signable Windows binaries found in $packageRoot"
+          }
+
+          $targets | Set-Content -Path $catalogPath -Encoding utf8
+
+          "catalog_path=$catalogPath" >> $env:GITHUB_OUTPUT
+
+      - name: Install x64 .NET runtime for Windows Arm signing
+        if: matrix.os == 'windows' && matrix.arch == 'arm64' && github.event_name != 'pull_request'
+        shell: pwsh
+        run: |
+          # The Artifact Signing dlib is x64 and needs an x64 .NET 8 runtime,
+          # even though Windows 11 Arm can emulate the x64 signing process.
+          $installDir = Join-Path $env:ProgramFiles "dotnet\x64"
+          $installScript = Join-Path $env:RUNNER_TEMP "dotnet-install.ps1"
+          Invoke-WebRequest https://dot.net/v1/dotnet-install.ps1 -OutFile $installScript
+          & $installScript -Runtime dotnet -Channel 8.0 -Architecture x64 -InstallDir $installDir -NoPath
+
+          $dotnet = Join-Path $installDir "dotnet.exe"
+          if (-not (Test-Path $dotnet)) {
+            throw "x64 dotnet executable was not installed at $dotnet"
+          }
+
+          $runtimes = @(& $dotnet --list-runtimes)
+          if ($LASTEXITCODE -ne 0) {
+            throw "x64 dotnet runtime check failed with exit code $LASTEXITCODE"
+          }
+          $runtimes | Write-Output
+          if (($runtimes -join "`n") -notmatch "(?m)^Microsoft\.NETCore\.App 8\.") {
+            throw "x64 .NET 8 runtime was not found under $installDir"
+          }
+
+          "DOTNET_ROOT_X64=$installDir" >> $env:GITHUB_ENV
+
+      - name: Prepare Windows signing (Artifact Signing dlib)
+        if: matrix.os == 'windows' && github.event_name != 'pull_request'
+        id: windows_signing
+        shell: pwsh
+        run: |
+          # Microsoft's artifact-signing-action does not support Windows Arm
+          # runners. Use its supported signtool integration directly; the x64
+          # signing client runs under Windows 11 Arm emulation and signs either
+          # x64 or Arm64 PE files.
+          # Squirrel's releasify generates the app-launcher stub and Update.exe
+          # during make, so those must be signed inside releasify (windowsSign in
+          # forge.config.ts). The same dlib is reused for that pass.
+          $client = Join-Path $env:RUNNER_TEMP "trusted-signing-client"
+          # Microsoft.Trusted.Signing.Client was renamed; the dlib inside kept its name
+          nuget install Microsoft.ArtifactSigning.Client -x -NonInteractive -Source https://api.nuget.org/v3/index.json -OutputDirectory $client | Out-Null
+          $dlib = Join-Path $client "Microsoft.ArtifactSigning.Client\bin\x64\Azure.CodeSigning.Dlib.dll"
+          if (-not (Test-Path $dlib)) { throw "Azure.CodeSigning.Dlib.dll not found under $client" }
+
+          $metadata = Join-Path $client "metadata.json"
+          @{
+            Endpoint               = "${{ secrets.AZURE_CODESIGN_ENDPOINT }}"
+            CodeSigningAccountName = "${{ secrets.AZURE_CODESIGN_ACCOUNT_NAME }}"
+            CertificateProfileName = "${{ secrets.AZURE_CODESIGN_PROFILE_NAME }}"
+            CorrelationId          = "${{ secrets.AZURE_CODESIGN_CORRELATION_ID || github.run_id }}"
+          } | ConvertTo-Json | Set-Content -Path $metadata -Encoding utf8
+
+          $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\signtool.exe" -ErrorAction SilentlyContinue |
+            Sort-Object { [version]$_.Directory.Parent.Name } |
+            Select-Object -Last 1 -ExpandProperty FullName
+          if (-not $signtool) { throw "signtool.exe not found in the Windows SDK" }
+
+          "signtool_path=$signtool" >> $env:GITHUB_OUTPUT
+          "dlib_path=$dlib" >> $env:GITHUB_OUTPUT
+          "metadata_path=$metadata" >> $env:GITHUB_OUTPUT
+          "sign_params=/v /dlib $dlib /dmdf $metadata" >> $env:GITHUB_OUTPUT
+
+      - name: Sign packaged Windows app (x64)
+        if: matrix.os == 'windows' && matrix.arch == 'x64' && github.event_name != 'pull_request'
+        uses: azure/artifact-signing-action@v1
+        with:
+          azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          azure-client-secret: ${{ secrets.AZURE_CLIENT_SECRET }}
+          azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          endpoint: ${{ secrets.AZURE_CODESIGN_ENDPOINT }}
+          signing-account-name: ${{ secrets.AZURE_CODESIGN_ACCOUNT_NAME }}
+          certificate-profile-name: ${{ secrets.AZURE_CODESIGN_PROFILE_NAME }}
+          correlation-id: ${{ secrets.AZURE_CODESIGN_CORRELATION_ID || github.run_id }}
+          files-catalog: ${{ steps.windows_package_catalog.outputs.catalog_path }}
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+          description: Amical
+          description-url: https://amical.ai
+
+      - name: Sign packaged Windows app (ARM64)
+        if: matrix.os == 'windows' && matrix.arch == 'arm64' && github.event_name != 'pull_request'
+        shell: pwsh
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+        run: |
+          $packageRoot = Join-Path $env:GITHUB_WORKSPACE "apps\desktop\out\Amical-win32-${{ matrix.arch }}"
+          $targets = @(
+            Get-Content "${{ steps.windows_package_catalog.outputs.catalog_path }}" |
+              Where-Object { $_ } |
+              ForEach-Object { Join-Path $packageRoot $_ }
+          )
+          if ($targets.Count -eq 0) { throw "Windows signing catalog is empty" }
+
+          $signtool = "${{ steps.windows_signing.outputs.signtool_path }}"
+          $dlib = "${{ steps.windows_signing.outputs.dlib_path }}"
+          $metadata = "${{ steps.windows_signing.outputs.metadata_path }}"
+          & $signtool sign /v /fd SHA256 /tr http://timestamp.acs.microsoft.com /td SHA256 /d Amical /du https://amical.ai /dlib $dlib /dmdf $metadata $targets
+          if ($LASTEXITCODE -ne 0) {
+            throw "signtool failed with exit code $LASTEXITCODE"
+          }
+
+      - name: Build Windows installer from signed package
+        if: matrix.os == 'windows' && github.event_name != 'pull_request'
+        working-directory: apps/desktop
+        env:
+          # Consumed by windowsSign in forge.config.ts to sign the
+          # Squirrel-generated binaries (stub launcher, Update.exe) in-releasify.
+          WINDOWS_SIGN_WITH_PARAMS: ${{ steps.windows_signing.outputs.sign_params }}
+          WINDOWS_SIGNTOOL_PATH: ${{ steps.windows_signing.outputs.signtool_path }}
+          # The Trusted Signing dlib authenticates via EnvironmentCredential.
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+        run: |
+          echo "Making Windows installer from signed package"
+          pnpm exec electron-forge make --platform=win32 --arch=${{ matrix.arch }} --skip-package
+
+      - name: Verify Windows artifact signatures
+        if: matrix.os == 'windows' && github.event_name != 'pull_request'
+        shell: pwsh
+        run: |
+          # Releasify signs Setup.exe and everything it packs (windowsSign in
+          # forge.config.ts); the packaged-app pass signs the .exe/.node natives.
+          # Gate the release on every PE artifact carrying a valid, timestamped
+          # signature so a silent degradation in either pass fails the build.
+          $makeDir = Join-Path $env:GITHUB_WORKSPACE "apps\desktop\out\make\squirrel.windows\${{ matrix.arch }}"
+
+          $isPortableExecutable = {
+            param([string]$Path)
+            try {
+              $stream = [System.IO.File]::OpenRead($Path)
+              try {
+                $buffer = New-Object byte[] 2
+                $read = $stream.Read($buffer, 0, 2)
+                return $read -eq 2 -and $buffer[0] -eq 0x4D -and $buffer[1] -eq 0x5A
+              } finally {
+                $stream.Dispose()
+              }
+            } catch {
+              return $false
+            }
+          }
+
+          # Setup.exe + the nupkg contents (stub launcher, squirrel.exe/Update.exe,
+          # app binaries, native .node modules, Electron DLLs). The MZ-header check
+          # skips the bundled macOS/Linux binaries, which aren't PE files.
+          $targets = @(Get-ChildItem $makeDir -File -Filter "*.exe" | Select-Object -ExpandProperty FullName)
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          foreach ($nupkg in Get-ChildItem $makeDir -File -Filter "*.nupkg") {
+            $extractDir = Join-Path $env:RUNNER_TEMP "verify-$($nupkg.BaseName)"
+            [System.IO.Compression.ZipFile]::ExtractToDirectory($nupkg.FullName, $extractDir)
+            $targets += Get-ChildItem $extractDir -Recurse -File |
+              Where-Object { & $isPortableExecutable $_.FullName } |
+              Select-Object -ExpandProperty FullName
+          }
+          if ($targets.Count -eq 0) { throw "No Windows artifacts found to verify in $makeDir" }
+
+          $failures = @()
+          foreach ($t in $targets) {
+            $sig = Get-AuthenticodeSignature $t
+            $timestamped = $null -ne $sig.TimeStamperCertificate
+            $subject = if ($sig.SignerCertificate) { ($sig.SignerCertificate.Subject -split ',')[0] } else { "<unsigned>" }
+            "{0,-12} ts={1,-5} {2,-40} {3}" -f $sig.Status, $timestamped, $subject, $t
+            if ($sig.Status -ne "Valid" -or -not $timestamped) { $failures += $t }
+          }
+
+          if ($failures.Count -gt 0) {
+            Write-Output "`nFailed signature verification:"
+            $failures | ForEach-Object { Write-Output "  $_" }
+            throw "$($failures.Count) of $($targets.Count) Windows artifact(s) failed signature verification"
+          }
+          Write-Output "`nAll $($targets.Count) PE artifacts are signed and timestamped"
+
+      - name: Build artifacts (Windows PR)
+        if: matrix.os == 'windows' && github.event_name == 'pull_request'
+        working-directory: apps/desktop
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+          TELEMETRY_ENABLED: "false"
+          POSTHOG_HOST: https://app.posthog.com
+          POSTHOG_API_KEY: ""
+          FEEDBACK_SURVEY_ID: ""
+          AUTH_CLIENT_ID: ""
+          AUTHORIZATION_ENDPOINT: ""
+          AUTH_TOKEN_ENDPOINT: ""
+          API_ENDPOINT: ""
+          AUTH_REDIRECT_URI: ""
+        run: |
+          echo "Building Windows ${{ matrix.arch }} PR artifacts"
+          pnpm make:windows:${{ matrix.arch }}
+
+      - name: Verify packaged Windows architecture (PR)
+        if: matrix.os == 'windows' && github.event_name == 'pull_request'
+        working-directory: apps/desktop
+        run: pnpm verify:windows-package ${{ matrix.arch }}
+
+      - name: Get version from package.json
+        id: package_version
+        working-directory: apps/desktop
+        shell: bash
+        run: echo "version=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
+
+      - name: Rename artifacts (macOS)
+        if: matrix.os == 'macos'
+        shell: bash
+        run: |
+          make_dir="apps/desktop/out/make"
+          if [ ! -d "$make_dir" ]; then
+            echo "::error::Build produced no artifacts: $make_dir is missing. The macOS build step likely failed upstream (e.g. an out-of-memory crash during 'electron-forge make')."
+            exit 1
+          fi
+          cd "$make_dir"
+          shopt -s nullglob
+          dmgs=(*.dmg)
+          if [ ${#dmgs[@]} -eq 0 ]; then
+            echo "::error::No .dmg found in $make_dir. The macOS build did not produce a disk image."
+            exit 1
+          fi
+          for dmg in "${dmgs[@]}"; do
+            mv "$dmg" "Amical-macos-${{ matrix.arch }}.dmg"
+            echo "Renamed $dmg → Amical-macos-${{ matrix.arch }}.dmg"
+          done
+
+      - name: Rename artifacts (Windows)
+        if: matrix.os == 'windows'
+        shell: bash
+        run: |
+          make_dir="apps/desktop/out/make/squirrel.windows/${{ matrix.arch }}"
+          if [ ! -d "$make_dir" ]; then
+            echo "::error::Build produced no artifacts: $make_dir is missing. The Windows build/installer step likely failed upstream."
+            exit 1
+          fi
+          cd "$make_dir"
+          shopt -s nullglob
+          exes=(*.exe)
+          if [ ${#exes[@]} -eq 0 ]; then
+            echo "::error::No .exe found in $make_dir. The Windows build did not produce an installer."
+            exit 1
+          fi
+          for exe in "${exes[@]}"; do
+            mv "$exe" "Amical-windows-${{ matrix.arch }}.exe"
+            echo "Renamed $exe → Amical-windows-${{ matrix.arch }}.exe"
+          done
+
+          nupkgs=(*.nupkg)
+          if [ ${#nupkgs[@]} -ne 1 ]; then
+            echo "::error::Expected exactly one .nupkg in $make_dir, found ${#nupkgs[@]}."
+            exit 1
+          fi
+          source_nupkg="${nupkgs[0]}"
+          if [[ "$source_nupkg" != Amical-*-full.nupkg ]]; then
+            echo "::error::Unexpected Squirrel package name: $source_nupkg"
+            exit 1
+          fi
+
+          named_nupkg="Amical-windows-${{ matrix.arch }}-${source_nupkg#Amical-}"
+          named_releases="RELEASES-windows-${{ matrix.arch }}"
+          source_entries=$(awk -v package="$source_nupkg" '
+            $2 == package { count++ }
+            END { print count + 0 }
+          ' RELEASES)
+          if [ "$source_entries" -ne 1 ]; then
+            echo "::error::Expected RELEASES to reference $source_nupkg exactly once, found $source_entries entries."
+            exit 1
+          fi
+
+          awk -v old="$source_nupkg" -v new="$named_nupkg" '
+            $2 == old { $2 = new; print }
+          ' RELEASES > "$named_releases"
+          if [ "${{ matrix.arch }}" = "arm64" ]; then
+            mv "$source_nupkg" "$named_nupkg"
+            rm RELEASES
+          else
+            cp "$source_nupkg" "$named_nupkg"
+          fi
+          echo "Created $named_nupkg and $named_releases"
+
+      - name: Upload artifacts (macOS)
+        if: matrix.os == 'macos'
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-${{ matrix.arch }}
+          path: |
+            apps/desktop/out/make/Amical-macos-${{ matrix.arch }}.dmg
+            apps/desktop/out/make/zip/darwin/${{ matrix.arch }}/*.zip
+
+      - name: Upload artifacts (Windows)
+        if: matrix.os == 'windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-${{ matrix.arch }}
+          path: |
+            apps/desktop/out/make/squirrel.windows/${{ matrix.arch }}/Amical-windows-${{ matrix.arch }}.exe
+            apps/desktop/out/make/squirrel.windows/${{ matrix.arch }}/*.nupkg
+            apps/desktop/out/make/squirrel.windows/${{ matrix.arch }}/RELEASES*
+
+  release:
+    name: Create Release
+    needs: build
+    if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.tag || github.ref }}
+          fetch-depth: 0
+
+      - name: Get version from package.json
+        id: package_version
+        working-directory: apps/desktop
+        run: echo "version=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
+
+      - name: Resolve release context
+        id: release_context
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            CURRENT_TAG="${{ github.event.inputs.tag }}"
+            CURRENT_TAG="${CURRENT_TAG#refs/tags/}"
+            CURRENT_REF="refs/tags/${CURRENT_TAG}"
+
+            if ! git rev-parse --verify --quiet "${CURRENT_REF}^{commit}" >/dev/null; then
+              echo "Tag ${CURRENT_TAG} does not exist"
+              exit 1
+            fi
+
+            CURRENT_SHA=$(git rev-parse "${CURRENT_REF}^{commit}")
+          elif [[ "${{ github.ref_type }}" == "tag" ]]; then
+            CURRENT_TAG="${{ github.ref_name }}"
+            CURRENT_REF="${{ github.ref }}"
+            CURRENT_SHA=$(git rev-parse "${CURRENT_REF}^{commit}")
+          else
+            CURRENT_TAG="${{ github.ref_name }}"
+            CURRENT_REF="${{ github.ref }}"
+            CURRENT_SHA="${{ github.sha }}"
+          fi
+
+          if [[ ! "$CURRENT_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Release tag must be semver-formatted, e.g. v1.2.3 or v1.2.3-beta.1"
+            exit 1
+          fi
+
+          if [[ "$CURRENT_TAG" == *-* ]]; then
+            IS_PRERELEASE=true
+          else
+            IS_PRERELEASE=false
+          fi
+
+          echo "current_tag=$CURRENT_TAG" >> "$GITHUB_OUTPUT"
+          echo "current_ref=$CURRENT_REF" >> "$GITHUB_OUTPUT"
+          echo "current_sha=$CURRENT_SHA" >> "$GITHUB_OUTPUT"
+          echo "is_prerelease=$IS_PRERELEASE" >> "$GITHUB_OUTPUT"
+
+      - name: Generate changelog
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          CURRENT_TAG="${{ steps.release_context.outputs.current_tag }}"
+          CURRENT_REF="${{ steps.release_context.outputs.current_ref }}"
+          CURRENT_SHA="${{ steps.release_context.outputs.current_sha }}"
+          IS_PRERELEASE="${{ steps.release_context.outputs.is_prerelease }}"
+          VERSION="${{ steps.package_version.outputs.version }}"
+
+          echo "Resolved release target: ${CURRENT_TAG} (${CURRENT_REF} -> ${CURRENT_SHA})"
+          echo "Treating release as prerelease=${IS_PRERELEASE}"
+
+          FEATURE_REGEX='^[[:space:]]*[Ff][Ee][Aa][Tt](\([^)]*\))?[[:space:]]*:[[:space:]]*'
+          FIX_REGEX='^[[:space:]]*[Ff][Ii][Xx](\([^)]*\))?[[:space:]]*:[[:space:]]*'
+          RELEASE_REGEX='^[[:space:]]*[Cc][Hh][Oo][Rr][Ee](\([^)]*\))?[[:space:]]*:[[:space:]]*[Rr][Ee][Ll][Ee][Aa][Ss][Ee]'
+
+          format_commits() {
+            local category="$1"
+            git log --no-merges --format='%s%x1f%h' "$RANGE" |
+              while IFS=$'\x1f' read -r msg hash; do
+                [[ -n "$msg" && -n "$hash" ]] || continue
+
+                case "$category" in
+                  features)
+                    [[ "$msg" =~ $FEATURE_REGEX ]] || continue
+                    clean=$(printf '%s' "$msg" | sed -E 's/^[[:space:]]*feat(\([^)]*\))?[[:space:]]*:[[:space:]]*//I')
+                    scope=$(printf '%s' "$msg" | sed -nE 's/^[[:space:]]*feat\(([^)]*)\).*/\1/Ip')
+                    ;;
+                  fixes)
+                    [[ "$msg" =~ $FIX_REGEX ]] || continue
+                    clean=$(printf '%s' "$msg" | sed -E 's/^[[:space:]]*fix(\([^)]*\))?[[:space:]]*:[[:space:]]*//I')
+                    scope=$(printf '%s' "$msg" | sed -nE 's/^[[:space:]]*fix\(([^)]*)\).*/\1/Ip')
+                    ;;
+                  others)
+                    [[ ! "$msg" =~ $FEATURE_REGEX ]] || continue
+                    [[ ! "$msg" =~ $FIX_REGEX ]] || continue
+                    [[ ! "$msg" =~ $RELEASE_REGEX ]] || continue
+                    clean=$(printf '%s' "$msg" | sed -E 's/^[[:space:]]*(chore|refactor|docs|style|perf|test|build|ci)(\([^)]*\))?[[:space:]]*:[[:space:]]*//I')
+                    scope=""
+                    ;;
+                esac
+
+                if [[ "$category" != "others" && -n "$scope" ]]; then
+                  printf -- '- **%s**: %s (%s)\n' "$scope" "$clean" "$hash"
+                else
+                  printf -- '- %s (%s)\n' "$clean" "$hash"
+                fi
+              done || true
+          }
+
+          # Determine previous tag from the resolved commit, considering only semver release tags.
+          if [[ "$IS_PRERELEASE" == "true" ]]; then
+            PREV_TAG=$(git describe --tags --abbrev=0 --match 'v[0-9]*' "$CURRENT_SHA"^ 2>/dev/null || echo "")
+          else
+            PREV_TAG=$(git describe --tags --abbrev=0 --match 'v[0-9]*' --exclude='*-*' "$CURRENT_SHA"^ 2>/dev/null || echo "")
+          fi
+
+          if [ -z "$PREV_TAG" ]; then
+            RANGE="$CURRENT_SHA"
+            echo "No previous tag found, including all commits up to $CURRENT_SHA"
+          else
+            RANGE="${PREV_TAG}..${CURRENT_SHA}"
+            echo "Generating changelog for $RANGE"
+          fi
+
+          # --- Build release notes ---
+          {
+            echo "## Amical Desktop v${VERSION}"
+            echo ""
+
+            # Features
+            FEATURES=$(format_commits features)
+            NEW_CONTRIBUTORS_MARKDOWN=""
+
+            if [ -n "$FEATURES" ]; then
+              echo "### Features"
+              printf '%s\n' "$FEATURES"
+              echo ""
+            fi
+
+            # Bug Fixes
+            FIXES=$(format_commits fixes)
+
+            if [ -n "$FIXES" ]; then
+              echo "### Bug Fixes"
+              printf '%s\n' "$FIXES"
+              echo ""
+            fi
+
+            # Other Changes (exclude release commits and reverts)
+            OTHERS=$(format_commits others)
+
+            if [ -n "$OTHERS" ]; then
+              echo "### Other Changes"
+              printf '%s\n' "$OTHERS"
+              echo ""
+            fi
+
+            # New Contributors (extracted from GitHub's auto-generated release notes)
+            if [ -n "$PREV_TAG" ]; then
+              GH_NOTES=$(gh api "repos/${{ github.repository }}/releases/generate-notes" \
+                -f tag_name="$CURRENT_TAG" \
+                -f target_commitish="$CURRENT_SHA" \
+                -f previous_tag_name="$PREV_TAG" \
+                --jq '.body' 2>/dev/null || true)
+              # Extract only the "New Contributors" section
+              NEW_CONTRIBUTORS=$(echo "$GH_NOTES" | sed -n '/## New Contributors/,/^## /{ /^## [^N]/d; p; }')
+              if [ -n "$NEW_CONTRIBUTORS" ]; then
+                NEW_CONTRIBUTORS_MARKDOWN=$(echo "$NEW_CONTRIBUTORS" | sed 's/^## /### /')
+                echo "$NEW_CONTRIBUTORS" | sed 's/^## /### /'
+                echo ""
+              fi
+            fi
+
+            # Static download/install instructions
+            echo "### Downloads"
+            echo ""
+            echo "#### macOS"
+            echo "- **Apple Silicon (M1/M2/M3)**: Download the DMG or ZIP file for arm64"
+            echo "- **Intel**: Download the DMG or ZIP file for x64"
+            echo ""
+            echo "#### Windows"
+            echo "- **Windows (x64)**: Download the .exe installer for 64-bit Windows"
+            echo "- **Windows (ARM64)**: Download the ARM64 .exe installer for Windows on Arm"
+            echo ""
+            echo "### Installation"
+            echo ""
+            echo "**macOS**:"
+            echo "- **DMG**: Download and open the DMG file, then drag Amical to your Applications folder"
+            echo "- **ZIP**: Download and extract the ZIP file, then drag Amical to your Applications folder"
+            echo ""
+            echo "**Windows**:"
+            echo "- Download and run the .exe installer"
+            echo "- Follow the installation wizard"
+            echo "- The app will be installed to your user AppData folder and a shortcut will be created"
+            echo ""
+            echo "The ZIP files are primarily for automatic updates. We recommend using the DMG files for initial installation on macOS."
+          } > release-notes.md
+
+          CURRENT_TAG="$CURRENT_TAG" \
+          CURRENT_SHA="$CURRENT_SHA" \
+          PREV_TAG="$PREV_TAG" \
+          RANGE="$RANGE" \
+          VERSION="$VERSION" \
+          IS_PRERELEASE="$IS_PRERELEASE" \
+          NEW_CONTRIBUTORS_MARKDOWN="$NEW_CONTRIBUTORS_MARKDOWN" \
+          node <<'NODE'
+          const { execFileSync } = require('node:child_process');
+          const fs = require('node:fs');
+
+          const version = process.env.VERSION;
+          const currentTag = process.env.CURRENT_TAG;
+          const currentSha = process.env.CURRENT_SHA;
+          const prevTag = process.env.PREV_TAG || null;
+          const range = process.env.RANGE;
+          const isPrerelease = process.env.IS_PRERELEASE === 'true';
+          const newContributorsMarkdown = process.env.NEW_CONTRIBUTORS_MARKDOWN || '';
+          const markdown = fs.readFileSync('release-notes.md', 'utf8');
+
+          const logOutput = execFileSync(
+            'git',
+            ['log', '--no-merges', '--format=%s%x1f%h', range],
+            { encoding: 'utf8' }
+          );
+
+          const commits = logOutput
+            .split('\n')
+            .filter(line => line.trim().length > 0)
+            .map(line => {
+              const [message, hash] = line.split('\x1f');
+              return { message, hash };
+            })
+            .filter(({ message, hash }) => Boolean(message && hash));
+
+          const featureRegex = /^\s*feat(?:\(([^)]*)\))?\s*:\s*(.*)$/i;
+          const fixRegex = /^\s*fix(?:\(([^)]*)\))?\s*:\s*(.*)$/i;
+          const releaseRegex = /^\s*chore(?:\([^)]*\))?\s*:\s*release/i;
+          const otherPrefixRegex = /^\s*(chore|refactor|docs|style|perf|test|build|ci)(?:\([^)]*\))?\s*:\s*/i;
+
+          const payload = {
+            version,
+            tag: currentTag,
+            currentSha,
+            previousTag: prevTag,
+            prerelease: isPrerelease,
+            range,
+            generatedAt: new Date().toISOString(),
+            sections: {
+              features: [],
+              fixes: [],
+              others: [],
+            },
+            newContributorsMarkdown: newContributorsMarkdown || null,
+            markdown,
+          };
+
+          for (const { message, hash } of commits) {
+            const featureMatch = message.match(featureRegex);
+            if (featureMatch) {
+              payload.sections.features.push({
+                scope: featureMatch[1] || null,
+                text: featureMatch[2],
+                hash,
+              });
+              continue;
+            }
+
+            const fixMatch = message.match(fixRegex);
+            if (fixMatch) {
+              payload.sections.fixes.push({
+                scope: fixMatch[1] || null,
+                text: fixMatch[2],
+                hash,
+              });
+              continue;
+            }
+
+            if (releaseRegex.test(message)) {
+              continue;
+            }
+
+            payload.sections.others.push({
+              text: message.replace(otherPrefixRegex, ''),
+              hash,
+            });
+          }
+
+          fs.writeFileSync('release-notes.json', `${JSON.stringify(payload, null, 2)}\n`);
+          NODE
+
+          echo "=== Generated Release Notes ==="
+          cat release-notes.md
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: List artifacts
+        run: |
+          echo "=== Full artifacts directory structure ==="
+          find artifacts -type f \( -name "*.dmg" -o -name "*.zip" -o -name "*.exe" -o -name "*.nupkg" -o -name "RELEASES*" \) | sort
+          echo ""
+          echo "=== Detailed file listing ==="
+          find artifacts -type f \( -name "*.dmg" -o -name "*.zip" -o -name "*.exe" -o -name "*.nupkg" -o -name "RELEASES*" \) -exec ls -la {} \;
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          prerelease: ${{ steps.release_context.outputs.is_prerelease == 'true' }}
+          tag_name: ${{ steps.release_context.outputs.current_tag }}
+          target_commitish: ${{ steps.release_context.outputs.current_sha }}
+          name: Amical Desktop v${{ steps.package_version.outputs.version }}
+          body_path: release-notes.md
+          files: |
+            release-notes.json
+            artifacts/macos-arm64/*.dmg
+            artifacts/macos-arm64/zip/darwin/arm64/*.zip
+            artifacts/macos-x64/*.dmg
+            artifacts/macos-x64/zip/darwin/x64/*.zip
+            artifacts/windows-x64/*.exe
+            artifacts/windows-x64/*.nupkg
+            artifacts/windows-x64/RELEASES
+            artifacts/windows-x64/RELEASES-windows-x64
+            artifacts/windows-arm64/*.exe
+            artifacts/windows-arm64/Amical-windows-arm64-*-full.nupkg
+            artifacts/windows-arm64/RELEASES-windows-arm64
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  preview-release:
+    name: Publish preview release
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/preview/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Resolve preview release id
+        id: preview
+        run: |
+          BRANCH="${GITHUB_REF#refs/heads/}"
+          # The tag is always prefixed "preview-" and never semver / -beta.N
+          # shaped, so the update server (axis apps/core) excludes it from BOTH the
+          # stable and beta channels — preview builds can never reach real users.
+          SLUG=$(printf '%s' "${BRANCH#preview/}" | sed -E 's#[^A-Za-z0-9._-]+#-#g')
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          echo "tag=preview-${SLUG}" >> "$GITHUB_OUTPUT"
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Replace previous preview release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # One rolling pre-release per preview branch: drop the old release + tag
+          # so the new one always points at the latest build's commit.
+          gh release delete "${{ steps.preview.outputs.tag }}" \
+            --repo "${{ github.repository }}" --yes --cleanup-tag || true
+
+      - name: Create preview release
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: true
+          tag_name: ${{ steps.preview.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: "Preview — ${{ steps.preview.outputs.branch }}"
+          body: |
+            Automated **preview build** from `${{ steps.preview.outputs.branch }}` (`${{ github.sha }}`).
+
+            For testing only. Tagged `preview-*` and flagged pre-release, so the
+            update server keeps it out of the stable and beta channels.
+          files: |
+            artifacts/macos-arm64/*.dmg
+            artifacts/macos-arm64/zip/darwin/arm64/*.zip
+            artifacts/macos-x64/*.dmg
+            artifacts/macos-x64/zip/darwin/x64/*.zip
+            artifacts/windows-x64/*.exe
+            artifacts/windows-x64/*.nupkg
+            artifacts/windows-x64/RELEASES
+            artifacts/windows-x64/RELEASES-windows-x64
+            artifacts/windows-arm64/*.exe
+            artifacts/windows-arm64/Amical-windows-arm64-*-full.nupkg
+            artifacts/windows-arm64/RELEASES-windows-arm64
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
