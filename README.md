@@ -187,11 +187,17 @@ need a `.env` file.
 
 ```bash
 cd apps/desktop
-SKIP_CODESIGNING=true pnpm package:arm64   # Intel: package:x64
+SKIP_CODESIGNING=true pnpm package:arm64
+codesign --force --deep --sign - out/Mumble-darwin-arm64/Mumble.app
 ```
 
-The app lands in `apps/desktop/out`. Use Node 24 for this: newer versions can
-finish without an error and leave you with no app.
+Then drag `Mumble.app` from `apps/desktop/out/Mumble-darwin-arm64` into
+Applications. On an Intel Mac, use `package:x64` and `Mumble-darwin-x64`. The
+`codesign` line signs the app for your own Mac, so macOS can remember its
+permissions until you build it again.
+
+Use Node 24 for this: newer versions can finish without an error and leave you
+with no app.
 
 </details>
 
