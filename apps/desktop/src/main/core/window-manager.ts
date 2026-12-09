@@ -193,8 +193,8 @@ export class WindowManager extends EventEmitter {
 
     // Return appropriate colors
     return isDark
-      ? { backgroundColor: "#181818", symbolColor: "#fafafa" }
-      : { backgroundColor: "#ffffff", symbolColor: "#0a0a0a" };
+      ? { backgroundColor: "#17130f", symbolColor: "#fff4e4" }
+      : { backgroundColor: "#fffaf1", symbolColor: "#17130f" };
   }
 
   private async syncNativeThemeSource(): Promise<void> {
@@ -578,6 +578,32 @@ export class WindowManager extends EventEmitter {
 
     this.emit("window-created", this.onboardingWindow!);
     logger.main.info("Onboarding window created");
+  }
+
+  /**
+   * Windows and Linux draw the window controls on a coloured overlay in the
+   * top-right corner. The welcome poster fills the window with the bold field
+   * (yellow, ink in dark) while every other step has the paper stage there, so
+   * the renderer says which one is showing. macOS has no overlay.
+   */
+  async setOnboardingChromeTone(tone: "field" | "stage"): Promise<void> {
+    if (process.platform === "darwin") return;
+    const onboardingWindow = this.onboardingWindow;
+    if (!onboardingWindow || onboardingWindow.isDestroyed()) return;
+    const isDark = (await this.getThemeColors()).backgroundColor === "#17130f";
+    const color =
+      tone === "field"
+        ? isDark
+          ? "#17130f"
+          : "#ffc530"
+        : isDark
+          ? "#1f1a15"
+          : "#fffaf1";
+    onboardingWindow.setTitleBarOverlay({
+      color,
+      symbolColor: isDark ? "#fff4e4" : "#17130f",
+      height: 32,
+    });
   }
 
   closeOnboardingWindow(): void {

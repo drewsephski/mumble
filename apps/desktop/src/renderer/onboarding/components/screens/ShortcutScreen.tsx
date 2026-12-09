@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, Keyboard } from "lucide-react";
+import { Keyboard } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   SplitScreen,
@@ -13,7 +13,6 @@ import { ChangeModal } from "../shared/ChangeModal";
 import { KeyCap } from "../shared/KeyCap";
 import { useHeldKeys } from "../shared/useHeldKeys";
 import { OnboardingShortcutInput } from "../shared/OnboardingShortcutInput";
-import { OnboardingScreen } from "@/types/onboarding";
 import { api } from "@/trpc/react";
 import { sortKeycodesForDisplay } from "@/utils/keycode-map";
 
@@ -24,7 +23,7 @@ interface ShortcutScreenProps {
 
 /**
  * "Set your dictation shortcut" — the configured push-to-talk key(s) light up
- * indigo only while physically held (no detection state, verified by eye like
+ * yellow only while physically held (no detection state, verified by eye like
  * the mic test). "Change shortcut" opens the shared ChangeModal hosting the
  * real shortcut input.
  */
@@ -45,7 +44,6 @@ export function ShortcutScreen({ onNext, onBack }: ShortcutScreenProps) {
 
   return (
     <SplitScreen
-      screen={OnboardingScreen.Shortcut}
       title={t("onboarding.shortcut.title")}
       subtitle={t("onboarding.shortcut.subtitle")}
       hint={
@@ -54,7 +52,7 @@ export function ShortcutScreen({ onNext, onBack }: ShortcutScreenProps) {
           <span>{t("onboarding.shortcut.hint")}</span>
         </>
       }
-      footer={<NavigationButtons showNext={false} showBack onBack={onBack} />}
+      footer={<NavigationButtons showBack onBack={onBack} onNext={onNext} />}
     >
       <PreviewPanel>
         <div className="relative flex items-center justify-center gap-2">
@@ -76,10 +74,6 @@ export function ShortcutScreen({ onNext, onBack }: ShortcutScreenProps) {
         <CardActions>
           <ObButton variant="soft" onClick={() => setModalOpen(true)}>
             {t("onboarding.shortcut.changeHotkey")}
-          </ObButton>
-          <ObButton onClick={onNext}>
-            {t("onboarding.navigation.continue")}
-            <ArrowRight size={16} />
           </ObButton>
         </CardActions>
       </PreviewPanel>

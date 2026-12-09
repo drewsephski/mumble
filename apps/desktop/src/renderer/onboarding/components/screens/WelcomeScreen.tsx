@@ -1,160 +1,71 @@
-import { useState } from "react";
-import { OnboardingLayout } from "../shared/OnboardingLayout";
-import { NavigationButtons } from "../shared/NavigationButtons";
-import { SelectChip } from "../shared/ui";
-import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
-import {
-  Mail,
-  MessageSquare,
-  Sparkles,
-  Code,
-  FileText,
-  StickyNote,
-  Globe,
-} from "lucide-react";
-import {
-  FeatureInterest,
-  OnboardingScreen,
-} from "../../../../types/onboarding";
-import { toast } from "sonner";
+import type { CSSProperties } from "react";
+import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { SquiggleRule } from "@/components/brand-mark";
+import { Lockup } from "../shared/Frame";
+import { ObButton } from "../shared/ui";
 
 interface WelcomeScreenProps {
-  onNext: (interests: FeatureInterest[], details?: string) => void;
-  initialInterests?: FeatureInterest[];
+  onNext: () => void;
 }
 
 /**
- * Welcome screen — first screen of onboarding. Asks how the user will use
- * Amical via multi-select activity chips; "Something else" reveals a free-text
- * input (telemetry-only, like discovery's Other details).
+ * Welcome: the README poster as the first screen. The whole window is the
+ * bold field (yellow, ink in dark); the whispering figure bleeds off the left
+ * edge and the squiggle leaves her hand and runs on as a line of text. One
+ * button, no questions.
+ *
+ * Geometry: the figure is 92% of the window height and pushed a quarter of that
+ * off-canvas, which puts her fingertips at `--edge` and her mouth 58% down.
+ * The squiggle and the copy are placed from those two numbers so the line
+ * always starts at her hand, on tall and short displays alike.
  */
-export function WelcomeScreen({
-  onNext,
-  initialInterests = [],
-}: WelcomeScreenProps) {
+export function WelcomeScreen({ onNext }: WelcomeScreenProps) {
   const { t } = useTranslation();
-  const [selected, setSelected] = useState<Set<FeatureInterest>>(
-    new Set(initialInterests),
-  );
-  const [details, setDetails] = useState("");
-
-  const useCases: {
-    id: FeatureInterest;
-    icon?: typeof Mail;
-    label: string;
-  }[] = [
-    {
-      id: FeatureInterest.DraftingEmails,
-      icon: Mail,
-      label: t("onboarding.welcome.useCases.draftingEmails"),
-    },
-    {
-      id: FeatureInterest.SendingMessages,
-      icon: MessageSquare,
-      label: t("onboarding.welcome.useCases.sendingMessages"),
-    },
-    {
-      id: FeatureInterest.PromptingAi,
-      icon: Sparkles,
-      label: t("onboarding.welcome.useCases.promptingAi"),
-    },
-    {
-      id: FeatureInterest.CodingWithAi,
-      icon: Code,
-      label: t("onboarding.welcome.useCases.codingWithAi"),
-    },
-    {
-      id: FeatureInterest.WritingDocuments,
-      icon: FileText,
-      label: t("onboarding.welcome.useCases.writingDocuments"),
-    },
-    {
-      id: FeatureInterest.TakingNotes,
-      icon: StickyNote,
-      label: t("onboarding.welcome.useCases.takingNotes"),
-    },
-    {
-      id: FeatureInterest.PostsComments,
-      icon: Globe,
-      label: t("onboarding.welcome.useCases.postsComments"),
-    },
-    {
-      id: FeatureInterest.SomethingElse,
-      label: t("onboarding.welcome.useCases.somethingElse"),
-    },
-  ];
-
-  const somethingElse = selected.has(FeatureInterest.SomethingElse);
-
-  const toggle = (id: FeatureInterest) => {
-    const next = new Set(selected);
-    if (next.has(id)) {
-      next.delete(id);
-    } else {
-      next.add(id);
-    }
-    setSelected(next);
-  };
-
-  const handleContinue = () => {
-    if (selected.size === 0) {
-      toast.error(t("onboarding.welcome.toast.selectAtLeastOne"));
-      return;
-    }
-    onNext(
-      Array.from(selected),
-      somethingElse && details.trim() ? details.trim() : undefined,
-    );
-  };
 
   return (
-    <OnboardingLayout
-      screen={OnboardingScreen.Welcome}
-      title={t("onboarding.welcome.title")}
-      subtitle={t("onboarding.welcome.subtitle")}
-      footer={
-        <NavigationButtons
-          showBack={false}
-          onNext={handleContinue}
-          disableNext={selected.size === 0}
-        />
-      }
+    <section
+      className="absolute inset-0 overflow-hidden bg-ob-field text-ob-field-foreground"
+      style={{ "--edge": "calc(0.566 * 92vh)" } as CSSProperties}
     >
-      <div className="max-w-[560px] animate-ob-rise">
-        <div className="flex flex-wrap gap-[9px]">
-          {useCases.map(({ id, icon: Icon, label }) => {
-            const isSelected = selected.has(id);
-            return (
-              <SelectChip
-                key={id}
-                selected={isSelected}
-                onClick={() => toggle(id)}
-              >
-                {Icon && (
-                  <Icon
-                    size={15}
-                    className={cn(
-                      isSelected ? "text-brand" : "text-muted-foreground",
-                    )}
-                  />
-                )}
-                {label}
-              </SelectChip>
-            );
-          })}
-        </div>
-        {somethingElse && (
-          <Input
-            className="mt-4 max-w-[340px]"
-            placeholder={t("onboarding.welcome.somethingElsePlaceholder")}
-            value={details}
-            onChange={(e) => setDetails(e.target.value)}
-            maxLength={200}
-          />
-        )}
+      <img
+        src="assets/illustrations/illustration-whisper.png"
+        alt=""
+        draggable={false}
+        className="pointer-events-none absolute bottom-0 left-[calc(-0.27*92vh)] h-[92vh] max-w-none select-none"
+      />
+
+      <div className="absolute bottom-[calc(42vh+52px)] left-[calc(var(--edge)+52px)] right-10 animate-ob-rise">
+        <Lockup />
+        <h1 className="text-display mt-7 text-[68px]">
+          <span className="block">{t("onboarding.welcome.headline1")}</span>
+          <span className="block">{t("onboarding.welcome.headline2")}</span>
+        </h1>
       </div>
-    </OnboardingLayout>
+
+      <SquiggleRule
+        draw
+        className="absolute left-[calc(var(--edge)+8px)] right-14 top-[calc(58vh-26px)] h-[52px] text-ob-field-mark"
+      />
+
+      <div className="absolute left-[calc(var(--edge)+52px)] right-10 top-[calc(58vh+58px)] animate-ob-rise">
+        <p className="max-w-[460px] text-pretty text-[17px] leading-relaxed text-ob-field-foreground/90">
+          {t("onboarding.welcome.body")}
+        </p>
+        <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <ObButton
+            variant="field"
+            className="px-7 py-4 text-base"
+            onClick={onNext}
+          >
+            {t("onboarding.welcome.start")}
+            <ArrowRight />
+          </ObButton>
+          <span className="max-w-[220px] text-[13px] leading-snug text-ob-field-foreground/80">
+            {t("onboarding.welcome.note")}
+          </span>
+        </div>
+      </div>
+    </section>
   );
 }

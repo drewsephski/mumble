@@ -180,7 +180,9 @@ export default function AdvancedSettingsPage() {
   return (
     <div>
       <div className="mb-8">
-        <h1 className="text-xl font-bold">{t("settings.advanced.title")}</h1>
+        <h1 className="text-heading text-[26px] leading-tight">
+          {t("settings.advanced.title")}
+        </h1>
         <p className="text-muted-foreground mt-1 text-sm">
           {t("settings.advanced.description")}
         </p>
@@ -308,7 +310,7 @@ export default function AdvancedSettingsPage() {
                   {t("settings.advanced.telemetry.description")}{" "}
                   <button
                     onClick={handleOpenTelemetryDocs}
-                    className="text-primary hover:underline"
+                    className="text-foreground underline underline-offset-2 decoration-foreground/35 hover:decoration-foreground"
                   >
                     {t("settings.advanced.telemetry.learnMore")}
                   </button>

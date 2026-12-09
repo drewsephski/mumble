@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Lightbulb, Mic } from "lucide-react";
+import { Lightbulb, Mic } from "lucide-react";
 import {
   SplitScreen,
   PreviewPanel,
@@ -13,7 +13,6 @@ import { MicLevelBar } from "../shared/MicLevelBar";
 import { MicrophoneDialog } from "@/renderer/main/pages/settings/dictation/components/MicrophoneDialog";
 import { useMicLevel } from "@/hooks/useMicLevel";
 import { useActiveMicrophone } from "@/hooks/useActiveMicrophone";
-import { OnboardingScreen } from "../../../../types/onboarding";
 
 interface MicTestScreenProps {
   onNext: () => void;
@@ -54,7 +53,6 @@ export function MicTestScreen({ onNext, onBack }: MicTestScreenProps) {
 
   return (
     <SplitScreen
-      screen={OnboardingScreen.MicTest}
       title={t("onboarding.micTest.title")}
       subtitle={t("onboarding.micTest.subtitle")}
       hint={
@@ -63,7 +61,7 @@ export function MicTestScreen({ onNext, onBack }: MicTestScreenProps) {
           <span>{t("onboarding.micTest.hint")}</span>
         </>
       }
-      footer={<NavigationButtons onBack={onBack} showNext={false} />}
+      footer={<NavigationButtons onBack={onBack} onNext={onNext} />}
     >
       <PreviewPanel>
         {/* Suspend until the active mic is resolved — starting on the
@@ -80,10 +78,6 @@ export function MicTestScreen({ onNext, onBack }: MicTestScreenProps) {
           >
             <Mic size={16} />
             <span className="max-w-[220px] truncate">{activeLabel}</span>
-          </ObButton>
-          <ObButton onClick={onNext}>
-            {t("onboarding.navigation.continue")}
-            <ArrowRight size={16} />
           </ObButton>
         </CardActions>
       </PreviewPanel>

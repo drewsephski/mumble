@@ -1,12 +1,6 @@
 import { useState, type ReactNode } from "react";
 import type { Transcription } from "@/db/schema";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardDescription,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableRow, TableCell } from "@/components/ui/table";
 import {
@@ -28,7 +22,7 @@ import {
   Pause,
   Download,
   Trash2,
-  MicOff,
+  Mic,
   Search,
   RotateCcw,
   Loader2,
@@ -669,23 +663,23 @@ export default function HistorySettingsPage() {
     <div>
       {/* Header Section */}
       <div className="mb-8">
-        <h1 className="text-xl font-bold">{t("settings.history.title")}</h1>
+        <h1 className="text-heading text-[26px] leading-tight">
+          {t("settings.history.title")}
+        </h1>
         <p className="text-muted-foreground mt-1 text-sm">
           {t("settings.history.description")}
         </p>
       </div>
 
       <div className="space-y-6">
-        <Card className="max-w-xs bg-gradient-to-t from-primary/5 to-card py-4 shadow-xs dark:bg-card">
-          <CardHeader className="pb-0">
-            <CardDescription>
-              {t("settings.history.stats.wordsDictated")}
-            </CardDescription>
-            <CardTitle className="text-2xl font-semibold tabular-nums">
-              {formattedLifetimeWords}
-            </CardTitle>
-          </CardHeader>
-        </Card>
+        <p className="flex items-baseline gap-2">
+          <span className="text-heading text-2xl tabular-nums">
+            {formattedLifetimeWords}
+          </span>
+          <span className="text-muted-foreground text-sm">
+            {t("settings.history.stats.wordsDictated")}
+          </span>
+        </p>
 
         {/* Search Bar */}
         <div className="flex items-center">
@@ -755,7 +749,7 @@ export default function HistorySettingsPage() {
           <Card className="p-0">
             <CardContent className="p-0">
               <div className="flex flex-col items-center justify-center py-16 text-center text-muted-foreground gap-2">
-                <MicOff className="w-10 h-10 mb-2" />
+                <Mic className="w-10 h-10 mb-2" />
                 <div className="text-base font-semibold">
                   {searchTerm
                     ? t("settings.history.empty.searchTitle")
@@ -847,7 +841,7 @@ export default function HistorySettingsPage() {
                 <Card className="p-0">
                   <CardContent className="p-0">
                     <div className="flex flex-col items-center justify-center py-16 text-center text-muted-foreground gap-2">
-                      <MicOff className="w-10 h-10 mb-2" />
+                      <Search className="w-10 h-10 mb-2" />
                       <div className="text-lg font-semibold">
                         {t("settings.history.empty.searchTitle")}
                       </div>

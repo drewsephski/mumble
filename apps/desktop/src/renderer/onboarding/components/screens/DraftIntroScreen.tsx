@@ -11,12 +11,13 @@ import {
 import { useTranslation } from "react-i18next";
 import { SplitScreen, PreviewPanel } from "../shared/SplitScreen";
 import { NavigationButtons } from "../shared/NavigationButtons";
-import { OnboardingScreen } from "@/types/onboarding";
 import { cn } from "@/lib/utils";
 
 interface DraftIntroScreenProps {
   onNext: () => void;
   onBack: () => void;
+  /** Jumps past the whole Draft chapter (the four Draft screens). */
+  onSkipChapter: () => void;
 }
 
 /**
@@ -38,7 +39,7 @@ function DemoDraftCard({
   return (
     <div
       className={cn(
-        "relative flex select-none flex-col rounded-[20px] bg-black text-white shadow-[0px_0px_15px_0px_rgba(0,0,0,0.40)] transition-all duration-200 ease-out before:pointer-events-none before:absolute before:inset-[1px] before:rounded-[19px] before:outline before:outline-white/15",
+        "relative flex select-none flex-col rounded-[20px] bg-ink text-white transition-all duration-200 ease-out before:pointer-events-none before:absolute before:inset-[1px] before:rounded-[19px] before:outline before:outline-white/15",
         visible ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0",
       )}
     >
@@ -63,14 +64,14 @@ function DemoDraftCard({
       )}
       {drafting ? (
         <div className="mt-1 flex shrink-0 items-center gap-2 border-t border-white/[0.08] px-4 pb-3 pt-2.5 text-white/70">
-          <PenLine className="size-3.5 shrink-0 text-brand" strokeWidth={2} />
+          <PenLine className="size-3.5 shrink-0 text-sun" strokeWidth={2} />
           <span className="text-[12px] font-medium">
             {t("widget.draft.drafting")}
           </span>
           <span className="flex items-center gap-[4px]">
-            <span className="size-[4px] animate-bounce rounded-full bg-blue-500 [animation-delay:-0.3s]" />
-            <span className="size-[4px] animate-bounce rounded-full bg-blue-500 [animation-delay:-0.15s]" />
-            <span className="size-[4px] animate-bounce rounded-full bg-blue-500" />
+            <span className="size-[4px] animate-pulse rounded-full bg-sun [animation-delay:-0.3s]" />
+            <span className="size-[4px] animate-pulse rounded-full bg-sun [animation-delay:-0.15s]" />
+            <span className="size-[4px] animate-pulse rounded-full bg-sun" />
           </span>
         </div>
       ) : (
@@ -79,7 +80,7 @@ function DemoDraftCard({
             <Copy className="size-3.5" strokeWidth={2} />
             {t("widget.draft.copy")}
           </span>
-          <span className="flex items-center gap-2 rounded-full bg-white py-1.5 pl-3.5 pr-2 text-[13px] font-medium text-zinc-900">
+          <span className="flex items-center gap-2 rounded-full bg-cream py-1.5 pl-3.5 pr-2 text-[13px] font-medium text-ink">
             {t("widget.draft.insert")}
             <span className="flex items-center justify-center rounded-[5px] bg-black/[0.12] px-1.5 py-0.5 ring-1 ring-inset ring-black/[0.08]">
               <CornerDownLeft
@@ -149,13 +150,13 @@ function IntroDemo() {
           centering panel that would bob the chip up and down. Anchoring the
           block keeps the chip still — the card only ever grows downward. */}
       <div className="relative flex h-[300px] w-full max-w-[470px] flex-col">
-        <div className="flex items-center gap-2.5 rounded-full border border-border bg-card px-4 py-3 shadow-sm">
+        <div className="flex items-center gap-2.5 rounded-full border border-border bg-background px-4 py-3">
           <span
             className={cn(
               "grid size-[26px] shrink-0 place-items-center rounded-full transition-all duration-200",
               speaking
-                ? "bg-brand text-brand-foreground ring-4 ring-brand/25"
-                : "bg-brand/10 text-brand",
+                ? "bg-brand text-brand-foreground"
+                : "bg-muted text-foreground",
             )}
           >
             <Mic size={14} />
@@ -182,7 +183,7 @@ function IntroDemo() {
       <button
         type="button"
         onClick={run}
-        className="absolute right-3 top-3 flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold text-muted-foreground/70 transition-colors hover:bg-secondary hover:text-muted-foreground"
+        className="absolute right-3 top-3 flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
       >
         <RefreshCw size={13} />
         {t("onboarding.draft.intro.replay")}
@@ -198,16 +199,19 @@ function IntroDemo() {
  * Right: the auto-playing instruction→draft demo. Passive screen — advance
  * lives in the footer.
  */
-export function DraftIntroScreen({ onNext, onBack }: DraftIntroScreenProps) {
+export function DraftIntroScreen({
+  onNext,
+  onBack,
+  onSkipChapter,
+}: DraftIntroScreenProps) {
   const { t } = useTranslation();
-  const lead = "font-semibold text-foreground";
+  const lead = "font-bold text-ob-field-foreground";
 
   return (
     <SplitScreen
-      screen={OnboardingScreen.DraftIntro}
       title={t("onboarding.draft.intro.title")}
       railExtra={
-        <div className="mt-[11px] flex max-w-[520px] flex-col gap-4 text-base leading-normal text-muted-foreground">
+        <div className="mt-4 flex flex-col gap-3 text-[15px] leading-relaxed text-ob-field-foreground/85">
           <p>
             <b className={lead}>{t("onboarding.draft.intro.contrast1Lead")}</b>{" "}
             {t("onboarding.draft.intro.contrast1Rest")}
@@ -219,7 +223,16 @@ export function DraftIntroScreen({ onNext, onBack }: DraftIntroScreenProps) {
           <p>{t("onboarding.draft.intro.howTo")}</p>
         </div>
       }
-      footer={<NavigationButtons showBack onBack={onBack} onNext={onNext} />}
+      footer={
+        <NavigationButtons
+          showBack
+          onBack={onBack}
+          onNext={onNext}
+          showSkip
+          skipLabel={t("onboarding.draft.intro.skipChapter")}
+          onSkip={onSkipChapter}
+        />
+      }
     >
       <IntroDemo />
     </SplitScreen>

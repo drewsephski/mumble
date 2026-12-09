@@ -10,7 +10,6 @@ import {
   findInstalledLocalModel,
   getAvailableModelName,
 } from "@/constants/models";
-import { OnboardingScreen } from "../../../../types/onboarding";
 
 interface DownloadScreenProps {
   onNext: () => void;
@@ -91,7 +90,6 @@ export function DownloadScreen({ onNext, onBack }: DownloadScreenProps) {
 
   return (
     <OnboardingLayout
-      screen={OnboardingScreen.Download}
       title={t("onboarding.download.title")}
       subtitle={t("onboarding.download.subtitle")}
       footer={
@@ -102,9 +100,9 @@ export function DownloadScreen({ onNext, onBack }: DownloadScreenProps) {
         />
       }
     >
-      <div className="w-full max-w-[480px] animate-ob-rise rounded-2xl border border-border bg-card p-[22px]">
+      <div className="w-full rounded-2xl border border-border bg-card p-[22px]">
         <div className="mb-[17px] flex items-center gap-[13px]">
-          <Tile className="size-11 bg-brand/10 text-brand dark:bg-brand/15">
+          <Tile className="size-11">
             <Cpu size={22} />
           </Tile>
           <div>
@@ -116,7 +114,7 @@ export function DownloadScreen({ onNext, onBack }: DownloadScreenProps) {
         </div>
 
         {error ? (
-          <div className="flex items-center gap-2 text-[12.5px] leading-snug text-red-600 dark:text-red-400 [&_svg]:shrink-0">
+          <div className="flex items-center gap-2 text-[13px] leading-snug text-destructive-foreground [&_svg]:shrink-0">
             <AlertCircle size={16} />
             {error}
             <SkipPill className="ml-auto" onClick={() => void startDownload()}>
@@ -125,13 +123,19 @@ export function DownloadScreen({ onNext, onBack }: DownloadScreenProps) {
           </div>
         ) : (
           <>
-            <div className="h-2 overflow-hidden rounded-full bg-muted">
+            <div
+              className="h-2.5 overflow-hidden rounded-full bg-foreground/10"
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={ready ? 100 : pct}
+            >
               <div
-                className="block h-full rounded-full bg-gradient-to-r from-brand to-brand/70 transition-[width] duration-300 ease-linear"
+                className="block h-full rounded-full bg-foreground transition-[width] duration-300 ease-linear dark:bg-primary"
                 style={{ width: `${ready ? 100 : pct}%` }}
               />
             </div>
-            <div className="mt-[9px] flex justify-between text-xs text-muted-foreground">
+            <div className="mt-[9px] flex justify-between text-[13px] tabular-nums text-muted-foreground">
               <span>
                 {installedModel
                   ? t("onboarding.download.alreadyInstalled")

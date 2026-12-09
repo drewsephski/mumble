@@ -64,9 +64,9 @@ const ProcessingIndicator: React.FC<{ isDraft?: boolean }> = ({ isDraft }) => (
   <div className="flex gap-1.5 items-center justify-center flex-1 h-6">
     {isDraft && <DraftPen />}
     <div className="flex gap-[4px] items-center">
-      <div className="w-[4px] h-[4px] bg-blue-500 rounded-full animate-bounce [animation-delay:-0.3s]" />
-      <div className="w-[4px] h-[4px] bg-blue-500 rounded-full animate-bounce [animation-delay:-0.15s]" />
-      <div className="w-[4px] h-[4px] bg-blue-500 rounded-full animate-bounce" />
+      <div className="w-[4px] h-[4px] bg-brand rounded-full animate-pulse [animation-delay:-0.3s]" />
+      <div className="w-[4px] h-[4px] bg-brand rounded-full animate-pulse [animation-delay:-0.15s]" />
+      <div className="w-[4px] h-[4px] bg-brand rounded-full animate-pulse" />
     </div>
   </div>
 );

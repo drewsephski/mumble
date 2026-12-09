@@ -1,23 +1,28 @@
 import React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Onboarding UI primitives, Tailwind-composed (shadcn-style). Surfaces and
- * text use the app's semantic tokens so light/dark just work; the accent is
- * stock indigo per the locked mock (design/onboarding-mock.html).
+ * Onboarding UI primitives, Tailwind-composed (shadcn-style). Everything is
+ * drawn from the brand tokens in globals.css: flat fills, warm 1px borders,
+ * pill buttons. Yellow fills always carry ink text.
  */
 
 export const obButtonVariants = cva(
-  "inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-[22px] py-3 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-45 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-[22px] py-3 text-sm font-semibold transition-[background-color,border-color,color,transform,filter] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring enabled:active:translate-y-px disabled:cursor-not-allowed disabled:opacity-45 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
+        /** The one primary action of a step, on the paper stage. */
         primary:
-          "bg-brand text-brand-foreground shadow-lg shadow-brand/30 enabled:hover:-translate-y-px enabled:hover:bg-brand/90 enabled:hover:shadow-brand/40",
-        soft: "border border-border bg-secondary text-foreground enabled:hover:border-neutral-300 enabled:hover:bg-muted dark:enabled:hover:border-neutral-600",
+          "bg-primary text-primary-foreground enabled:hover:brightness-[0.94]",
+        /** The primary action when it sits on the bold field itself. */
+        field:
+          "bg-ob-field-foreground text-ob-field focus-visible:outline-ob-field-foreground enabled:hover:opacity-90",
+        soft: "border border-border bg-card text-foreground enabled:hover:border-foreground/25 enabled:hover:bg-accent",
         ghost:
-          "px-3 text-muted-foreground enabled:hover:bg-secondary enabled:hover:text-foreground",
+          "px-3 text-muted-foreground enabled:hover:bg-accent enabled:hover:text-foreground",
       },
     },
     defaultVariants: { variant: "primary" },
@@ -40,6 +45,7 @@ export function ObButton({
   );
 }
 
+/** Small outlined pill for secondary actions (skip, retry, grant). */
 export function SkipPill({
   className,
   type = "button",
@@ -49,7 +55,7 @@ export function SkipPill({
     <button
       type={type}
       className={cn(
-        "cursor-pointer rounded-full border border-border px-4 py-[9px] text-[13px] font-semibold text-muted-foreground/80 transition-colors duration-200 hover:border-neutral-300 hover:text-muted-foreground dark:hover:border-neutral-600",
+        "cursor-pointer whitespace-nowrap rounded-full border border-foreground/25 px-4 py-[9px] text-[13px] font-semibold text-foreground transition-colors duration-150 hover:border-foreground/50 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       {...props}
@@ -57,30 +63,54 @@ export function SkipPill({
   );
 }
 
-/** Selectable pill chip (welcome use cases, discovery sources). Selection is
- * the indigo tint — no checkmark, so the pill never changes width. */
-export function SelectChip({
+/**
+ * A big either/or choice (where Mumble runs, whether to share usage data).
+ * Behaves as a radio: the selected card gets an ink outline, a yellow wash
+ * and a filled check mark, so selection never rests on colour alone.
+ */
+export function ChoiceCard({
   selected,
+  disabled = false,
   className,
+  children,
   ...props
-}: React.ButtonHTMLAttributes<HTMLButtonElement> & { selected: boolean }) {
+}: Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "role"> & {
+  selected: boolean;
+}) {
   return (
     <button
       type="button"
-      aria-pressed={selected}
+      role="radio"
+      aria-checked={selected}
+      disabled={disabled}
       className={cn(
-        "inline-flex cursor-pointer items-center gap-[7px] rounded-full border px-4 py-2.5 text-sm font-medium transition-colors duration-150",
-        selected
-          ? "border-brand/35 bg-brand/10 text-brand dark:border-brand/45 dark:bg-brand/15 dark:text-brand-foreground"
-          : "border-border bg-card text-foreground hover:border-neutral-300 dark:hover:border-neutral-600",
+        "relative flex w-full items-start gap-4 rounded-2xl border p-5 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        disabled
+          ? "cursor-not-allowed border-border bg-card opacity-55"
+          : selected
+            ? "cursor-pointer border-foreground bg-primary/20 dark:border-primary dark:bg-primary/10"
+            : "cursor-pointer border-border bg-card hover:border-foreground/30",
         className,
       )}
       {...props}
-    />
+    >
+      <span
+        className={cn(
+          "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border transition-colors duration-150",
+          selected
+            ? "border-foreground bg-foreground text-background dark:border-primary dark:bg-primary dark:text-primary-foreground"
+            : "border-input bg-transparent text-transparent",
+        )}
+        aria-hidden
+      >
+        <Check size={13} strokeWidth={3} />
+      </span>
+      <span className="min-w-0 flex-1">{children}</span>
+    </button>
   );
 }
 
-/** Icon tile used on option cards, permission rows, and summary rows. */
+/** Icon tile used on permission rows and summary rows. */
 export function Tile({
   className,
   children,
@@ -91,7 +121,7 @@ export function Tile({
   return (
     <div
       className={cn(
-        "grid shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground",
+        "grid shrink-0 place-items-center rounded-xl bg-muted text-foreground",
         className,
       )}
     >
@@ -126,10 +156,10 @@ export function InfoRow({
       )}
     >
       <Tile className={tileClassName}>{icon}</Tile>
-      <div className="flex-1">
+      <div className="min-w-0 flex-1">
         <b className="block text-sm font-semibold">{title}</b>
         {description && (
-          <span className="text-[13px] text-muted-foreground">
+          <span className="text-[13px] leading-snug text-muted-foreground">
             {description}
           </span>
         )}
@@ -139,29 +169,17 @@ export function InfoRow({
   );
 }
 
-/** Eyebrow (phase label) + display title + optional subtitle. */
-export function ScreenHeader({
-  eyebrow,
-  title,
-  subtitle,
-}: {
-  eyebrow: string;
-  title: string;
-  subtitle?: string;
-}) {
+/** "Done" mark at the end of a row: the same ink check disc as the progress list. */
+export function DoneMark({ className }: { className?: string }) {
   return (
-    <div>
-      <span className="mb-[13px] flex w-fit items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-brand before:h-[1.5px] before:w-[18px] before:rounded-full before:bg-brand/45 before:content-['']">
-        {eyebrow}
-      </span>
-      <h1 className="text-[34px] font-bold leading-[1.08] tracking-[-0.01em]">
-        {title}
-      </h1>
-      {subtitle && (
-        <p className="mt-[11px] max-w-[520px] text-base leading-normal text-muted-foreground">
-          {subtitle}
-        </p>
+    <span
+      className={cn(
+        "grid size-6 shrink-0 place-items-center rounded-full bg-foreground text-background",
+        className,
       )}
-    </div>
+      aria-hidden
+    >
+      <Check size={14} strokeWidth={3} />
+    </span>
   );
 }

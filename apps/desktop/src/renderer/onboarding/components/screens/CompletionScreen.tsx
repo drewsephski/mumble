@@ -1,10 +1,10 @@
 import React from "react";
 import { OnboardingLayout } from "../shared/OnboardingLayout";
 import { NavigationButtons } from "../shared/NavigationButtons";
-import { InfoRow } from "../shared/ui";
+import { DoneMark, InfoRow } from "../shared/ui";
 import { KeycapSentence, KEYS_SENTINEL } from "@/components/keycap-sentence";
-import { Sparkles, Check, Cpu, Cloud, Keyboard, Mic } from "lucide-react";
-import { ModelType, OnboardingScreen } from "../../../../types/onboarding";
+import { Cpu, Cloud, Keyboard, Mic } from "lucide-react";
+import { ModelType } from "../../../../types/onboarding";
 import { findInstalledLocalModel } from "@/constants/models";
 import { useTranslation } from "react-i18next";
 import { api } from "@/trpc/react";
@@ -17,9 +17,11 @@ interface CompletionScreenProps {
 }
 
 /**
- * "Done" — celebrate mark + setup summary (speech model / shortcut / microphone)
- * + "Start using Amical". Mic and shortcut are configured in their own earlier
- * steps now, so this screen only reflects the final setup.
+ * "Done": the setup summary (speech model / shortcut / microphone) and
+ * "Start using Mumble". The progress rail has nothing left to say here, so
+ * the foot of the field carries the walking figure instead. Mic and shortcut
+ * were configured in their own earlier steps; this screen only reflects the
+ * final setup.
  */
 export function CompletionScreen({
   onComplete,
@@ -51,7 +53,7 @@ export function CompletionScreen({
         key: KEYS_SENTINEL,
       })}
       codes={shortcuts?.pushToTalk[0] ?? []}
-      kbdClassName="rounded border bg-muted px-1.5 py-0.5 font-mono text-xs"
+      kbdClassName="rounded border border-foreground/20 bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground"
     />
   );
 
@@ -77,14 +79,16 @@ export function CompletionScreen({
 
   return (
     <OnboardingLayout
-      badge={
-        <div className="mb-3 grid size-[52px] place-items-center rounded-2xl bg-gradient-to-br from-brand to-brand/70 text-brand-foreground shadow-lg shadow-brand/40">
-          <Sparkles size={26} />
-        </div>
-      }
-      screen={OnboardingScreen.Completion}
       title={t("onboarding.completion.title")}
       subtitle={t("onboarding.completion.subtitle")}
+      fieldArt={
+        <img
+          src="assets/illustrations/illustration-walk.png"
+          alt=""
+          draggable={false}
+          className="pointer-events-none -mb-9 h-[38vh] max-h-[340px] select-none self-end object-contain object-bottom"
+        />
+      }
       footer={
         <NavigationButtons
           onBack={onBack}
@@ -96,7 +100,7 @@ export function CompletionScreen({
         />
       }
     >
-      <div className="flex w-full max-w-[500px] animate-ob-rise flex-col gap-[9px]">
+      <div className="flex w-full flex-col gap-[9px]">
         {rows.map(({ icon: Icon, label, value }) => (
           <InfoRow
             key={label}
@@ -105,12 +109,7 @@ export function CompletionScreen({
             icon={<Icon size={20} />}
             title={label}
             description={value}
-            trailing={
-              <Check
-                size={17}
-                className="text-emerald-600 dark:text-emerald-400"
-              />
-            }
+            trailing={<DoneMark />}
           />
         ))}
       </div>

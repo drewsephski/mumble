@@ -3,13 +3,12 @@ import { api } from "@/trpc/react";
 import { toast } from "sonner";
 import { useLogout } from "@/hooks/useLogout";
 import { useTranslation } from "react-i18next";
-import { ExternalLink, KeyRound, Loader2, Check, Mail } from "lucide-react";
+import { ExternalLink, KeyRound, Loader2, Mail } from "lucide-react";
 import { OpenRouterKeyForm } from "@/components/openrouter-key-form";
 import { OnboardingLayout } from "../shared/OnboardingLayout";
 import { NavigationButtons } from "../shared/NavigationButtons";
-import { InfoRow, ObButton } from "../shared/ui";
+import { DoneMark, InfoRow, ObButton } from "../shared/ui";
 import { useApplyOnboardingModel } from "../shared/useApplyOnboardingModel";
-import { OnboardingScreen } from "../../../../types/onboarding";
 
 interface SignInScreenProps {
   onNext: () => void;
@@ -91,7 +90,6 @@ export function SignInScreen({ onNext, onBack }: SignInScreenProps) {
 
   return (
     <OnboardingLayout
-      screen={OnboardingScreen.SignIn}
       title={t("onboarding.signIn.title")}
       subtitle={t("onboarding.signIn.subtitle")}
       footer={
@@ -102,11 +100,11 @@ export function SignInScreen({ onNext, onBack }: SignInScreenProps) {
         />
       }
     >
-      <div className="flex w-full max-w-[360px] animate-ob-rise flex-col items-start gap-[11px]">
+      <div className="flex w-full max-w-[400px] flex-col items-start gap-[11px]">
         {authed ? (
           <>
-            <div className="flex w-full items-center gap-3 rounded-xl border border-border bg-card px-4 py-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
+            <div className="flex w-full items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground">
                 <Mail size={18} />
               </div>
               <div className="min-w-0 flex-1">
@@ -119,17 +117,14 @@ export function SignInScreen({ onNext, onBack }: SignInScreenProps) {
                   </div>
                 )}
               </div>
-              <Check
-                size={17}
-                className="shrink-0 text-emerald-600 dark:text-emerald-400"
-              />
+              <DoneMark />
             </div>
             <button
               ref={switchAccountRef}
               type="button"
               onClick={() => logout.requestLogout(switchAccountRef)}
               disabled={logout.isBusy}
-              className="self-start py-1 text-[13px] font-semibold text-muted-foreground transition-colors hover:text-foreground"
+              className="self-start py-1 text-[13px] font-semibold text-muted-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:text-foreground"
             >
               {t("onboarding.signIn.switchAccount")}
             </button>
@@ -140,12 +135,7 @@ export function SignInScreen({ onNext, onBack }: SignInScreenProps) {
             tileClassName="size-[34px]"
             icon={<KeyRound size={18} />}
             title={t("onboarding.openRouterKey.verdict")}
-            trailing={
-              <Check
-                size={17}
-                className="text-emerald-600 dark:text-emerald-400"
-              />
-            }
+            trailing={<DoneMark />}
           />
         ) : (
           <>
@@ -161,11 +151,11 @@ export function SignInScreen({ onNext, onBack }: SignInScreenProps) {
               )}
               {t("onboarding.signIn.button")}
             </ObButton>
-            <div className="mt-1 text-xs text-muted-foreground/80">
+            <div className="mt-1 text-[13px] leading-snug text-muted-foreground">
               {t("onboarding.signIn.fine")}
             </div>
             {attempted && (
-              <div className="mt-1 text-xs text-muted-foreground/80">
+              <div className="mt-1 text-[13px] leading-snug text-muted-foreground">
                 {t("onboarding.signIn.waiting")}
               </div>
             )}
@@ -177,7 +167,7 @@ export function SignInScreen({ onNext, onBack }: SignInScreenProps) {
               <button
                 type="button"
                 onClick={() => setAddingKey(true)}
-                className="mt-2 py-1 text-[13px] font-semibold text-muted-foreground transition-colors hover:text-foreground"
+                className="mt-2 py-1 text-[13px] font-semibold text-muted-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:text-foreground"
               >
                 {t("openRouterAccess.ownKey")}
               </button>

@@ -8,20 +8,20 @@ interface NavigationButtonsProps {
   onComplete?: () => void;
   onSkip?: () => void;
   showBack?: boolean;
-  /** Passive screens show the footer Continue. Configure/try-it set this false
-   *  (their advance lives inside the instrument card). */
+  /** Hide Continue only where there is no step to advance to. */
   showNext?: boolean;
   showComplete?: boolean;
   showSkip?: boolean;
   disableNext?: boolean;
   completeLabel?: string;
+  /** Overrides the generic "Skip" (e.g. "Skip the Draft tour"). */
+  skipLabel?: string;
 }
 
 /**
  * The bottom nav row. Back on the left; Skip (escape hatch) and the primary
- * Continue/Complete on the right. When `showNext` is false the right side
- * holds at most Skip — used by Configure/try-it screens whose gated advance
- * is in the card.
+ * Continue/Complete on the right, in the same place on every step. Try-it
+ * steps keep Continue disabled until the take lands and offer Skip beside it.
  */
 export function NavigationButtons({
   onBack,
@@ -34,13 +34,14 @@ export function NavigationButtons({
   showSkip = false,
   disableNext = false,
   completeLabel,
+  skipLabel,
 }: NavigationButtonsProps) {
   const { t } = useTranslation();
   const resolvedCompleteLabel =
     completeLabel ?? t("onboarding.navigation.done");
 
   return (
-    <div className="flex shrink-0 items-center justify-between pb-7 pt-[18px]">
+    <div className="flex shrink-0 items-center justify-between pb-8 pt-5">
       <div className="flex items-center gap-3">
         <ObButton
           variant="ghost"
@@ -54,7 +55,7 @@ export function NavigationButtons({
       <div className="flex items-center gap-3">
         {showSkip && (
           <SkipPill onClick={onSkip}>
-            {t("onboarding.navigation.skip")}
+            {skipLabel ?? t("onboarding.navigation.skip")}
           </SkipPill>
         )}
         {showNext && !showComplete && (

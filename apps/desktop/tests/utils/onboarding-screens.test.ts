@@ -21,9 +21,7 @@ describe("getActiveOnboardingScreens", () => {
     });
     expect(screens).toEqual([
       OnboardingScreen.Welcome,
-      OnboardingScreen.DiscoverySource,
       OnboardingScreen.ModelSelection,
-      OnboardingScreen.Telemetry,
       OnboardingScreen.OpenRouterKey,
       OnboardingScreen.Permissions,
       OnboardingScreen.MicTest,
@@ -35,6 +33,7 @@ describe("getActiveOnboardingScreens", () => {
       OnboardingScreen.DraftShortcut,
       OnboardingScreen.DraftCompose,
       OnboardingScreen.DraftSelection,
+      OnboardingScreen.Telemetry,
       OnboardingScreen.Completion,
     ]);
   });
@@ -60,15 +59,14 @@ describe("getActiveOnboardingScreens", () => {
     });
     expect(screens).toEqual([
       OnboardingScreen.Welcome,
-      OnboardingScreen.DiscoverySource,
       OnboardingScreen.ModelSelection,
-      OnboardingScreen.Telemetry,
       OnboardingScreen.Download,
       OnboardingScreen.Permissions,
       OnboardingScreen.MicTest,
       OnboardingScreen.Shortcut,
       OnboardingScreen.SpokenLanguage,
       OnboardingScreen.DictationLocal,
+      OnboardingScreen.Telemetry,
       OnboardingScreen.Completion,
     ]);
   });

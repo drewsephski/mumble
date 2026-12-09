@@ -325,14 +325,14 @@ export default function ProviderAccordion({
       className={cn(
         "text-xs flex items-center gap-1",
         providerStatus === "connected"
-          ? "text-green-500 border-green-500"
-          : "text-red-500 border-red-500",
+          ? "text-foreground border-success"
+          : "text-destructive border-destructive",
       )}
     >
       <span
         className={cn(
           "w-2 h-2 rounded-full inline-block animate-pulse mr-1",
-          providerStatus === "connected" ? "bg-green-500" : "bg-red-500",
+          providerStatus === "connected" ? "bg-success" : "bg-destructive",
         )}
       />
       {providerStatus === "connected"

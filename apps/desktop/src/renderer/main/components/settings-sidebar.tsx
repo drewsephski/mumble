@@ -140,7 +140,7 @@ export function SettingsSidebar({
                 alt={t("settings.sidebar.logoAlt")}
                 className="!size-7"
               />
-              <span className="font-semibold">
+              <span className="text-heading text-[17px]">
                 {t("settings.sidebar.brand")}
               </span>
             </div>
@@ -171,7 +171,7 @@ export function SettingsSidebar({
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
-          <div className="inline-flex items-center gap-2.5 w-full px-2 py-1.5 font-semibold">
+          <div className="text-heading inline-flex w-full items-center gap-2.5 px-2 py-1.5 text-[17px]">
             {t("menu.settings")}
           </div>
         </SidebarMenuItem>

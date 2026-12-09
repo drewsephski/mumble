@@ -46,8 +46,7 @@ export default function PersonalizationSettingsPage() {
   const handleReset = (id: string, field: "apps" | "sites") => {
     updateMutation.mutate({
       id,
-      data:
-        field === "apps" ? { includedApps: null } : { includedSites: null },
+      data: field === "apps" ? { includedApps: null } : { includedSites: null },
     });
   };
 
@@ -60,8 +59,10 @@ export default function PersonalizationSettingsPage() {
     <div>
       <div className="mb-8">
         <div className="flex items-center gap-2">
-          <h1 className="text-xl font-bold">Personalization</h1>
-          <Badge className="text-[10px] px-1.5 py-0 bg-orange-500/20 text-orange-500 hover:bg-orange-500/20">
+          <h1 className="text-heading text-[26px] leading-tight">
+            Personalization
+          </h1>
+          <Badge className="text-[10px] px-1.5 py-0 border-foreground/25 bg-transparent text-foreground hover:bg-transparent">
             {t("settings.dictation.formatting.badge")}
           </Badge>
         </div>
@@ -110,8 +111,8 @@ export default function PersonalizationSettingsPage() {
             <Card className="p-0 overflow-clip">
               <CardContent className="px-6 py-10 text-center">
                 <p className="text-sm text-muted-foreground">
-                  Custom skills are coming soon — you&apos;ll be able to add your
-                  own to personalize dictation in specific apps.
+                  Custom skills are coming soon — you&apos;ll be able to add
+                  your own to personalize dictation in specific apps.
                 </p>
               </CardContent>
             </Card>

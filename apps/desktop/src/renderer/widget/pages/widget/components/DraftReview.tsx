@@ -134,9 +134,9 @@ export function DraftReview({
           </span>
           {isStopping ? (
             <span className="flex items-center gap-[4px]">
-              <span className="h-[4px] w-[4px] rounded-full bg-blue-500 animate-bounce [animation-delay:-0.3s]" />
-              <span className="h-[4px] w-[4px] rounded-full bg-blue-500 animate-bounce [animation-delay:-0.15s]" />
-              <span className="h-[4px] w-[4px] rounded-full bg-blue-500 animate-bounce" />
+              <span className="h-[4px] w-[4px] rounded-full bg-brand animate-pulse [animation-delay:-0.3s]" />
+              <span className="h-[4px] w-[4px] rounded-full bg-brand animate-pulse [animation-delay:-0.15s]" />
+              <span className="h-[4px] w-[4px] rounded-full bg-brand animate-pulse" />
             </span>
           ) : (
             <span className="flex h-4 items-center">

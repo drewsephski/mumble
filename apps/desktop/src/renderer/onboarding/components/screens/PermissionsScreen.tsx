@@ -4,7 +4,6 @@ import { Mic, Accessibility, Check } from "lucide-react";
 import { OnboardingLayout } from "../shared/OnboardingLayout";
 import { InfoRow, SkipPill } from "../shared/ui";
 import { NavigationButtons } from "../shared/NavigationButtons";
-import { OnboardingScreen } from "../../../../types/onboarding";
 import { useTranslation } from "react-i18next";
 
 interface PermissionsScreenProps {
@@ -95,8 +94,10 @@ export function PermissionsScreen({
   };
 
   const grantedPill = (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600/10 px-3 py-1.5 text-[13px] font-semibold text-emerald-600 dark:bg-emerald-400/10 dark:text-emerald-400">
-      <Check size={14} />
+    <span className="inline-flex items-center gap-2 whitespace-nowrap text-[13px] font-semibold text-foreground">
+      <span className="grid size-6 place-items-center rounded-full bg-foreground text-background">
+        <Check size={14} strokeWidth={3} />
+      </span>
       {t("onboarding.permissions.status.granted")}
     </span>
   );
@@ -118,7 +119,6 @@ export function PermissionsScreen({
 
   return (
     <OnboardingLayout
-      screen={OnboardingScreen.Permissions}
       title={t("onboarding.permissions.title")}
       subtitle={t("onboarding.permissions.subtitle")}
       footer={
@@ -129,7 +129,7 @@ export function PermissionsScreen({
         />
       }
     >
-      <div className="flex w-full max-w-[560px] animate-ob-rise flex-col gap-[11px]">
+      <div className="flex w-full flex-col gap-[11px]">
         <InfoRow
           className="gap-[15px] px-[19px] py-[17px]"
           tileClassName="size-[38px]"
@@ -145,6 +145,7 @@ export function PermissionsScreen({
               grantedPill
             ) : (
               <SkipPill
+                className="border-transparent bg-primary text-primary-foreground hover:border-transparent hover:bg-primary/85"
                 onClick={() => void handleMicAction()}
                 disabled={isRequestingMic}
               >
@@ -166,7 +167,10 @@ export function PermissionsScreen({
               permissions.accessibility ? (
                 grantedPill
               ) : (
-                <SkipPill onClick={() => void handleOpenAccessibility()}>
+                <SkipPill
+                  className="border-transparent bg-primary text-primary-foreground hover:border-transparent hover:bg-primary/85"
+                  onClick={() => void handleOpenAccessibility()}
+                >
                   {t("onboarding.permissions.actions.openSettings")}
                 </SkipPill>
               )

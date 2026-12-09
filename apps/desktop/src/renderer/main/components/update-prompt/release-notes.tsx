@@ -21,7 +21,7 @@ function renderInline(nodes: Inline[]) {
           <a
             key={i}
             href={n.href}
-            className="text-primary underline underline-offset-2"
+            className="text-foreground underline underline-offset-2 decoration-foreground/35 hover:decoration-foreground"
             onClick={(e) => {
               e.preventDefault();
               void window.electronAPI?.openExternal(n.href);
@@ -43,10 +43,7 @@ export function ReleaseNotes({ markdown }: { markdown: string }) {
       {blocks.map((b, i) => {
         if (b.kind === "heading") {
           return (
-            <p
-              key={i}
-              className="text-base font-semibold mt-6 mb-1 first:mt-0"
-            >
+            <p key={i} className="text-base font-semibold mt-6 mb-1 first:mt-0">
               {renderInline(b.children)}
             </p>
           );

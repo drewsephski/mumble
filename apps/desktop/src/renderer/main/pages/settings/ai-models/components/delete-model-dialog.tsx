@@ -38,7 +38,7 @@ export function DeleteModelDialog({
           </AlertDialogCancel>
           <AlertDialogAction
             onClick={onConfirm}
-            className="bg-red-500 hover:bg-red-600"
+            className="bg-destructive text-white hover:bg-destructive/90"
           >
             {t("settings.aiModels.speech.deleteDialog.confirm")}
           </AlertDialogAction>

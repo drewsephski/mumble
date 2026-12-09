@@ -9,19 +9,19 @@ export const SpeedRating = ({ rating }: { rating: number }) => {
       {Array.from({ length: 5 }, (_, i) => {
         if (i < fullIcons) {
           return (
-            <Zap key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+            <Zap key={i} className="w-4 h-4 fill-foreground text-foreground" />
           );
         } else if (i === fullIcons && hasHalf) {
           return (
             <div key={i} className="relative w-4 h-4">
-              <Zap className="w-4 h-4 text-gray-300" />
+              <Zap className="w-4 h-4 text-foreground/25" />
               <div className="absolute inset-0 overflow-hidden w-1/2">
-                <Zap className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                <Zap className="w-4 h-4 fill-foreground text-foreground" />
               </div>
             </div>
           );
         } else {
-          return <Zap key={i} className="w-4 h-4 text-gray-300" />;
+          return <Zap key={i} className="w-4 h-4 text-foreground/25" />;
         }
       })}
       <span className="text-sm text-muted-foreground ml-1">{rating}</span>
@@ -38,19 +38,22 @@ export const AccuracyRating = ({ rating }: { rating: number }) => {
       {Array.from({ length: 5 }, (_, i) => {
         if (i < fullIcons) {
           return (
-            <Circle key={i} className="w-4 h-4 fill-green-500 text-green-500" />
+            <Circle
+              key={i}
+              className="w-4 h-4 fill-foreground text-foreground"
+            />
           );
         } else if (i === fullIcons && hasHalf) {
           return (
             <div key={i} className="relative w-4 h-4">
-              <Circle className="w-4 h-4 text-gray-300" />
+              <Circle className="w-4 h-4 text-foreground/25" />
               <div className="absolute inset-0 overflow-hidden w-1/2">
-                <Circle className="w-4 h-4 fill-green-500 text-green-500" />
+                <Circle className="w-4 h-4 fill-foreground text-foreground" />
               </div>
             </div>
           );
         } else {
-          return <Circle key={i} className="w-4 h-4 text-gray-300" />;
+          return <Circle key={i} className="w-4 h-4 text-foreground/25" />;
         }
       })}
       <span className="text-sm text-muted-foreground ml-1">{rating}</span>

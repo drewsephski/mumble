@@ -59,11 +59,11 @@ type ToneStyle = {
 };
 const TONE_STYLES: Record<RemoteConfigTone, ToneStyle> = {
   default: {
-    surface: "border-brand/20 from-brand/[0.07]",
+    surface: "border-brand/60 from-brand/[0.14]",
     tile: "bg-brand text-brand-foreground",
-    eyebrow: "text-brand",
+    eyebrow: "text-brand-strong",
     solid: "bg-brand text-brand-foreground hover:bg-brand/90",
-    soft: "border-brand/30 bg-brand/[0.07] text-brand hover:bg-brand/15 hover:text-brand",
+    soft: "border-foreground/25 bg-brand/[0.14] text-foreground hover:bg-brand/30 hover:text-foreground",
   },
   info: {
     surface: "border-info/20 from-info/[0.07]",

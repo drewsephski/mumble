@@ -1,44 +1,76 @@
+import { Check } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { SquiggleRule } from "@/components/brand-mark";
+import { cn } from "@/lib/utils";
+import {
+  phaseLabelKey,
+  type OnboardingPhase,
+} from "../../../../utils/onboarding-screens";
+import { useOnboardingProgress } from "./progress";
+
 /**
- * Segmented per-phase progress rail (replaces the numeric step bar).
- * Completed phases fill 100%, the active phase fills proportionally to the
- * user's position within it, upcoming phases are empty. No numeric count — the
- * branch difference (5 phases cloud / 4 local) reads as a phase appearing or
- * not, never as "9 vs 11 steps".
+ * The labelled progress rail at the foot of the bold field: the brand squiggle
+ * running into a line that grows with overall progress, and under it the
+ * phases of this flow by name. Done phases get a check, the current one is
+ * set in full strength, upcoming ones are dimmed. No numeric count: the Local
+ * flow has one phase fewer than Cloud, which reads as a row not being there.
  */
-export function PhaseProgress({
-  phases,
-  currentPhase,
-  fill,
-}: {
-  phases: string[];
-  currentPhase: string;
-  /** Fraction (0..1) the active phase is filled. */
-  fill: number;
-}) {
-  const currentIndex = phases.indexOf(currentPhase);
+export function PhaseProgress() {
+  const { t } = useTranslation();
+  const progress = useOnboardingProgress();
+  if (!progress) return null;
+  const { phases, currentPhase, overall } = progress;
+  // The welcome phase is the poster itself, so it has no row of its own.
+  const rows: OnboardingPhase[] = phases.filter(
+    (phase) => phase !== "getStarted",
+  );
+  const currentIndex = rows.indexOf(currentPhase);
+
   return (
-    <div className="shrink-0 px-14 pt-[22px]">
-      <div className="flex gap-2">
-        {phases.map((phase, i) => {
-          const width =
-            i < currentIndex
-              ? 100
-              : i === currentIndex
-                ? Math.round(Math.max(0, Math.min(1, fill)) * 100)
-                : 0;
+    <nav aria-label={t("onboarding.progress.label")} className="shrink-0">
+      <SquiggleRule
+        className="h-[18px] text-ob-field-mark"
+        progress={overall}
+      />
+      <ol className="mt-5 flex flex-col gap-2.5">
+        {rows.map((phase, i) => {
+          const done = i < currentIndex;
+          const current = i === currentIndex;
           return (
-            <div
-              className="h-[5px] flex-1 overflow-hidden rounded-full bg-muted"
+            <li
               key={phase}
+              aria-current={current ? "step" : undefined}
+              className={cn(
+                "flex items-center gap-2.5 text-[13px] leading-none",
+                current
+                  ? "font-semibold text-ob-field-foreground"
+                  : done
+                    ? "text-ob-field-foreground/85"
+                    : "text-ob-field-foreground/70",
+              )}
             >
-              <div
-                className="block h-full rounded-full bg-gradient-to-r from-brand to-brand/70 transition-[width] duration-[550ms] ease-out"
-                style={{ width: `${width}%` }}
-              />
-            </div>
+              <span
+                className={cn(
+                  "grid size-[18px] shrink-0 place-items-center rounded-full border-[1.5px]",
+                  done
+                    ? "border-ob-field-foreground bg-ob-field-foreground text-ob-field"
+                    : current
+                      ? "border-ob-field-foreground"
+                      : "border-ob-field-foreground/40",
+                )}
+                aria-hidden
+              >
+                {done ? (
+                  <Check size={11} strokeWidth={3.5} />
+                ) : current ? (
+                  <span className="size-2 rounded-full bg-ob-field-foreground" />
+                ) : null}
+              </span>
+              {t(phaseLabelKey(phase))}
+            </li>
           );
         })}
-      </div>
-    </div>
+      </ol>
+    </nav>
   );
 }

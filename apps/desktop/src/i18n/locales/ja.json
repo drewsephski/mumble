@@ -74,26 +74,15 @@
       "resetFailed": "オンボーディングのリセットに失敗しました"
     },
     "welcome": {
-      "title": "Mumbleをどのように使いますか？",
-      "subtitle": "当てはまるものをすべて選択してください。",
-      "toast": {
-        "selectAtLeastOne": "続行するには少なくとも1つ選択してください"
-      },
-      "useCases": {
-        "draftingEmails": "メールの作成",
-        "sendingMessages": "メッセージの送信",
-        "promptingAi": "AIへのプロンプト入力",
-        "codingWithAi": "AIとのコーディング",
-        "writingDocuments": "文書の作成",
-        "takingNotes": "メモを取る",
-        "postsComments": "投稿やコメント",
-        "somethingElse": "その他"
-      },
-      "somethingElsePlaceholder": "詳しく教えてください…"
+      "headline1": "つぶやくだけ。",
+      "headline2": "そのまま文字に。",
+      "body": "無料でオープンソースの音声入力。キーを押しながら書きたいことを話すと、カーソルのある場所にMumbleが入力します。",
+      "start": "はじめる",
+      "note": "短いステップがいくつかあるだけです。あとから設定ですべて変更できます。"
     },
     "permissions": {
-      "title": "主要機能を有効にする",
-      "subtitle": "音声を聞き取って入力するために、いくつかの権限が必要です。",
+      "title": "Mumbleが聞き取り、代わりに入力できるようにする",
+      "subtitle": "アプリがマイクを使ったり他のアプリに入力したりする前に、コンピュータが確認を求めます。下のそれぞれを許可してください。",
       "status": {
         "granted": "権限が付与されました"
       },
@@ -112,57 +101,37 @@
         "description": "Mumbleがどのアプリにもテキストを貼り付けられるようにするために必要です"
       }
     },
-    "discovery": {
-      "title": "Mumbleをどこで知りましたか？",
-      "subtitle": "あなたのような方にMumbleを届けるための参考になります。",
-      "sources": {
-        "searchEngine": "検索エンジン（Google、Bingなど）",
-        "reddit": "Reddit",
-        "xTwitter": "X / Twitter",
-        "socialMedia": "SNS（Instagram、LinkedInなど）",
-        "aiAssistant": "AIチャット（ChatGPT、Claudeなど）",
-        "wordOfMouth": "友人や同僚からの紹介",
-        "blogArticle": "ブログや記事",
-        "github": "GitHub",
-        "other": "その他"
-      },
-      "toast": {
-        "selectSource": "Mumbleをどこで知ったか選択してください",
-        "otherDetailsRequired": "「その他」の詳細を入力してください"
-      },
-      "other": {
-        "placeholder": "詳しく教えてください…",
-        "charCount": "{{count}}/{{max}}文字"
-      }
-    },
     "modelSelection": {
       "recommended": "おすすめ",
       "localUnsupported": "macOS 15以降が必要です",
       "cards": {
         "cloud": {
           "name": "クラウド",
-          "tag": "高速で、すぐに使える",
+          "tag": "オンラインで動作。最も速く、文章も整えます。",
           "bullets": [
             "高速で正確な文字起こし",
-            "AIによる整形機能を内蔵",
+            "「えーと」を取り除き、句読点を整えます",
             "ダウンロード不要"
           ],
-          "caveat": "インターネット接続とOpenRouterのキーが必要",
+          "caveat": "インターネット接続とOpenRouterのキーが必要です。取得方法をご案内します。",
           "caveatAccount": "インターネット接続とアカウントが必要"
         },
         "local": {
           "name": "ローカル",
-          "tag": "プライベート＆オフライン",
-          "bullets": ["すべてデバイス上で動作", "アカウント不要"],
+          "tag": "このコンピュータ上で動作。プライベートで、オフラインでも使えます。",
+          "bullets": [
+            "声がこのコンピュータの外に出ることはありません",
+            "アカウントもキーも不要"
+          ],
           "caveats": [
-            "速度と精度はハードウェアに依存します",
+            "速度と精度はお使いのコンピュータによって変わります",
             "初回のみダウンロードが必要"
           ],
-          "caveatLead": "AIフォーマットには追加設定が必要"
+          "caveatLead": "AIで文章を整えるには、あとで追加の設定が必要です"
         }
       },
-      "title": "Mumbleの動作方法を選択",
-      "subtitle": "ほとんどの方はクラウドから始めます。設定でいつでも切り替えられます。"
+      "title": "ローカル、それともクラウド？",
+      "subtitle": "Mumbleは音声モデルを使って声を文字に変えます。そのモデルをどこで動かすかを選んでください。設定でいつでも切り替えられます。"
     },
     "signIn": {
       "title": "Mumbleにログイン",
@@ -184,11 +153,13 @@
       "title": "Mumbleの改善にご協力ください",
       "subtitle": "使用データとクラッシュレポートは、問題の発見とMumbleの改善に役立ちます。",
       "share": "匿名の使用データを共有する",
-      "decline": "共有しない"
+      "decline": "共有しない",
+      "shareDetail": "設定でいつでもオフにできます。",
+      "declineDetail": "どちらを選んでもMumbleはまったく同じように動作します。"
     },
     "download": {
-      "title": "モデルを準備しています",
-      "subtitle": "Mumbleが音声モデルをダウンロードしています。これは初回のみで、以降のディクテーションは完全にオフラインで動作します。",
+      "title": "音声モデルをダウンロードしています",
+      "subtitle": "これは初回のみです。以降はインターネットなしで音声入力できます。",
       "modelTag": "高速・高精度・オンデバイス動作",
       "ready": "モデルの準備完了",
       "alreadyInstalled": "インストール済み",
@@ -259,7 +230,8 @@
         "demoPlaceholder": "こう話します…",
         "demoInstruction": "提案書について、ジョンさんに丁寧なフォローアップを書いて",
         "demoDraft": "ジョンさん\n\n先週お送りした提案書の件でご連絡しました。ご覧いただけましたでしょうか？\n\nよろしくお願いします。\nAlex",
-        "replay": "もう一度再生"
+        "replay": "もう一度再生",
+        "skipChapter": "下書きの紹介をスキップ"
       },
       "shortcut": {
         "title": "下書きのショートカットを設定",
@@ -297,7 +269,7 @@
         "speechModel": "音声モデル",
         "shortcut": "ディクテーションショートカット",
         "microphone": "マイク",
-        "cloudModel": "Whisper Large v3 Turbo (OpenRouter)",
+        "cloudModel": "クラウド（OpenRouter）",
         "localModel": "{{model}}",
         "shortcutValue": "{{key}} を長押し"
       }
@@ -305,15 +277,24 @@
     "phases": {
       "getStarted": "はじめに",
       "setUp": "準備",
-      "configure": "設定",
+      "configure": "マイクとショートカット",
       "tryIt": "試してみる",
       "draft": "下書き",
-      "done": "完了"
+      "done": "仕上げ"
     },
     "openRouterKey": {
-      "title": "OpenRouterに接続",
-      "subtitle": "キーは文字起こしとテキストの整形に使われます。利用料金はお使いのOpenRouterアカウントに請求されます。",
-      "verdict": "OpenRouterのキーを追加しました"
+      "title": "OpenRouterのキーを取得",
+      "subtitle": "OpenRouterは、声を文字に変えるオンラインサービスです。キーは、MumbleがあなたのOpenRouterアカウントを使うための非公開のコードです。",
+      "verdict": "OpenRouterのキーを追加しました",
+      "steps": {
+        "account": "openrouter.aiでアカウントを作成します。",
+        "credit": "クレジットを追加します。利用した分だけOpenRouterから請求され、Mumbleは料金をいただきません。",
+        "key": "キーを作成してコピーし、下に貼り付けます。"
+      },
+      "alternative": "アカウントを作りたくない場合は、戻ってローカルを選んでください。"
+    },
+    "progress": {
+      "label": "セットアップの進行状況"
     }
   },
   "widget": {

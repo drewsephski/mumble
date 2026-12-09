@@ -70,13 +70,13 @@ describe("LanguageSettings", () => {
       }),
     );
 
-    const englishChip = screen.getByText("🇺🇸 English").parentElement;
+    const englishChip = screen.getByText("English").parentElement;
     const removeButton = englishChip?.querySelector("button");
     expect(removeButton).not.toBeNull();
 
     fireEvent.click(removeButton!);
     fireEvent.mouseDown(screen.getByRole("combobox"));
-    const germanOption = await screen.findByText("🇩🇪 German");
+    const germanOption = await screen.findByText("German");
 
     expectPopupUsableUnderModal(germanOption);
     fireEvent.click(germanOption);

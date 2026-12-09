@@ -74,26 +74,15 @@
       "resetFailed": "Failed to reset onboarding"
     },
     "welcome": {
-      "title": "How will you use Mumble?",
-      "subtitle": "Select all that apply.",
-      "toast": {
-        "selectAtLeastOne": "Pick at least one to continue"
-      },
-      "useCases": {
-        "draftingEmails": "Drafting emails",
-        "sendingMessages": "Sending messages",
-        "promptingAi": "Prompting AI",
-        "codingWithAi": "Coding with AI",
-        "writingDocuments": "Writing documents",
-        "takingNotes": "Taking notes",
-        "postsComments": "Posts and comments",
-        "somethingElse": "Something else"
-      },
-      "somethingElsePlaceholder": "Tell us more…"
+      "headline1": "Mumble it.",
+      "headline2": "It comes out typed.",
+      "body": "Free, open-source dictation. Hold a key, say what you want to write, and Mumble types it wherever your cursor is.",
+      "start": "Get started",
+      "note": "A few short steps. You can change anything later in Settings."
     },
     "permissions": {
-      "title": "Enable core features",
-      "subtitle": "Mumble needs a couple of permissions to listen and type.",
+      "title": "Let Mumble hear you and type for you",
+      "subtitle": "Your computer checks with you before an app can use the microphone or type into other apps. Allow each one below.",
       "status": {
         "granted": "Permission granted"
       },
@@ -112,57 +101,37 @@
         "description": "So Mumble can paste text into any app"
       }
     },
-    "discovery": {
-      "title": "How did you hear about us?",
-      "subtitle": "It helps Mumble reach more people like you.",
-      "sources": {
-        "searchEngine": "Search engine (Google, Bing, etc.)",
-        "reddit": "Reddit",
-        "xTwitter": "X / Twitter",
-        "socialMedia": "Social media (Instagram, LinkedIn, etc.)",
-        "aiAssistant": "AI chat (ChatGPT, Claude, etc.)",
-        "wordOfMouth": "Friend or colleague recommendation",
-        "blogArticle": "Blog post or article",
-        "github": "GitHub",
-        "other": "Other"
-      },
-      "toast": {
-        "selectSource": "Please pick how you heard about us",
-        "otherDetailsRequired": "Please provide details for \"Other\""
-      },
-      "other": {
-        "placeholder": "Tell us more…",
-        "charCount": "{{count}}/{{max}} characters"
-      }
-    },
     "modelSelection": {
       "recommended": "Recommended",
       "localUnsupported": "Requires macOS 15 or later",
       "cards": {
         "cloud": {
           "name": "Cloud",
-          "tag": "Fast and ready right away",
+          "tag": "Runs online. Fastest, and tidies up your text.",
           "bullets": [
             "Fast, accurate transcription",
-            "AI cleanup built in",
+            "Removes ums and fixes punctuation",
             "Nothing to download"
           ],
-          "caveat": "Needs internet and an OpenRouter key",
+          "caveat": "Needs internet and an OpenRouter key. We'll show you how to get one.",
           "caveatAccount": "Needs internet and an account"
         },
         "local": {
           "name": "Local",
-          "tag": "Private and offline",
-          "bullets": ["Runs entirely on your device", "No account needed"],
+          "tag": "Runs on this computer. Private, works offline.",
+          "bullets": [
+            "Your voice never leaves this computer",
+            "No account or key needed"
+          ],
           "caveats": [
-            "Speed and accuracy depend on your hardware",
+            "Speed and accuracy depend on your computer",
             "One-time download"
           ],
-          "caveatLead": "AI formatting needs extra setup"
+          "caveatLead": "Tidying up text with AI needs extra setup later"
         }
       },
-      "title": "Choose how Mumble runs",
-      "subtitle": "Most people start with Cloud. You can switch anytime in Settings."
+      "title": "Local or Cloud?",
+      "subtitle": "Mumble turns your voice into text with a speech model. Choose where that model runs. You can switch anytime in Settings."
     },
     "signIn": {
       "title": "Sign in to Mumble",
@@ -184,11 +153,13 @@
       "title": "Help improve Mumble",
       "subtitle": "Usage data and crash reports help us find problems and make Mumble better.",
       "share": "Share anonymous usage data",
-      "decline": "Don't share"
+      "decline": "Don't share",
+      "shareDetail": "You can turn this off anytime in Settings.",
+      "declineDetail": "Mumble works exactly the same either way."
     },
     "download": {
-      "title": "Getting your model ready",
-      "subtitle": "Mumble is downloading a speech model. This happens once, then dictation runs fully offline.",
+      "title": "Downloading the speech model",
+      "subtitle": "This happens once. After that, dictation works without the internet.",
       "modelTag": "Fast, accurate, runs on-device",
       "ready": "Model ready",
       "alreadyInstalled": "Already installed",
@@ -259,7 +230,8 @@
         "demoPlaceholder": "You say…",
         "demoInstruction": "Write a polite follow-up to John about the proposal",
         "demoDraft": "Hi John,\n\nJust following up on the proposal I sent over last week. Have you had a chance to take a look?\n\nBest,\nAlex",
-        "replay": "Replay"
+        "replay": "Replay",
+        "skipChapter": "Skip the Draft tour"
       },
       "shortcut": {
         "title": "Set your Draft shortcut",
@@ -297,7 +269,7 @@
         "speechModel": "Speech model",
         "shortcut": "Dictation shortcut",
         "microphone": "Microphone",
-        "cloudModel": "Whisper Large v3 Turbo (OpenRouter)",
+        "cloudModel": "Cloud (OpenRouter)",
         "localModel": "{{model}}",
         "shortcutValue": "Hold {{key}}"
       }
@@ -305,15 +277,24 @@
     "phases": {
       "getStarted": "Get started",
       "setUp": "Set up",
-      "configure": "Configure",
+      "configure": "Mic and shortcut",
       "tryIt": "Try it",
       "draft": "Draft",
-      "done": "Done"
+      "done": "Finish"
     },
     "openRouterKey": {
-      "title": "Connect OpenRouter",
-      "subtitle": "Your key is used for transcription and text cleanup. Usage is billed to your OpenRouter account.",
-      "verdict": "OpenRouter key added"
+      "title": "Get an OpenRouter key",
+      "subtitle": "OpenRouter is the online service that turns your voice into text. A key is a private code that lets Mumble use your OpenRouter account.",
+      "verdict": "OpenRouter key added",
+      "steps": {
+        "account": "Create an account at openrouter.ai.",
+        "credit": "Add credit. OpenRouter bills you for what you use; Mumble charges nothing.",
+        "key": "Create a key, copy it, and paste it below."
+      },
+      "alternative": "Rather not create an account? Go back and choose Local."
+    },
+    "progress": {
+      "label": "Setup progress"
     }
   },
   "widget": {

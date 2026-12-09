@@ -41,7 +41,7 @@ export function FormattingSettings() {
             <Label className="text-base font-semibold text-foreground">
               {t("settings.dictation.formatting.label")}
             </Label>
-            <Badge className="text-[10px] px-1.5 py-0 bg-orange-500/20 text-orange-500 hover:bg-orange-500/20">
+            <Badge className="text-[10px] px-1.5 py-0 border-foreground/25 bg-transparent text-foreground hover:bg-transparent">
               {t("settings.dictation.formatting.badge")}
             </Badge>
           </div>
@@ -136,12 +136,12 @@ export function FormattingSettings() {
                   </p>
                 )}
                 {showNoFormattingModel && (
-                  <div className="rounded-md border border-amber-500/50 bg-amber-500/10 px-3 py-2 text-xs text-muted-foreground">
+                  <div className="rounded-md border border-warn/50 bg-warn/10 px-3 py-2 text-xs text-muted-foreground">
                     {t("settings.dictation.formatting.noFormattingModel")}
                   </div>
                 )}
                 {showNoLanguageModels && (
-                  <div className="flex items-center justify-between rounded-md border border-amber-500/50 bg-amber-500/10 px-3 py-2 text-xs text-muted-foreground">
+                  <div className="flex items-center justify-between rounded-md border border-warn/50 bg-warn/10 px-3 py-2 text-xs text-muted-foreground">
                     <span>
                       {t("settings.dictation.formatting.noLanguageModels")}
                     </span>

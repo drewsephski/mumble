@@ -1,14 +1,13 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { api } from "@/trpc/react";
 import { useOnboardingState } from "./hooks/useOnboardingState";
-import { PhaseProgress } from "./components/shared/PhaseProgress";
+import { OnboardingProgressProvider } from "./components/shared/progress";
 import { useTranslation } from "react-i18next";
 import { usePostHog } from "@/renderer/lib/posthog";
 
 // Screens
 import { WelcomeScreen } from "./components/screens/WelcomeScreen";
 import { PermissionsScreen } from "./components/screens/PermissionsScreen";
-import { DiscoverySourceScreen } from "./components/screens/DiscoverySourceScreen";
 import { ModelSelectionScreen } from "./components/screens/ModelSelectionScreen";
 import { OpenRouterKeyScreen } from "./components/screens/OpenRouterKeyScreen";
 import { SignInScreen } from "./components/screens/SignInScreen";
@@ -36,8 +35,6 @@ import {
   ModelType,
   type OnboardingState,
   type OnboardingPreferences,
-  type FeatureInterest,
-  type DiscoverySource,
 } from "../../types/onboarding";
 import { useRecordingSettingsSync } from "@/hooks/useRecordingSettingsSync";
 import { useDictationSettingsSync } from "@/hooks/useDictationSettingsSync";
@@ -279,24 +276,28 @@ export function App() {
     });
   };
 
-  // Handle feature interests selection (telemetry tracked in backend)
-  const handleFeatureInterests = (
-    interests: FeatureInterest[],
-    details?: string,
-  ) => {
-    handleSaveAndContinue({
-      featureInterests: interests,
-      featureInterestsDetails: details,
-    });
-  };
+  // The Draft chapter is optional: its intro offers a way past all four
+  // screens, landing on whatever follows the chapter in the active flow.
+  const skipDraftChapter = useCallback(() => {
+    const activeScreens = getActiveScreens();
+    const currentIndex = activeScreens.indexOf(currentScreen);
+    const next = activeScreens.find(
+      (screen, index) =>
+        index > currentIndex && SCREEN_PHASE[screen] !== "draft",
+    );
+    if (next) setCurrentScreen(next);
+  }, [currentScreen, getActiveScreens]);
 
-  // Handle discovery source selection (telemetry tracked in backend)
-  const handleDiscoverySource = (source: DiscoverySource, details?: string) => {
-    handleSaveAndContinue({
-      discoverySource: source,
-      discoveryDetails: details,
-    });
-  };
+  // Windows and Linux colour the corner under the window controls; the
+  // welcome poster is the only screen with the bold field up there.
+  const setChromeTone = api.onboarding.setChromeTone.useMutation();
+  const setChromeToneRef = useRef(setChromeTone.mutate);
+  setChromeToneRef.current = setChromeTone.mutate;
+  const chromeTone =
+    currentScreen === OnboardingScreen.Welcome ? "field" : "stage";
+  useEffect(() => {
+    setChromeToneRef.current({ tone: chromeTone });
+  }, [chromeTone]);
 
   // Handle model selection (telemetry tracked in backend). The screen sends
   // the full recommendation with `followed` resolved against the choice.
@@ -318,6 +319,8 @@ export function App() {
         completedVersion: 1,
         completedAt: new Date().toISOString(),
         skippedScreens: skippedScreensQuery.data || [],
+        // The survey answers are no longer asked for; anything saved by an
+        // earlier version is passed through untouched.
         featureInterests: preferences.featureInterests,
         discoverySource: preferences.discoverySource,
         selectedModelType: effectiveModelType,
@@ -331,6 +334,21 @@ export function App() {
     }
   };
 
+  // Progress-rail inputs: the phases of the active flow, the current one, and
+  // how far through the whole flow the user is.
+  const progress = useMemo(() => {
+    const activeScreens = getActiveScreens();
+    const index = activeScreens.indexOf(currentScreen);
+    return {
+      phases: phasesForScreens(activeScreens),
+      currentPhase: SCREEN_PHASE[currentScreen],
+      overall:
+        index <= 0 || activeScreens.length < 2
+          ? 0
+          : index / (activeScreens.length - 1),
+    };
+  }, [getActiveScreens, currentScreen]);
+
   // Show loading state
   if (
     isLoading ||
@@ -338,12 +356,10 @@ export function App() {
     skippedScreensQuery.isLoading
   ) {
     return (
-      <div className="flex h-screen w-screen items-center justify-center bg-background">
-        <div className="text-center">
-          <div className="mb-4 h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-          <p className="text-sm text-muted-foreground">
-            {t("onboarding.app.loading")}
-          </p>
+      <div className="flex h-screen w-screen items-center justify-center bg-ob-field text-ob-field-foreground">
+        <div className="flex flex-col items-center">
+          <div className="mb-4 size-8 animate-spin rounded-full border-2 border-ob-field-foreground border-t-transparent" />
+          <p className="text-sm font-medium">{t("onboarding.app.loading")}</p>
         </div>
       </div>
     );
@@ -353,12 +369,7 @@ export function App() {
   const renderScreen = () => {
     switch (currentScreen) {
       case OnboardingScreen.Welcome:
-        return (
-          <WelcomeScreen
-            onNext={handleFeatureInterests}
-            initialInterests={preferences.featureInterests}
-          />
-        );
+        return <WelcomeScreen onNext={navigateNext} />;
 
       case OnboardingScreen.Permissions:
         return (
@@ -368,16 +379,6 @@ export function App() {
             permissions={permissions}
             platform={platform}
             checkPermissions={checkPermissions}
-          />
-        );
-
-      case OnboardingScreen.DiscoverySource:
-        return (
-          <DiscoverySourceScreen
-            onNext={handleDiscoverySource}
-            onBack={navigateBack}
-            initialSource={preferences.discoverySource}
-            initialDetails={preferences.discoveryDetails ?? ""}
           />
         );
 
@@ -449,7 +450,13 @@ export function App() {
         );
 
       case OnboardingScreen.DraftIntro:
-        return <DraftIntroScreen onNext={navigateNext} onBack={navigateBack} />;
+        return (
+          <DraftIntroScreen
+            onNext={navigateNext}
+            onBack={navigateBack}
+            onSkipChapter={skipDraftChapter}
+          />
+        );
 
       case OnboardingScreen.DraftShortcut:
         return (
@@ -492,28 +499,14 @@ export function App() {
     }
   };
 
-  // Phase-bar inputs: the active phase and how far the user is through it.
-  const activeScreens = getActiveScreens();
-  const phases = phasesForScreens(activeScreens);
-  const currentPhase = SCREEN_PHASE[currentScreen];
-  const screensInPhase = activeScreens.filter(
-    (screen) => SCREEN_PHASE[screen] === currentPhase,
-  );
-  const phaseFill =
-    screensInPhase.length === 0
-      ? 0
-      : (screensInPhase.indexOf(currentScreen) + 1) / screensInPhase.length;
-
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-background text-sm text-foreground antialiased [background-image:radial-gradient(1200px_700px_at_50%_-10%,var(--color-brand-glow)_0%,transparent_60%)]">
-      {/* native titlebar drag region (traffic lights drawn by titleBarOverlay) */}
-      <div className="h-10 shrink-0 [-webkit-app-region:drag]" />
-      <PhaseProgress
-        phases={phases}
-        currentPhase={currentPhase}
-        fill={phaseFill}
-      />
-      <div className="relative flex-1 overflow-hidden">{renderScreen()}</div>
-    </div>
+    <OnboardingProgressProvider value={progress}>
+      <div className="relative h-screen overflow-hidden bg-ob-stage text-sm text-foreground antialiased">
+        {renderScreen()}
+        {/* native titlebar drag region, over the top of both panes (the
+            traffic lights / window controls are drawn by the system) */}
+        <div className="absolute inset-x-0 top-0 z-20 h-10 [-webkit-app-region:drag]" />
+      </div>
+    </OnboardingProgressProvider>
   );
 }

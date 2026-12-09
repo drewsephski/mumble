@@ -47,7 +47,7 @@ const theme = {
     h5: "text-base font-bold mt-1 mb-0.5",
     h6: "text-sm font-bold mt-1 mb-0.5",
   },
-  quote: "border-l-4 border-gray-300 pl-4 italic text-muted-foreground my-1",
+  quote: "border-l-4 border-primary pl-4 italic text-muted-foreground my-1",
   list: {
     ul: "list-disc list-inside ml-4 my-1",
     ol: "list-decimal list-inside ml-4 my-1",

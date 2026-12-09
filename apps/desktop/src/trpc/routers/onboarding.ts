@@ -365,6 +365,20 @@ export const onboardingRouter = createRouter({
     }),
 
   /**
+   * Tell the window which surface sits under the window controls (Windows and
+   * Linux colour that corner; macOS ignores this).
+   */
+  setChromeTone: procedure
+    .input(z.object({ tone: z.enum(["field", "stage"]) }))
+    .mutation(async ({ input, ctx }): Promise<void> => {
+      try {
+        await ctx.services.windowManager.setOnboardingChromeTone(input.tone);
+      } catch (error) {
+        logger.main.warn("Failed to set onboarding chrome tone:", error);
+      }
+    }),
+
+  /**
    * Log error message
    */
   logError: procedure

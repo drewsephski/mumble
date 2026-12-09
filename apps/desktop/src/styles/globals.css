@@ -17,69 +17,85 @@ body {
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.625rem;
-  /* Brand + semantic tone accents. `brand` is the indigo accent used across
-     onboarding, nav, settings, and remote-config surfaces; info/warn/success
-     carry semantic surfaces (e.g. a service notice → warn). Used at full
-     strength for fills/text and via opacity for washes/borders; each pairs with
-     a `-foreground` token for text on the filled accent. */
-  --brand: oklch(0.585 0.203 277.117); /* Tailwind indigo-500 */
-  --brand-foreground: oklch(0.985 0 0);
-  /* Faint brand tint for atmospheric washes (e.g. the onboarding bg glow). */
-  --brand-glow: color-mix(in oklch, var(--brand) 12%, transparent);
-  --info: oklch(0.52 0.17 250);
-  --info-foreground: oklch(0.985 0 0);
-  --warn: oklch(0.58 0.14 60);
-  --warn-foreground: oklch(0.985 0 0);
-  --success: oklch(0.55 0.13 162);
-  --success-foreground: oklch(0.985 0 0);
-  --sidebar: #f4f5f6;
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: #0d0d0d0d;
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: #0d0d0d14;
-  --sidebar-ring: oklch(0.708 0 0);
+  /* Mumble brand, read off the README artwork: sunshine yellow, warm ink,
+     tomato red and cream paper. Working screens are paper and ink; yellow is
+     kept for primary actions and the current selection. */
+  --sun: #ffc530;
+  --ink: #17130f;
+  --tomato: #e13b24;
+  --paper: #fffaf1;
+  --cream: #fceede;
+  --clay: #b86c44;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: #fffdf8;
+  --card-foreground: var(--ink);
+  --popover: #fffdf8;
+  --popover-foreground: var(--ink);
+  --primary: var(--sun);
+  --primary-foreground: var(--ink);
+  --secondary: #f6ecdc;
+  --secondary-foreground: var(--ink);
+  --muted: #f6ecdc;
+  /* Secondary text is tinted from the paper, not a neutral grey. */
+  --muted-foreground: #6a5d50;
+  --accent: #f2e6d3;
+  --accent-foreground: var(--ink);
+  --destructive: #cf2f1a;
+  --destructive-foreground: #cf2f1a;
+  --border: #e8dbc6;
+  --input: #9e8b73;
+  --ring: var(--ink);
+  --chart-1: var(--tomato);
+  --chart-2: var(--sun);
+  --chart-3: var(--clay);
+  --chart-4: #5b4a3a;
+  --chart-5: #d9a441;
+  --radius: 0.75rem;
+  /* `brand` is the yellow fill (with ink text on it). Yellow can't carry text
+     on paper, so accent-coloured text and icons use `brand-strong`, which is a
+     deep amber in light and the yellow itself in dark. */
+  --brand: var(--sun);
+  --brand-foreground: var(--ink);
+  --brand-strong: #8a5a00;
+  --info: oklch(0.5 0.12 250);
+  --info-foreground: #fffaf1;
+  --warn: oklch(0.56 0.13 62);
+  --warn-foreground: #fffaf1;
+  --success: oklch(0.5 0.12 152);
+  --success-foreground: #fffaf1;
+  --sidebar: #f8eddc;
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--sun);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: #17130f0f;
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: #17130f1a;
+  --sidebar-ring: var(--ink);
+
+  /* Onboarding: the bold field (the yellow of the README header, ink in dark)
+     and the calmer stage beside it where the controls live. */
+  --ob-field: var(--sun);
+  --ob-field-foreground: var(--ink);
+  --ob-field-mark: var(--ink);
+  --ob-stage: var(--paper);
 
   /* Recording widget controls (dismiss ✗ / stop ✓): a fixed light button with a
      dark glyph that sit on the always-dark widget pill. Defined only here and
      intentionally NOT overridden in .dark, so they stay constant regardless of
      the app theme (the pill itself is always dark). */
-  --widget-control: oklch(0.985 0 0);
-  --widget-control-foreground: oklch(0.205 0 0);
-  /* Muted (secondary) variant for the dismiss control — a dimmer grey button so
+  --widget-control: #fff4e4;
+  --widget-control-foreground: var(--ink);
+  /* Muted (secondary) variant for the dismiss control: a dimmer button so
      it reads as secondary next to the prominent stop control. */
-  --widget-control-muted: oklch(0.45 0 0);
-  --widget-control-muted-foreground: oklch(0.92 0 0);
+  --widget-control-muted: #5a4e42;
+  --widget-control-muted-foreground: #f1e4d2;
 
   --content-padding: 2rem;
   --content-max-width: 75rem;
@@ -93,43 +109,50 @@ body {
 }
 
 .dark {
-  --background: #181818;
-  --foreground: oklch(0.985 0 0);
-  --card: #181818;
-  --card-foreground: oklch(0.985 0 0);
-  --popover: #181818;
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  /* Brighter in dark so the fills read on #181818 and tone text stays legible.
-     `brand` stays Tailwind indigo-500 in both themes (matches the rest of the app). */
-  --info: oklch(0.64 0.15 250);
-  --warn: oklch(0.66 0.14 64);
-  --success: oklch(0.66 0.13 162);
-  --sidebar: #222526;
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: #ffffff0a;
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: #ffffff14;
-  --sidebar-ring: oklch(0.439 0 0);
+  --background: var(--ink);
+  --foreground: #fff4e4;
+  --card: #1f1a15;
+  --card-foreground: #fff4e4;
+  --popover: #241e18;
+  --popover-foreground: #fff4e4;
+  --primary: var(--sun);
+  --primary-foreground: var(--ink);
+  --secondary: #2b241d;
+  --secondary-foreground: #fff4e4;
+  --muted: #2b241d;
+  --muted-foreground: #b9ac9b;
+  --accent: #30281f;
+  --accent-foreground: #fff4e4;
+  --destructive: #e8472f;
+  --destructive-foreground: #ff7a63;
+  --border: #3a3128;
+  --input: #75675a;
+  --ring: var(--sun);
+  --chart-1: #f0573f;
+  --chart-2: var(--sun);
+  --chart-3: #d08a61;
+  --chart-4: #b9ac9b;
+  --chart-5: #e6b454;
+  --brand-strong: var(--sun);
+  --info: oklch(0.72 0.11 250);
+  --info-foreground: var(--ink);
+  --warn: oklch(0.76 0.13 70);
+  --warn-foreground: var(--ink);
+  --success: oklch(0.74 0.13 152);
+  --success-foreground: var(--ink);
+  --sidebar: #1c1712;
+  --sidebar-foreground: #fff4e4;
+  --sidebar-primary: var(--sun);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: #fff4e40f;
+  --sidebar-accent-foreground: #fff4e4;
+  --sidebar-border: #fff4e41a;
+  --sidebar-ring: var(--sun);
+
+  --ob-field: var(--ink);
+  --ob-field-foreground: #fff4e4;
+  --ob-field-mark: var(--sun);
+  --ob-stage: #1f1a15;
 }
 
 /* macOS: shift toolbar right to clear traffic light buttons */
@@ -143,11 +166,11 @@ html.vibrancy {
 }
 
 html.vibrancy body {
-  background: #ffffff80 !important;
+  background: #f8eddcb8 !important;
 }
 
 html.vibrancy.dark body {
-  background: #18181880 !important;
+  background: #17130fb8 !important;
 }
 
 /* macOS vibrancy: prevent double bg-sidebar stacking (wrapper + sidebar-inner) */
@@ -209,7 +232,16 @@ html.vibrancy [data-slot="sidebar-inner"] {
   --color-chart-5: var(--chart-5);
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
-  --color-brand-glow: var(--brand-glow);
+  --color-brand-strong: var(--brand-strong);
+  --color-sun: var(--sun);
+  --color-ink: var(--ink);
+  --color-tomato: var(--tomato);
+  --color-cream: var(--cream);
+  --color-clay: var(--clay);
+  --color-ob-field: var(--ob-field);
+  --color-ob-field-foreground: var(--ob-field-foreground);
+  --color-ob-field-mark: var(--ob-field-mark);
+  --color-ob-stage: var(--ob-stage);
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
   --color-warn: var(--warn);
@@ -222,17 +254,41 @@ html.vibrancy [data-slot="sidebar-inner"] {
   --radius-xl: calc(var(--radius) + 4px);
   /* App-wide font: Inter (bundled via @fontsource-variable, offline-safe) */
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  /* Onboarding screen-entrance rise (keyframes can't be expressed as plain
-     utilities, so the animation lives here in the theme). */
-  --animate-ob-rise: ob-rise 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  /* Headings: Bricolage Grotesque, the face of the README lettering. Never
+     used for labels, buttons or data. */
+  --font-display:
+    "Bricolage Grotesque Variable", "Inter Variable", ui-sans-serif, system-ui,
+    sans-serif;
+  /* Onboarding screen entrance (keyframes can't be expressed as plain
+     utilities, so the animations live here in the theme). */
+  --animate-ob-rise: ob-rise 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
   @keyframes ob-rise {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(6px);
     }
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+  --animate-ob-rule: ob-rule 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.95s both;
+  @keyframes ob-rule {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  /* The welcome squiggle draws itself once, like a line being written. */
+  --animate-ob-draw: ob-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.15s both;
+  @keyframes ob-draw {
+    from {
+      stroke-dashoffset: var(--ob-draw-length, 1200);
+    }
+    to {
+      stroke-dashoffset: 0;
     }
   }
   --color-sidebar: var(--sidebar);
@@ -254,9 +310,48 @@ html.vibrancy [data-slot="sidebar-inner"] {
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--foreground) 22%, transparent)
+      transparent;
   }
   body {
     @apply bg-background text-foreground;
+    caret-color: var(--foreground);
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--sun) 62%, transparent);
+    color: var(--ink);
+  }
+  .dark ::selection {
+    background: var(--sun);
+    color: var(--ink);
+  }
+}
+
+@layer utilities {
+  /* Heavy, tightly set heading in the README's lettering. */
+  .text-display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+  /* Smaller headings (page titles, card titles) in the same face. */
+  .text-heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ob-rise,
+  .animate-ob-draw,
+  .animate-ob-rule {
+    animation: none;
   }
 }
 

@@ -224,7 +224,9 @@ export function ShortcutsSettingsPage() {
   return (
     <div>
       <div className="mb-8">
-        <h1 className="text-xl font-bold">{t("settings.shortcuts.title")}</h1>
+        <h1 className="text-heading text-[26px] leading-tight">
+          {t("settings.shortcuts.title")}
+        </h1>
         <p className="text-muted-foreground mt-1 text-sm">
           {t("settings.shortcuts.description")}
         </p>
@@ -333,7 +335,7 @@ export function ShortcutsSettingsPage() {
                       {t("settings.shortcuts.draft.label")}
                     </Label>
                     {/* Reuse the app's shared (localized) alpha-stage badge. */}
-                    <Badge className="text-[10px] px-1.5 py-0 bg-orange-500/20 text-orange-500 hover:bg-orange-500/20">
+                    <Badge className="text-[10px] px-1.5 py-0 border-foreground/25 bg-transparent text-foreground hover:bg-transparent">
                       {t("settings.dictation.formatting.badge")}
                     </Badge>
                   </div>
@@ -421,7 +423,7 @@ export function ShortcutsSettingsPage() {
                     <button
                       type="button"
                       onClick={handleOpenInjectedKeysDocs}
-                      className="text-primary hover:underline"
+                      className="text-foreground underline underline-offset-2 decoration-foreground/35 hover:decoration-foreground"
                     >
                       {t("settings.shortcuts.allowInjectedKeys.learnMore")}
                     </button>

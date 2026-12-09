@@ -65,7 +65,7 @@ function RecordingDisplay({
 }) {
   return (
     <div
-      className="inline-flex items-center gap-2 rounded-md bg-primary/5 px-3 py-1 ring-2 ring-primary"
+      className="inline-flex items-center gap-2 rounded-md bg-primary/15 px-3 py-1 ring-2 ring-foreground"
       tabIndex={0}
     >
       {activeKeys.length > 0 ? (

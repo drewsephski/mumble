@@ -4,8 +4,7 @@ import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { OnboardingLayout } from "../shared/OnboardingLayout";
 import { NavigationButtons } from "../shared/NavigationButtons";
-import { SelectChip } from "../shared/ui";
-import { OnboardingScreen } from "../../../../types/onboarding";
+import { ChoiceCard } from "../shared/ui";
 
 interface TelemetryScreenProps {
   onNext: () => void;
@@ -13,9 +12,9 @@ interface TelemetryScreenProps {
 }
 
 /**
- * Setup step: share usage data or not. Telemetry stays off until the user
- * chooses (signed-in users get it on with sign-in instead). Nothing is
- * preselected; the choice saves on Continue.
+ * Wrap-up step, asked after the first dictation: share usage data or not.
+ * Telemetry stays off until the user chooses (signed-in users get it on with
+ * sign-in instead). Nothing is preselected; the choice saves on Continue.
  */
 export function TelemetryScreen({ onNext, onBack }: TelemetryScreenProps) {
   const { t } = useTranslation();
@@ -35,7 +34,6 @@ export function TelemetryScreen({ onNext, onBack }: TelemetryScreenProps) {
 
   return (
     <OnboardingLayout
-      screen={OnboardingScreen.Telemetry}
       title={t("onboarding.telemetry.title")}
       subtitle={t("onboarding.telemetry.subtitle")}
       footer={
@@ -49,27 +47,39 @@ export function TelemetryScreen({ onNext, onBack }: TelemetryScreenProps) {
         />
       }
     >
-      <div className="flex w-full max-w-[360px] animate-ob-rise flex-col gap-[11px]">
+      <div
+        role="radiogroup"
+        aria-label={t("onboarding.telemetry.title")}
+        className="flex w-full flex-col gap-3"
+      >
         {([true, false] as const).map((share) => (
-          <SelectChip
+          <ChoiceCard
             key={String(share)}
             selected={selected === share}
-            className="w-full rounded-2xl px-5 py-4 font-semibold"
             onClick={() => setChoice(share)}
           >
-            {t(
-              share
-                ? "onboarding.telemetry.share"
-                : "onboarding.telemetry.decline",
-            )}
-          </SelectChip>
+            <b className="block text-sm font-semibold">
+              {t(
+                share
+                  ? "onboarding.telemetry.share"
+                  : "onboarding.telemetry.decline",
+              )}
+            </b>
+            <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">
+              {t(
+                share
+                  ? "onboarding.telemetry.shareDetail"
+                  : "onboarding.telemetry.declineDetail",
+              )}
+            </span>
+          </ChoiceCard>
         ))}
         <button
           type="button"
           onClick={() =>
             openExternal.mutate({ url: "https://amical.ai/docs/telemetry" })
           }
-          className="mt-1 self-start text-xs font-semibold text-muted-foreground hover:text-foreground"
+          className="mt-1 self-start text-[13px] font-semibold text-muted-foreground underline decoration-foreground/30 underline-offset-4 hover:text-foreground"
         >
           {t("settings.advanced.telemetry.learnMore")}
         </button>

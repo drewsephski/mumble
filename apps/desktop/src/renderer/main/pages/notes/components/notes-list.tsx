@@ -29,7 +29,9 @@ export function NotesList() {
     return (
       <div>
         <div className="mb-8">
-          <h1 className="text-xl font-bold">{t("settings.nav.notes.title")}</h1>
+          <h1 className="text-heading text-[26px] leading-tight">
+            {t("settings.nav.notes.title")}
+          </h1>
         </div>
         <div className="space-y-2">
           {[1, 2, 3].map((i) => (
@@ -50,7 +52,9 @@ export function NotesList() {
     <div>
       {/* Header Section */}
       <div className="mb-8">
-        <h1 className="text-xl font-bold">{t("settings.nav.notes.title")}</h1>
+        <h1 className="text-heading text-[26px] leading-tight">
+          {t("settings.nav.notes.title")}
+        </h1>
       </div>
 
       {formattedNotes.length > 0 && (

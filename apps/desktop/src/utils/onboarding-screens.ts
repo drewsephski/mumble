@@ -4,25 +4,20 @@ import type { OnboardingFeatureFlags } from "../types/onboarding";
 /**
  * Canonical onboarding screen order.
  *
- * The setup step differs by branch (SignIn or OpenRouterKey for cloud, Download
- * for local) and the try-it steps differ (formatting demo for cloud, verbatim for local).
- * Mic/Shortcut/Language are SHARED
- * across both branches (see getActiveOnboardingScreens).
+ * The flow asks one question (Local or Cloud?), does that branch's setup
+ * (SignIn or OpenRouterKey for cloud, Download for local), then goes straight
+ * for the first dictation. Mic/Shortcut/Language are SHARED across both
+ * branches (see getActiveOnboardingScreens). Nothing asks who the user is or
+ * where they came from: the survey screens are no longer part of the flow.
  */
 const BASE_ORDER: OnboardingScreen[] = [
-  OnboardingScreen.Welcome,
-  OnboardingScreen.DiscoverySource,
+  OnboardingScreen.Welcome, // the poster: one button, no questions
   OnboardingScreen.ModelSelection,
-  // Users decide on telemetry right after choosing, before the setup steps
-  // where they most often drop off. A sign-in turns it on, so signed-in users
-  // skip this.
-  OnboardingScreen.Telemetry, // shared setup
   OnboardingScreen.SignIn, // cloud-only setup with Mumble Cloud
   OnboardingScreen.OpenRouterKey, // cloud-only setup without it
   OnboardingScreen.Download, // local-only setup
-  // Permissions open the Configure phase: both grants are exercised seconds
-  // later (mic -> meter, accessibility -> keycap/PTT), and asking after the
-  // user has chosen + signed in beats interrupting the survey warm-up.
+  // Both grants are exercised seconds later (mic -> meter, accessibility ->
+  // keycap/PTT), so they are asked for right before they are used.
   OnboardingScreen.Permissions, // shared
   OnboardingScreen.MicTest, // shared
   OnboardingScreen.Shortcut, // shared
@@ -33,10 +28,15 @@ const BASE_ORDER: OnboardingScreen[] = [
   // Draft chapter: generation rides the cloud pipeline, so all four are
   // cloud-only. Ordered learn -> configure -> compose try-it -> selection
   // try-it, after the dictation try-its (draft builds on "you can dictate").
+  // The intro offers a way past the whole chapter.
   OnboardingScreen.DraftIntro,
   OnboardingScreen.DraftShortcut,
   OnboardingScreen.DraftCompose,
   OnboardingScreen.DraftSelection,
+  // Asked last, once the user has dictated something and knows what they are
+  // being asked to help improve. A sign-in turns it on, so signed-in users
+  // skip this.
+  OnboardingScreen.Telemetry, // shared wrap-up
   OnboardingScreen.Completion,
 ];
 
@@ -65,7 +65,7 @@ export type OnboardingPhase =
   | "draft"
   | "done";
 
-/** i18n key for a phase's display label (the eyebrow). */
+/** i18n key for a phase's display label (a row of the progress rail). */
 export function phaseLabelKey(
   phase: OnboardingPhase,
 ): `onboarding.phases.${OnboardingPhase}` {
@@ -73,8 +73,7 @@ export function phaseLabelKey(
 }
 
 /**
- * Phase ("chapter") each screen belongs to. Drives the segmented phase bar and
- * the eyebrow label.
+ * Phase ("chapter") each screen belongs to. Drives the labelled progress rail.
  */
 export const SCREEN_PHASE: Record<OnboardingScreen, OnboardingPhase> = {
   [OnboardingScreen.Welcome]: "getStarted",
@@ -83,7 +82,7 @@ export const SCREEN_PHASE: Record<OnboardingScreen, OnboardingPhase> = {
   [OnboardingScreen.ModelSelection]: "setUp",
   [OnboardingScreen.SignIn]: "setUp",
   [OnboardingScreen.OpenRouterKey]: "setUp",
-  [OnboardingScreen.Telemetry]: "setUp",
+  [OnboardingScreen.Telemetry]: "done",
   [OnboardingScreen.Download]: "setUp",
   [OnboardingScreen.MicTest]: "configure",
   [OnboardingScreen.Shortcut]: "configure",
@@ -145,11 +144,6 @@ export function getActiveOnboardingScreens(opts: {
 
     if (opts.flags) {
       if (screen === OnboardingScreen.Welcome && opts.flags.skipWelcome)
-        return false;
-      if (
-        screen === OnboardingScreen.DiscoverySource &&
-        opts.flags.skipDiscovery
-      )
         return false;
       if (screen === OnboardingScreen.ModelSelection && opts.flags.skipModels)
         return false;

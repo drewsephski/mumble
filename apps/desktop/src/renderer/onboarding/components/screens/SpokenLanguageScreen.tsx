@@ -1,13 +1,12 @@
 import { useState } from "react";
-import { ArrowRight, Globe, Lightbulb } from "lucide-react";
+import { Globe, Lightbulb } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { SplitScreen, PreviewPanel, CardActions } from "../shared/SplitScreen";
 import { NavigationButtons } from "../shared/NavigationButtons";
 import { ObButton } from "../shared/ui";
 import { ChangeModal } from "../shared/ChangeModal";
 import { LanguageSettings } from "@/renderer/main/pages/settings/dictation/components/LanguageSettings";
-import { labelForLanguage } from "@/constants/languages";
-import { OnboardingScreen } from "@/types/onboarding";
+import { languageNameWithoutFlag } from "@/constants/languages";
 import { api } from "@/trpc/react";
 
 interface SpokenLanguageScreenProps {
@@ -43,11 +42,10 @@ export function SpokenLanguageScreen({
   };
 
   const langChip =
-    "inline-flex items-center gap-1.5 rounded-full border border-brand/35 bg-brand/10 px-[13px] py-1.5 text-[13px] font-medium text-brand dark:border-brand/45 dark:bg-brand/15 dark:text-brand-foreground";
+    "inline-flex items-center gap-1.5 rounded-full border border-foreground/25 px-4 py-2 text-sm font-semibold text-foreground";
 
   return (
     <SplitScreen
-      screen={OnboardingScreen.SpokenLanguage}
       title={t("onboarding.spokenLanguage.title")}
       subtitle={t("onboarding.spokenLanguage.subtitle")}
       hint={
@@ -56,7 +54,14 @@ export function SpokenLanguageScreen({
           <span>{t("onboarding.spokenLanguage.hint")}</span>
         </>
       }
-      footer={<NavigationButtons showNext={false} showBack onBack={onBack} />}
+      footer={
+        <NavigationButtons
+          showBack
+          onBack={onBack}
+          onNext={onNext}
+          disableNext={!canContinue}
+        />
+      }
     >
       <PreviewPanel>
         <div className="relative flex min-h-[38px] max-w-[320px] flex-wrap items-center justify-center gap-2">
@@ -67,7 +72,7 @@ export function SpokenLanguageScreen({
           ) : languages.length ? (
             languages.map((code) => (
               <span key={code} className={langChip}>
-                {labelForLanguage(code)}
+                {languageNameWithoutFlag(code)}
               </span>
             ))
           ) : (
@@ -80,10 +85,6 @@ export function SpokenLanguageScreen({
           <ObButton variant="soft" onClick={() => setModalOpen(true)}>
             <Globe size={16} />
             {t("onboarding.spokenLanguage.change")}
-          </ObButton>
-          <ObButton onClick={onNext} disabled={!canContinue}>
-            {t("onboarding.navigation.continue")}
-            <ArrowRight size={16} />
           </ObButton>
         </CardActions>
       </PreviewPanel>

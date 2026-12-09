@@ -74,26 +74,15 @@
       "resetFailed": "無法重設引導程序"
     },
     "welcome": {
-      "title": "您會如何使用 Mumble？",
-      "subtitle": "請選擇所有符合的項目。",
-      "toast": {
-        "selectAtLeastOne": "請至少選擇一項才能繼續"
-      },
-      "useCases": {
-        "draftingEmails": "撰寫電子郵件",
-        "sendingMessages": "傳送訊息",
-        "promptingAi": "輸入 AI 提示詞",
-        "codingWithAi": "與 AI 一起寫程式",
-        "writingDocuments": "撰寫文件",
-        "takingNotes": "做筆記",
-        "postsComments": "貼文與留言",
-        "somethingElse": "其他用途"
-      },
-      "somethingElsePlaceholder": "告訴我們更多…"
+      "headline1": "小聲說，",
+      "headline2": "字就打好了。",
+      "body": "免費的開源聽寫工具。按住一個按鍵，說出您想寫的內容，Mumble 就會在游標所在的位置輸入。",
+      "start": "開始使用",
+      "note": "只有幾個簡短的步驟。之後都可以在設定中更改。"
     },
     "permissions": {
-      "title": "啟用核心功能",
-      "subtitle": "Mumble 需要幾項權限才能聆聽與輸入文字。",
+      "title": "讓 Mumble 聽見您並替您輸入",
+      "subtitle": "在應用程式使用麥克風或在其他應用程式中輸入文字之前，電腦會先徵求您的同意。請在下方逐一允許。",
       "status": {
         "granted": "已授權"
       },
@@ -112,50 +101,27 @@
         "description": "讓 Mumble 能將文字貼到任何應用程式"
       }
     },
-    "discovery": {
-      "title": "您是如何得知我們的？",
-      "subtitle": "這能幫助 Mumble 接觸更多像您一樣的使用者。",
-      "sources": {
-        "searchEngine": "搜尋引擎（Google、Bing 等）",
-        "reddit": "Reddit",
-        "xTwitter": "X / Twitter",
-        "socialMedia": "社群媒體（Instagram、LinkedIn 等）",
-        "aiAssistant": "AI 聊天（ChatGPT、Claude 等）",
-        "wordOfMouth": "朋友或同事推薦",
-        "blogArticle": "部落格或文章",
-        "github": "GitHub",
-        "other": "其他"
-      },
-      "toast": {
-        "selectSource": "請選擇您如何發現 Mumble",
-        "otherDetailsRequired": "請為「其他」提供詳細資訊"
-      },
-      "other": {
-        "placeholder": "告訴我們更多…",
-        "charCount": "{{count}}/{{max}} 個字元"
-      }
-    },
     "modelSelection": {
       "recommended": "推薦",
       "localUnsupported": "需要 macOS 15 或更新版本",
       "cards": {
         "cloud": {
           "name": "雲端",
-          "tag": "快速，立即可用",
-          "bullets": ["快速準確的轉錄", "內建 AI 文字整理", "無需下載"],
-          "caveat": "需要網路連線和 OpenRouter 金鑰",
+          "tag": "在線上執行。速度最快，還會幫您整理文字。",
+          "bullets": ["快速準確的轉錄", "去除贅字並修正標點", "無需下載"],
+          "caveat": "需要網路連線和 OpenRouter 金鑰。我們會教您如何取得。",
           "caveatAccount": "需要網路連線和帳戶"
         },
         "local": {
           "name": "本機",
-          "tag": "私密且離線",
-          "bullets": ["完全在您的裝置上運作", "無需帳戶"],
-          "caveats": ["速度與準確度取決於您的硬體", "一次性下載"],
-          "caveatLead": "AI 格式化需要額外設定"
+          "tag": "在這台電腦上執行。私密，離線也能用。",
+          "bullets": ["您的聲音不會離開這台電腦", "不需要帳戶或金鑰"],
+          "caveats": ["速度與準確度取決於您的電腦", "一次性下載"],
+          "caveatLead": "以 AI 整理文字需要之後另外設定"
         }
       },
-      "title": "選擇 Mumble 的運作方式",
-      "subtitle": "大多數人從雲端開始，您隨時可以在設定中切換。"
+      "title": "本機還是雲端？",
+      "subtitle": "Mumble 透過語音模型將您的聲音轉成文字。請選擇這個模型在哪裡執行。您隨時可以在設定中切換。"
     },
     "signIn": {
       "title": "登入 Mumble",
@@ -177,11 +143,13 @@
       "title": "協助改善 Mumble",
       "subtitle": "使用資料和當機報告可協助我們找出問題並改善 Mumble。",
       "share": "分享匿名使用資料",
-      "decline": "不分享"
+      "decline": "不分享",
+      "shareDetail": "您隨時可以在設定中關閉。",
+      "declineDetail": "無論選哪一個，Mumble 的運作都完全相同。"
     },
     "download": {
-      "title": "正在準備您的模型",
-      "subtitle": "Mumble 正在下載語音模型。只需下載一次，之後聽寫即可完全離線運作。",
+      "title": "正在下載語音模型",
+      "subtitle": "只需下載一次。之後不需要網路也能聽寫。",
       "modelTag": "快速、準確、在裝置上運作",
       "ready": "模型已就緒",
       "alreadyInstalled": "已安裝",
@@ -252,7 +220,8 @@
         "demoPlaceholder": "您說…",
         "demoInstruction": "幫我寫一封有禮貌的追蹤信給 John，關於那份提案",
         "demoDraft": "嗨 John，\n\n想跟進一下我上週寄出的提案，請問您有機會看過了嗎？\n\n祝好\nAlex",
-        "replay": "重播"
+        "replay": "重播",
+        "skipChapter": "略過草稿導覽"
       },
       "shortcut": {
         "title": "設定您的草稿快捷鍵",
@@ -290,7 +259,7 @@
         "speechModel": "語音模型",
         "shortcut": "聽寫快捷鍵",
         "microphone": "麥克風",
-        "cloudModel": "Whisper Large v3 Turbo (OpenRouter)",
+        "cloudModel": "雲端（OpenRouter）",
         "localModel": "{{model}}",
         "shortcutValue": "按住 {{key}}"
       }
@@ -298,15 +267,24 @@
     "phases": {
       "getStarted": "開始",
       "setUp": "準備",
-      "configure": "調整",
+      "configure": "麥克風與快捷鍵",
       "tryIt": "試用",
       "draft": "草稿",
-      "done": "完成"
+      "done": "收尾"
     },
     "openRouterKey": {
-      "title": "連結 OpenRouter",
-      "subtitle": "您的金鑰會用於轉錄和文字整理。使用費用會計入您的 OpenRouter 帳戶。",
-      "verdict": "已新增 OpenRouter 金鑰"
+      "title": "取得 OpenRouter 金鑰",
+      "subtitle": "OpenRouter 是將您的聲音轉成文字的線上服務。金鑰是一組私密代碼，讓 Mumble 可以使用您的 OpenRouter 帳戶。",
+      "verdict": "已新增 OpenRouter 金鑰",
+      "steps": {
+        "account": "在 openrouter.ai 建立帳戶。",
+        "credit": "儲值額度。OpenRouter 會依您的用量收費，Mumble 不收任何費用。",
+        "key": "建立金鑰，複製後貼到下方。"
+      },
+      "alternative": "不想建立帳戶？請返回並選擇本機。"
+    },
+    "progress": {
+      "label": "設定進度"
     }
   },
   "widget": {

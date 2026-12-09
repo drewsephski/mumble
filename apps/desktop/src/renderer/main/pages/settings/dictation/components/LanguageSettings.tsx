@@ -15,7 +15,7 @@ import {
 import {
   AVAILABLE_LANGUAGES,
   isCloudOnlyLanguage,
-  labelForLanguage as labelFor,
+  languageNameWithoutFlag as labelFor,
   oneCodePerLanguage,
 } from "@/constants/languages";
 import { Cloud } from "lucide-react";
@@ -31,9 +31,11 @@ export function LanguageSettings({ inModal = false }: { inModal?: boolean }) {
   const { data: dictationSettings, isLoading } =
     api.settings.getDictationSettings.useQuery();
 
-  const updateDictationSettings = api.settings.setDictationSettings.useMutation({
-    onSuccess: () => utils.settings.getDictationSettings.invalidate(),
-  });
+  const updateDictationSettings = api.settings.setDictationSettings.useMutation(
+    {
+      onSuccess: () => utils.settings.getDictationSettings.invalidate(),
+    },
+  );
 
   const [languages, setLanguages] = useState<string[]>(["en"]);
   const [autoDetect, setAutoDetect] = useState(true);

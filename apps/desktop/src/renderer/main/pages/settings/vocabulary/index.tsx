@@ -447,7 +447,7 @@ export default function VocabularySettingsPage() {
       {/* Header Section */}
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-xl font-bold">
+          <h1 className="text-heading text-[26px] leading-tight">
             {t("settings.vocabulary.title")}
           </h1>
           <p className="text-muted-foreground mt-1 text-sm">

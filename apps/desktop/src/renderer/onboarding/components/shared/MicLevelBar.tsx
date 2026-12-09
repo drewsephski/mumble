@@ -5,7 +5,8 @@ const BARS = 12;
 /**
  * Live input-level meter, the same design as the settings mic picker's
  * MicLevelMeter (a row of ascending bars that light up in proportion to the
- * level), scaled up for the onboarding preview card and lit in indigo.
+ * level), scaled up for the onboarding preview card. Lit bars are ink on paper and
+ * yellow on ink, so they read clearly in both themes.
  * `level` is 0..1 from useMicLevel.
  */
 export function MicLevelBar({ level }: { level: number }) {
@@ -23,7 +24,7 @@ export function MicLevelBar({ level }: { level: number }) {
             key={i}
             className={cn(
               "w-[7px] rounded-full transition-colors duration-75",
-              lit ? "bg-brand" : "bg-muted-foreground/20",
+              lit ? "bg-foreground dark:bg-primary" : "bg-foreground/15",
             )}
             style={{ height: `${height}%` }}
           />

@@ -326,7 +326,7 @@ function SortableMicRow({
         base,
         "w-full",
         isActive
-          ? "border-primary bg-primary/5"
+          ? "border-foreground bg-primary/15"
           : "border-border hover:bg-accent",
         !isConnected && "cursor-default opacity-55 hover:bg-transparent",
       )}

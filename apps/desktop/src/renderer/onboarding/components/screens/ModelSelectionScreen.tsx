@@ -1,16 +1,14 @@
 import { useState } from "react";
 import { OnboardingLayout } from "../shared/OnboardingLayout";
 import { NavigationButtons } from "../shared/NavigationButtons";
-import { Tile } from "../shared/ui";
-import { cn } from "@/lib/utils";
+import { ChoiceCard } from "../shared/ui";
 import { useSystemRecommendation } from "../../hooks/useSystemRecommendation";
 import { useLocalModelSupported } from "@/hooks/useLocalModelSupported";
 import {
   ModelType,
-  OnboardingScreen,
   type ModelRecommendation,
 } from "../../../../types/onboarding";
-import { Cloud, Cpu, Check, Lock } from "lucide-react";
+import { Cloud, Cpu, Check, Lock, Minus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { api } from "@/trpc/react";
 
@@ -23,47 +21,65 @@ interface ModelSelectionScreenProps {
   initialSelection?: ModelType;
 }
 
-const cardClass = (selected: boolean, locked = false) =>
-  cn(
-    "relative rounded-2xl border p-[22px] text-left transition-all duration-200",
-    locked
-      ? "cursor-not-allowed border-border bg-card opacity-55"
-      : selected
-        ? "cursor-pointer border-brand/35 bg-brand/10 dark:border-brand/45 dark:bg-brand/15"
-        : "cursor-pointer border-border bg-card hover:border-neutral-300 hover:bg-secondary/60 dark:hover:border-neutral-600",
-  );
-
-/** Benefit line (green check) — `lead` bolds the card's headline benefit. */
-function BulletLine({ text, lead = false }: { text: string; lead?: boolean }) {
+/** Benefit line (check). */
+function BulletLine({ text }: { text: string }) {
   return (
-    <li className="flex items-start gap-[9px] text-[13px] leading-snug text-muted-foreground">
-      <Check
-        size={15}
-        className="mt-px shrink-0 text-emerald-600 dark:text-emerald-400"
-      />
-      <span>
-        {lead ? <b className="font-semibold text-foreground">{text}</b> : text}
-      </span>
+    <li className="flex items-start gap-2 text-[13px] leading-snug text-foreground/85">
+      <Check size={14} strokeWidth={2.5} className="mt-0.5 shrink-0" />
+      <span>{text}</span>
     </li>
   );
 }
 
-/** Caveat line (quiet dot) — `lead` bolds the card's headline caveat. */
-function CaveatLine({ text, lead = false }: { text: string; lead?: boolean }) {
+/** Caveat line (dash): something to know, not a selling point. */
+function CaveatLine({ text }: { text: string }) {
   return (
-    <li className="flex items-start gap-[9px] text-[13px] leading-snug text-muted-foreground/70">
-      <span className="w-[15px] shrink-0 text-center font-bold">·</span>
-      <span>
-        {lead ? <b className="font-semibold text-foreground">{text}</b> : text}
-      </span>
+    <li className="flex items-start gap-2 text-[13px] leading-snug text-muted-foreground">
+      <Minus size={14} strokeWidth={2.5} className="mt-0.5 shrink-0" />
+      <span>{text}</span>
     </li>
+  );
+}
+
+function OptionHeading({
+  icon,
+  name,
+  tag,
+  badge,
+}: {
+  icon: React.ReactNode;
+  name: string;
+  tag: React.ReactNode;
+  badge?: string;
+}) {
+  return (
+    <div className="flex items-start gap-3">
+      <span className="mt-0.5 shrink-0 [&_svg]:size-5">{icon}</span>
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+          <h3 className="text-heading text-xl">{name}</h3>
+          {badge && (
+            <span className="rounded-full bg-foreground px-2.5 py-1 text-[11px] font-semibold leading-none text-background">
+              {badge}
+            </span>
+          )}
+        </div>
+        <div className="mt-1 text-[13px] leading-snug text-muted-foreground">
+          {tag}
+        </div>
+      </div>
+    </div>
   );
 }
 
 /**
- * Model selection screen — records the user's choice between Cloud and Local.
- * Setup (sign-in / download) runs on a later screen, so this one only captures
- * the choice and advances. Keeps the system recommendation + local-support gate.
+ * The one real question of setup: Local or Cloud? Records the choice; the
+ * branch's own setup (download / key / sign-in) runs on the next screen.
+ *
+ * The preselected, "Recommended" option is the one that gets this user
+ * dictating with the least effort: Cloud when a Mumble account covers it,
+ * otherwise whatever the hardware check suggests (Local on a capable machine,
+ * since it needs no account or key), and Cloud when Local can't run here.
  */
 export function ModelSelectionScreen({
   onNext,
@@ -75,12 +91,20 @@ export function ModelSelectionScreen({
   const { recommendation } = useSystemRecommendation();
   const { localSupported } = useLocalModelSupported();
 
-  // Product decision: the UI recommends Cloud for now regardless of hardware.
-  // The system recommendation rides along in telemetry only (suggested +
-  // followed, resolved in handleNext).
-  const [selectedModel, setSelectedModel] = useState<ModelType>(
-    initialSelection ?? ModelType.Cloud,
-  );
+  const recommended: ModelType =
+    !authStatus?.isMumbleCloud &&
+    localSupported &&
+    recommendation?.suggested === ModelType.Local
+      ? ModelType.Local
+      : ModelType.Cloud;
+
+  // Until the user picks, the selection follows the recommendation (which can
+  // arrive a moment after the first paint).
+  const [picked, setPicked] = useState<ModelType | undefined>(initialSelection);
+  const selectedModel =
+    picked === ModelType.Local && !localSupported
+      ? ModelType.Cloud
+      : (picked ?? recommended);
 
   // i18next returns the key string (not an array) when a key is missing or
   // when returnObjects is unsupported, so guard before iterating to avoid a
@@ -104,13 +128,8 @@ export function ModelSelectionScreen({
     }),
   );
 
-  const handleSelect = (modelType: ModelType) => {
-    if (modelType === ModelType.Local && !localSupported) return;
-    setSelectedModel(modelType);
-  };
-
   const handleNext = () => {
-    // Pass the full recommendation so it persists with the choice — followed
+    // Pass the full recommendation so it persists with the choice: followed
     // is meaningless in telemetry without what was suggested.
     onNext(
       selectedModel,
@@ -123,104 +142,88 @@ export function ModelSelectionScreen({
     );
   };
 
+  const badge = t("onboarding.modelSelection.recommended");
+
+  const localCard = (
+    <ChoiceCard
+      key="local"
+      selected={selectedModel === ModelType.Local}
+      disabled={!localSupported}
+      onClick={() => setPicked(ModelType.Local)}
+    >
+      <OptionHeading
+        icon={<Cpu />}
+        name={t("onboarding.modelSelection.cards.local.name")}
+        badge={
+          localSupported && recommended === ModelType.Local ? badge : undefined
+        }
+        tag={
+          localSupported ? (
+            t("onboarding.modelSelection.cards.local.tag")
+          ) : (
+            <span className="inline-flex items-center gap-1.5 font-medium text-warn">
+              <Lock size={12} />
+              {t("onboarding.modelSelection.localUnsupported")}
+            </span>
+          )
+        }
+      />
+      <ul className="mt-3.5 flex flex-col gap-1.5 pl-8">
+        {localBullets.map((bullet, i) => (
+          <BulletLine key={`b${i}`} text={bullet} />
+        ))}
+        <CaveatLine
+          text={t("onboarding.modelSelection.cards.local.caveatLead")}
+        />
+        {localCaveats.map((caveat, i) => (
+          <CaveatLine key={`c${i}`} text={caveat} />
+        ))}
+      </ul>
+    </ChoiceCard>
+  );
+
+  const cloudCard = (
+    <ChoiceCard
+      key="cloud"
+      selected={selectedModel === ModelType.Cloud}
+      onClick={() => setPicked(ModelType.Cloud)}
+    >
+      <OptionHeading
+        icon={<Cloud />}
+        name={t("onboarding.modelSelection.cards.cloud.name")}
+        badge={recommended === ModelType.Cloud ? badge : undefined}
+        tag={t("onboarding.modelSelection.cards.cloud.tag")}
+      />
+      <ul className="mt-3.5 flex flex-col gap-1.5 pl-8">
+        {cloudBullets.map((bullet, i) => (
+          <BulletLine key={i} text={bullet} />
+        ))}
+        <CaveatLine
+          text={t(
+            authStatus?.isMumbleCloud
+              ? "onboarding.modelSelection.cards.cloud.caveatAccount"
+              : "onboarding.modelSelection.cards.cloud.caveat",
+          )}
+        />
+      </ul>
+    </ChoiceCard>
+  );
+
   return (
     <OnboardingLayout
-      screen={OnboardingScreen.ModelSelection}
       title={t("onboarding.modelSelection.title")}
       subtitle={t("onboarding.modelSelection.subtitle")}
       footer={<NavigationButtons onBack={onBack} onNext={handleNext} />}
     >
-      <div className="grid w-full max-w-[700px] animate-ob-rise grid-cols-2 gap-4">
-        <button
-          type="button"
-          className={cardClass(selectedModel === ModelType.Cloud)}
-          onClick={() => handleSelect(ModelType.Cloud)}
-        >
-          <span className="absolute right-[18px] top-[18px] rounded-full bg-brand/10 px-[9px] py-[5px] text-[10px] font-bold uppercase tracking-wider text-brand dark:bg-brand/15">
-            {t("onboarding.modelSelection.recommended")}
-          </span>
-          <div className="mb-3.5 flex items-center gap-3">
-            <Tile
-              className={cn(
-                "size-[42px]",
-                selectedModel === ModelType.Cloud &&
-                  "bg-brand/10 text-brand dark:bg-brand/15",
-              )}
-            >
-              <Cloud size={20} />
-            </Tile>
-            <div>
-              <h3 className="text-xl font-bold">
-                {t("onboarding.modelSelection.cards.cloud.name")}
-              </h3>
-              <div className="mt-0.5 text-[13px] text-muted-foreground">
-                {t("onboarding.modelSelection.cards.cloud.tag")}
-              </div>
-            </div>
-          </div>
-          <ul className="mt-1 flex flex-col gap-[9px]">
-            {cloudBullets.map((bullet, i) => (
-              <BulletLine key={i} text={bullet} lead={i === 0} />
-            ))}
-            <CaveatLine
-              text={t(
-                authStatus?.isMumbleCloud
-                  ? "onboarding.modelSelection.cards.cloud.caveatAccount"
-                  : "onboarding.modelSelection.cards.cloud.caveat",
-              )}
-            />
-          </ul>
-        </button>
-
-        <button
-          type="button"
-          className={cardClass(
-            selectedModel === ModelType.Local,
-            !localSupported,
-          )}
-          disabled={!localSupported}
-          onClick={() => handleSelect(ModelType.Local)}
-        >
-          <div className="mb-3.5 flex items-center gap-3">
-            <Tile
-              className={cn(
-                "size-[42px]",
-                localSupported &&
-                  selectedModel === ModelType.Local &&
-                  "bg-brand/10 text-brand dark:bg-brand/15",
-              )}
-            >
-              <Cpu size={20} />
-            </Tile>
-            <div>
-              <h3 className="text-xl font-bold">
-                {t("onboarding.modelSelection.cards.local.name")}
-              </h3>
-              {localSupported ? (
-                <div className="mt-0.5 text-[13px] text-muted-foreground">
-                  {t("onboarding.modelSelection.cards.local.tag")}
-                </div>
-              ) : (
-                <div className="mt-0.5 inline-flex items-center gap-[5px] text-[13px] font-medium text-amber-600 dark:text-amber-400">
-                  <Lock size={12} />
-                  {t("onboarding.modelSelection.localUnsupported")}
-                </div>
-              )}
-            </div>
-          </div>
-          <ul className="mt-1 flex flex-col gap-[9px]">
-            {localBullets.map((bullet, i) => (
-              <BulletLine key={i} text={bullet} />
-            ))}
-            <CaveatLine
-              text={t("onboarding.modelSelection.cards.local.caveatLead")}
-              lead
-            />
-            {localCaveats.map((caveat, i) => (
-              <CaveatLine key={i} text={caveat} />
-            ))}
-          </ul>
-        </button>
+      <div
+        role="radiogroup"
+        aria-label={t("onboarding.modelSelection.title")}
+        className="flex flex-col gap-3"
+      >
+        {/* The recommended option goes first. */}
+        {recommended === ModelType.Local
+          ? [localCard, cloudCard]
+          : [cloudCard, localCard]}
       </div>
     </OnboardingLayout>
   );

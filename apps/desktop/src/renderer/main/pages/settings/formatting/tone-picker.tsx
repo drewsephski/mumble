@@ -3,12 +3,7 @@ import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
 import { Check } from "lucide-react";
 import { RadioGroup } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
-import {
-  TONE_META,
-  TONE_PREVIEW,
-  tonesForPreset,
-  type Tone,
-} from "./catalog";
+import { TONE_META, TONE_PREVIEW, tonesForPreset, type Tone } from "./catalog";
 
 // Preview surfaces use theme tokens so they gel in light and dark mode; the
 // iMessage bubble keeps a blue fill (reads fine on either theme).
@@ -89,7 +84,7 @@ function PersonalMessagesPreview({ text }: { text: string }) {
   return (
     <div className="bg-background flex justify-end rounded-lg border px-3 py-3">
       <div className="relative max-w-[88%]">
-        <div className="rounded-[18px] bg-blue-500 px-3 py-2 text-[11px] leading-relaxed text-white">
+        <div className="rounded-[18px] bg-foreground px-3 py-2 text-[11px] leading-relaxed text-background">
           {text}
         </div>
         {/* iMessage-style tail. The standard dual-div technique: a blue
@@ -98,7 +93,7 @@ function PersonalMessagesPreview({ text }: { text: string }) {
             matches the parent's bg-background so the cut is invisible. */}
         <div
           aria-hidden
-          className="absolute bottom-0 -right-[5px] h-[18px] w-[18px] bg-blue-500"
+          className="absolute bottom-0 -right-[5px] h-[18px] w-[18px] bg-foreground"
           style={{ borderBottomLeftRadius: "16px 14px" }}
         />
         <div
@@ -138,7 +133,7 @@ function ToneRadio({ id, value }: { id: string; value: Tone }) {
     <RadioGroupPrimitive.Item
       id={id}
       value={value}
-      className="border-input focus-visible:ring-ring/50 grid size-5 shrink-0 place-items-center rounded-full border text-white transition-colors outline-none focus-visible:ring-[3px] data-[state=checked]:border-green-600 data-[state=checked]:bg-green-600"
+      className="border-input focus-visible:ring-ring/50 grid size-5 shrink-0 place-items-center rounded-full border text-primary-foreground transition-colors outline-none focus-visible:ring-[3px] data-[state=checked]:border-foreground data-[state=checked]:bg-primary"
     >
       <RadioGroupPrimitive.Indicator>
         <Check className="size-3" strokeWidth={3.5} />
@@ -171,7 +166,7 @@ export function TonePicker({
           <Label
             key={tone}
             htmlFor={id}
-            className="border-input bg-card hover:bg-accent/30 has-[[data-state=checked]]:border-primary/40 flex cursor-pointer flex-col items-stretch gap-3 rounded-xl border p-4 text-left transition-colors"
+            className="border-input bg-card hover:bg-accent/30 has-[[data-state=checked]]:border-foreground has-[[data-state=checked]]:bg-primary/10 flex cursor-pointer flex-col items-stretch gap-3 rounded-xl border p-4 text-left transition-colors"
           >
             <div className="flex items-start gap-3">
               <ToneRadio id={id} value={tone} />

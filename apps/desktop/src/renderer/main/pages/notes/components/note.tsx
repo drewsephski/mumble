@@ -374,9 +374,9 @@ export default function Note({
                 <PopoverContent className="w-80" align="end">
                   <div className="space-y-4">
                     {showConfirmation ? (
-                      <div className="flex items-center gap-2 p-3 bg-green-50 dark:bg-green-950/20 rounded-lg border border-green-200 dark:border-green-800">
-                        <Check className="h-4 w-4 text-green-600 dark:text-green-400" />
-                        <span className="text-sm text-green-700 dark:text-green-300">
+                      <div className="flex items-center gap-2 p-3 bg-success/10 rounded-lg border border-success/40">
+                        <Check className="h-4 w-4 text-success" />
+                        <span className="text-sm text-foreground">
                           Invitation sent successfully!
                         </span>
                       </div>

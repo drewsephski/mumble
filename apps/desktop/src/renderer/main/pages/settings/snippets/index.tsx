@@ -384,7 +384,9 @@ export default function SnippetsSettingsPage() {
     <div>
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-xl font-bold">{t("settings.snippets.title")}</h1>
+          <h1 className="text-heading text-[26px] leading-tight">
+            {t("settings.snippets.title")}
+          </h1>
           <p className="text-muted-foreground mt-1 text-sm">
             {t("settings.snippets.description")}
           </p>

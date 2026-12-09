@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Lightbulb } from "lucide-react";
+import { Lightbulb } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { SplitScreen } from "../shared/SplitScreen";
 import { NavigationButtons } from "../shared/NavigationButtons";
-import { ObButton } from "../shared/ui";
 import { CoachBubble } from "../shared/CoachBubble";
 import { useOnboardingDictation } from "../shared/useOnboardingDictation";
 import {
@@ -89,11 +88,11 @@ export function DictationTestScreen({
     }
   }, [isRecording]);
 
-  const fieldClass = "border-b border-zinc-100 py-[11px] text-sm text-zinc-600";
+  const fieldClass =
+    "border-b border-border py-[11px] text-sm text-muted-foreground";
 
   return (
     <SplitScreen
-      screen={screen}
       title={t(`${ns}.title`)}
       subtitle={t(`${ns}.subtitle`)}
       hint={
@@ -106,15 +105,16 @@ export function DictationTestScreen({
         <NavigationButtons
           showBack
           onBack={onBack}
-          showNext={false}
+          onNext={finishStep}
+          disableNext={!canContinue}
           showSkip
           onSkip={finishStep}
         />
       }
     >
-      <div className="relative flex self-stretch">
-        <div className="flex min-h-[420px] flex-1 flex-col overflow-hidden rounded-3xl border border-border bg-white text-zinc-900 shadow-2xl shadow-brand/20">
-          <div className="shrink-0 border-b border-zinc-200 bg-zinc-50 px-3 py-[9px] text-center text-xs font-semibold text-zinc-500">
+      <div className="relative flex h-full max-h-[600px] min-h-[420px]">
+        <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-[0_28px_60px_-36px_rgba(23,19,15,0.55)]">
+          <div className="shrink-0 border-b border-border bg-muted/60 px-3 py-[9px] text-center text-xs font-semibold text-muted-foreground">
             {t(`${ns}.mockHeader`)}
           </div>
           <div className="flex min-h-0 flex-1 flex-col px-6 pt-1.5">
@@ -129,7 +129,7 @@ export function DictationTestScreen({
               </>
             )}
             {variant === "notes" && (
-              <div className={cn(fieldClass, "font-semibold text-zinc-900")}>
+              <div className={cn(fieldClass, "font-semibold text-foreground")}>
                 {t("onboarding.dictationTest.notes.listTitle")}
               </div>
             )}
@@ -137,17 +137,11 @@ export function DictationTestScreen({
               ref={areaRef}
               autoFocus
               spellCheck={false}
-              className="w-full flex-1 resize-none border-0 bg-transparent py-4 text-[15.5px] leading-[1.65] text-zinc-900 caret-brand outline-none placeholder:text-zinc-400"
+              className="w-full flex-1 resize-none border-0 bg-transparent py-4 text-[15.5px] leading-[1.65] text-foreground caret-foreground outline-none placeholder:text-muted-foreground"
               placeholder={t(`${ns}.ghost`)}
               value={text}
               onChange={(e) => setText(e.target.value)}
             />
-          </div>
-          <div className="flex shrink-0 items-center justify-end gap-3 border-t border-zinc-100 bg-zinc-50 px-4 py-3">
-            <ObButton disabled={!canContinue} onClick={finishStep}>
-              {t("onboarding.navigation.continue")}
-              <ArrowRight size={16} />
-            </ObButton>
           </div>
         </div>
         <CoachBubble

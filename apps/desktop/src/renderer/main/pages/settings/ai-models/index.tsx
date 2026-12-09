@@ -15,7 +15,9 @@ export default function AIModelsSettingsPage() {
 
   return (
     <div>
-      <h1 className="text-xl font-bold mb-6">{t("settings.aiModels.title")}</h1>
+      <h1 className="text-heading text-[26px] leading-tight mb-6">
+        {t("settings.aiModels.title")}
+      </h1>
       <Tabs
         value={tab}
         onValueChange={(newTab) => {

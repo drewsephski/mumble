@@ -14,7 +14,6 @@ import { KeyCap } from "../shared/KeyCap";
 import { KeycapSentence, KEYS_SENTINEL } from "@/components/keycap-sentence";
 import { useHeldKeys } from "../shared/useHeldKeys";
 import { OnboardingShortcutInput } from "../shared/OnboardingShortcutInput";
-import { OnboardingScreen } from "@/types/onboarding";
 import { api } from "@/trpc/react";
 import { sortKeycodesForDisplay } from "@/utils/keycode-map";
 
@@ -51,7 +50,6 @@ export function DraftShortcutScreen({
 
   return (
     <SplitScreen
-      screen={OnboardingScreen.DraftShortcut}
       title={t("onboarding.draft.shortcut.title")}
       subtitle={t("onboarding.draft.shortcut.subtitle")}
       hint={
@@ -65,7 +63,7 @@ export function DraftShortcutScreen({
               keys: KEYS_SENTINEL,
             })}
             codes={dictation}
-            kbdClassName="mx-0.5 inline-flex rounded-[5px] border border-border bg-secondary px-1.5 py-0.5 align-middle font-mono text-[11px] font-semibold text-foreground"
+            kbdClassName="mx-0.5 inline-flex rounded-[5px] border border-ob-field-foreground/30 bg-ob-field-foreground/10 px-1.5 py-0.5 align-middle font-mono text-[11px] font-semibold"
           />
         </>
       }

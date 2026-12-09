@@ -141,7 +141,9 @@ export default function AboutSettingsPage() {
     <div>
       {/* Header Section */}
       <div className="mb-8">
-        <h1 className="text-xl font-bold">{t("settings.about.title")}</h1>
+        <h1 className="text-heading text-[26px] leading-tight">
+          {t("settings.about.title")}
+        </h1>
         <p className="text-muted-foreground mt-1 text-sm">
           {t("settings.about.description")}
         </p>
@@ -153,7 +155,7 @@ export default function AboutSettingsPage() {
           tabIndex={-1}
           className={cn(
             "outline-none transition-[border-color,box-shadow] duration-300",
-            isUpdateCardHighlighted && "border-brand ring-2 ring-brand/50",
+            isUpdateCardHighlighted && "border-foreground ring-2 ring-primary",
           )}
         >
           <CardContent className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">

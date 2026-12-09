@@ -316,13 +316,13 @@ export default function SpeechTab() {
                               {isCloudModel ? (
                                 <div className="flex flex-col items-center space-y-1">
                                   {isAuthenticated ? (
-                                    <div className="w-8 h-8 rounded-full bg-blue-500/10 flex items-center justify-center">
-                                      <Cloud className="w-4 h-4 text-blue-500" />
+                                    <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center">
+                                      <Cloud className="w-4 h-4 text-foreground" />
                                     </div>
                                   ) : (
                                     <button
                                       onClick={() => setShowLoginDialog(true)}
-                                      className="w-8 h-8 rounded-full bg-blue-500 hover:bg-blue-600 flex items-center justify-center text-white transition-colors"
+                                      className="w-8 h-8 rounded-full bg-primary hover:bg-primary/85 flex items-center justify-center text-primary-foreground transition-colors"
                                       title={t(
                                         "settings.aiModels.speech.cloudFormatting.signInTitle",
                                       )}
@@ -337,8 +337,8 @@ export default function SpeechTab() {
                               ) : isOpenRouterModel ? (
                                 <div className="flex flex-col items-center space-y-1">
                                   {hasOpenRouterAccess ? (
-                                    <div className="w-8 h-8 rounded-full bg-blue-500/10 flex items-center justify-center">
-                                      <Cloud className="w-4 h-4 text-blue-500" />
+                                    <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center">
+                                      <Cloud className="w-4 h-4 text-foreground" />
                                     </div>
                                   ) : (
                                     <button
@@ -347,7 +347,7 @@ export default function SpeechTab() {
                                         event.stopPropagation();
                                         setModelNeedingKey(model.id);
                                       }}
-                                      className="w-8 h-8 rounded-full bg-blue-500 hover:bg-blue-600 flex items-center justify-center text-white transition-colors"
+                                      className="w-8 h-8 rounded-full bg-primary hover:bg-primary/85 flex items-center justify-center text-primary-foreground transition-colors"
                                       title={accessLabel}
                                       aria-label={accessLabel}
                                     >
@@ -438,7 +438,7 @@ export default function SpeechTab() {
               {t("settings.aiModels.speech.loginDialog.browserNotice")}
             </p>
             <div className="flex items-center space-x-2 text-sm">
-              <Cloud className="w-4 h-4 text-blue-500" />
+              <Cloud className="w-4 h-4 text-foreground" />
               <span>
                 {t("settings.aiModels.speech.loginDialog.cloudBenefit")}
               </span>

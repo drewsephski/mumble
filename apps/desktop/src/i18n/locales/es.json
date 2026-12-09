@@ -74,26 +74,15 @@
       "resetFailed": "No se pudo restablecer la configuración inicial"
     },
     "welcome": {
-      "title": "¿Cómo usarás Mumble?",
-      "subtitle": "Selecciona todo lo que corresponda.",
-      "toast": {
-        "selectAtLeastOne": "Selecciona al menos una opción para continuar"
-      },
-      "useCases": {
-        "draftingEmails": "Redactar correos",
-        "sendingMessages": "Enviar mensajes",
-        "promptingAi": "Escribir prompts de IA",
-        "codingWithAi": "Programar con IA",
-        "writingDocuments": "Escribir documentos",
-        "takingNotes": "Tomar notas",
-        "postsComments": "Publicaciones y comentarios",
-        "somethingElse": "Otra cosa"
-      },
-      "somethingElsePlaceholder": "Cuéntanos más…"
+      "headline1": "Murmúralo.",
+      "headline2": "Sale escrito.",
+      "body": "Dictado gratuito y de código abierto. Mantén presionada una tecla, di lo que quieres escribir y Mumble lo escribe donde esté tu cursor.",
+      "start": "Empezar",
+      "note": "Son solo unos pasos cortos. Puedes cambiar todo después en Configuración."
     },
     "permissions": {
-      "title": "Activa las funciones principales",
-      "subtitle": "Mumble necesita un par de permisos para escuchar y escribir.",
+      "title": "Deja que Mumble te escuche y escriba por ti",
+      "subtitle": "Tu computadora te pregunta antes de que una app use el micrófono o escriba en otras apps. Permite cada uno abajo.",
       "status": {
         "granted": "Permiso concedido"
       },
@@ -112,60 +101,37 @@
         "description": "Para que Mumble pueda pegar texto en cualquier aplicación"
       }
     },
-    "discovery": {
-      "title": "¿Cómo nos conociste?",
-      "subtitle": "Ayuda a Mumble a llegar a más personas como tú.",
-      "sources": {
-        "searchEngine": "Motor de búsqueda (Google, Bing, etc.)",
-        "reddit": "Reddit",
-        "xTwitter": "X / Twitter",
-        "socialMedia": "Redes sociales (Instagram, LinkedIn, etc.)",
-        "aiAssistant": "Chat de IA (ChatGPT, Claude, etc.)",
-        "wordOfMouth": "Recomendación de un amigo o colega",
-        "blogArticle": "Entrada de blog o artículo",
-        "github": "GitHub",
-        "other": "Otro"
-      },
-      "toast": {
-        "selectSource": "Por favor selecciona cómo descubriste Mumble",
-        "otherDetailsRequired": "Por favor proporciona detalles para \"Otro\""
-      },
-      "other": {
-        "placeholder": "Cuéntanos más…",
-        "charCount": "{{count}}/{{max}} caracteres"
-      }
-    },
     "modelSelection": {
       "recommended": "Recomendado",
       "localUnsupported": "Requiere macOS 15 o posterior",
       "cards": {
         "cloud": {
           "name": "Cloud",
-          "tag": "Rápido y listo al instante",
+          "tag": "Funciona en línea. Es lo más rápido y ordena tu texto.",
           "bullets": [
             "Transcripción rápida y precisa",
-            "Limpieza con IA integrada",
+            "Quita muletillas y corrige la puntuación",
             "Nada que descargar"
           ],
-          "caveat": "Necesita internet y una clave de OpenRouter",
+          "caveat": "Necesita internet y una clave de OpenRouter. Te mostramos cómo conseguirla.",
           "caveatAccount": "Necesita internet y una cuenta"
         },
         "local": {
           "name": "Local",
-          "tag": "Privado y sin conexión",
+          "tag": "Funciona en esta computadora. Privado y sin conexión.",
           "bullets": [
-            "Funciona completamente en tu dispositivo",
-            "No necesita cuenta"
+            "Tu voz nunca sale de esta computadora",
+            "No necesita cuenta ni clave"
           ],
           "caveats": [
-            "La velocidad y la precisión dependen de tu hardware",
+            "La velocidad y la precisión dependen de tu computadora",
             "Descarga única"
           ],
-          "caveatLead": "El formato con IA requiere configuración adicional"
+          "caveatLead": "Ordenar el texto con IA requiere configuración adicional después"
         }
       },
-      "title": "Elige cómo funciona Mumble",
-      "subtitle": "La mayoría empieza con Cloud. Puedes cambiar cuando quieras en Configuración."
+      "title": "¿Local o Cloud?",
+      "subtitle": "Mumble convierte tu voz en texto con un modelo de voz. Elige dónde funciona ese modelo. Puedes cambiar cuando quieras en Configuración."
     },
     "signIn": {
       "title": "Inicia sesión en Mumble",
@@ -187,11 +153,13 @@
       "title": "Ayuda a mejorar Mumble",
       "subtitle": "Los datos de uso y los informes de errores nos ayudan a encontrar problemas y mejorar Mumble.",
       "share": "Compartir datos de uso anónimos",
-      "decline": "No compartir"
+      "decline": "No compartir",
+      "shareDetail": "Puedes desactivarlo cuando quieras en Configuración.",
+      "declineDetail": "Mumble funciona exactamente igual de las dos formas."
     },
     "download": {
-      "title": "Preparando tu modelo",
-      "subtitle": "Mumble está descargando un modelo de voz. Esto ocurre una sola vez; después, el dictado funciona completamente sin conexión.",
+      "title": "Descargando el modelo de voz",
+      "subtitle": "Esto ocurre una sola vez. Después, el dictado funciona sin internet.",
       "modelTag": "Rápido, preciso y funciona en tu dispositivo",
       "ready": "Modelo listo",
       "alreadyInstalled": "Ya instalado",
@@ -262,7 +230,8 @@
         "demoPlaceholder": "Tú dices…",
         "demoInstruction": "Escribe un seguimiento cordial para John sobre la propuesta",
         "demoDraft": "Hola John:\n\nSolo quería dar seguimiento a la propuesta que envié la semana pasada. ¿Has podido revisarla?\n\nUn saludo,\nAlex",
-        "replay": "Repetir"
+        "replay": "Repetir",
+        "skipChapter": "Omitir el recorrido de Borrador"
       },
       "shortcut": {
         "title": "Configura tu atajo de Borrador",
@@ -300,7 +269,7 @@
         "speechModel": "Modelo de voz",
         "shortcut": "Atajo de dictado",
         "microphone": "Micrófono",
-        "cloudModel": "Whisper Large v3 Turbo (OpenRouter)",
+        "cloudModel": "Cloud (OpenRouter)",
         "localModel": "{{model}}",
         "shortcutValue": "Mantén presionado {{key}}"
       }
@@ -308,15 +277,24 @@
     "phases": {
       "getStarted": "Empezar",
       "setUp": "Preparar",
-      "configure": "Configurar",
+      "configure": "Micrófono y atajo",
       "tryIt": "Probar",
       "draft": "Borrador",
-      "done": "Listo"
+      "done": "Terminar"
     },
     "openRouterKey": {
-      "title": "Conecta OpenRouter",
-      "subtitle": "Tu clave se usa para transcribir y limpiar el texto. El uso se cobra en tu cuenta de OpenRouter.",
-      "verdict": "Clave de OpenRouter agregada"
+      "title": "Consigue una clave de OpenRouter",
+      "subtitle": "OpenRouter es el servicio en línea que convierte tu voz en texto. Una clave es un código privado que permite a Mumble usar tu cuenta de OpenRouter.",
+      "verdict": "Clave de OpenRouter agregada",
+      "steps": {
+        "account": "Crea una cuenta en openrouter.ai.",
+        "credit": "Agrega saldo. OpenRouter te cobra por lo que usas; Mumble no cobra nada.",
+        "key": "Crea una clave, cópiala y pégala abajo."
+      },
+      "alternative": "¿Prefieres no crear una cuenta? Vuelve atrás y elige Local."
+    },
+    "progress": {
+      "label": "Progreso de la configuración"
     }
   },
   "widget": {

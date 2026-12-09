@@ -54,7 +54,7 @@ export function LocalModelAction({
           <button
             type="button"
             onClick={handle(onCancel)}
-            className="w-8 h-8 rounded-full bg-orange-500 hover:bg-orange-600 flex items-center justify-center text-white transition-colors"
+            className="w-8 h-8 rounded-full bg-foreground hover:bg-foreground/85 flex items-center justify-center text-background transition-colors"
             title={t("settings.aiModels.speech.actions.cancelDownloadTitle")}
             aria-label={t(
               "settings.aiModels.speech.actions.cancelDownloadAria",
@@ -98,7 +98,7 @@ export function LocalModelAction({
         <button
           type="button"
           onClick={handle(onDelete)}
-          className="w-8 h-8 rounded-full bg-red-500 hover:bg-red-600 flex items-center justify-center text-white transition-colors"
+          className="w-8 h-8 rounded-full bg-destructive hover:bg-destructive/90 flex items-center justify-center text-white transition-colors"
           title={t("settings.aiModels.speech.actions.deleteTitle")}
           aria-label={t("settings.aiModels.speech.actions.deleteAria", {
             modelName,

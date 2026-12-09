@@ -40,23 +40,17 @@ const CTA_STYLE_CLASS_MAP: Record<
 > = {
   purple: {
     solidButtonClassName:
-      "bg-gradient-to-r from-brand via-purple-500 to-pink-500 text-white hover:from-brand hover:via-purple-600 hover:to-pink-600 hover:text-white",
-    textLabelClassName:
-      "bg-gradient-to-r from-brand via-purple-500 to-pink-500 bg-clip-text text-transparent",
-    shimmerLabelClassName:
-      "animate-shimmer bg-gradient-to-r from-brand via-purple-500 to-pink-500 from-30% via-50% to-70% bg-clip-text text-transparent",
-    borderWrapperClassName:
-      "relative w-full rounded-md p-[1.5px] bg-gradient-to-r from-brand via-purple-500 to-pink-500",
+      "bg-primary text-primary-foreground hover:bg-primary/85 hover:text-primary-foreground",
+    textLabelClassName: "font-semibold text-brand-strong",
+    shimmerLabelClassName: "font-semibold text-brand-strong",
+    borderWrapperClassName: "relative w-full rounded-md p-[1.5px] bg-primary",
   },
   green: {
     solidButtonClassName:
-      "bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-400 text-white hover:from-emerald-600 hover:via-teal-600 hover:to-cyan-500 hover:text-white",
-    textLabelClassName:
-      "bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-400 bg-clip-text text-transparent",
-    shimmerLabelClassName:
-      "animate-shimmer bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-400 from-30% via-50% to-70% bg-clip-text text-transparent",
-    borderWrapperClassName:
-      "relative w-full rounded-md p-[1.5px] bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-400",
+      "bg-success text-success-foreground hover:bg-success/90 hover:text-success-foreground",
+    textLabelClassName: "font-semibold text-success",
+    shimmerLabelClassName: "font-semibold text-success",
+    borderWrapperClassName: "relative w-full rounded-md p-[1.5px] bg-success",
   },
 };
 

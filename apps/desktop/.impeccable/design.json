@@ -1,0 +1,516 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T23:02:57Z",
+  "title": "Design System: Mumble",
+  "extensions": {
+    "colorMeta": {
+      "sun": {
+        "role": "primary",
+        "displayName": "Sunshine Yellow",
+        "canonical": "#ffc530",
+        "tonalRamp": [
+          "#2e2100",
+          "#5c4300",
+          "#8a5a00",
+          "#c79100",
+          "#ffc530",
+          "#ffd668",
+          "#ffe7a3",
+          "#fff6dc"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Warm Ink",
+        "canonical": "#17130f",
+        "tonalRamp": [
+          "#17130f",
+          "#1f1a15",
+          "#2b241d",
+          "#3a3128",
+          "#5b4a3a",
+          "#75675a",
+          "#b9ac9b",
+          "#f1e4d2"
+        ]
+      },
+      "tomato": {
+        "role": "secondary",
+        "displayName": "Tomato Red",
+        "canonical": "#e13b24",
+        "tonalRamp": [
+          "#3a0c05",
+          "#6e170b",
+          "#a12412",
+          "#cf2f1a",
+          "#e13b24",
+          "#f0573f",
+          "#f7a092",
+          "#fde5e0"
+        ]
+      },
+      "clay": {
+        "role": "secondary",
+        "displayName": "Clay",
+        "canonical": "#b86c44",
+        "tonalRamp": [
+          "#2e1a0f",
+          "#55301c",
+          "#7d472b",
+          "#9c5a37",
+          "#b86c44",
+          "#d08a61",
+          "#e4b99d",
+          "#f7e8dd"
+        ]
+      },
+      "brand-strong": {
+        "role": "tertiary",
+        "displayName": "Deep Amber",
+        "canonical": "#8a5a00",
+        "tonalRamp": [
+          "#2b1c00",
+          "#4d3200",
+          "#6e4800",
+          "#8a5a00",
+          "#ad7a1c",
+          "#d9a441",
+          "#e6b454",
+          "#f7e2b0"
+        ]
+      },
+      "success": {
+        "role": "tertiary",
+        "displayName": "Status Green",
+        "canonical": "oklch(0.5 0.12 152)",
+        "tonalRamp": [
+          "oklch(0.2 0.05 152)",
+          "oklch(0.32 0.08 152)",
+          "oklch(0.42 0.11 152)",
+          "oklch(0.5 0.12 152)",
+          "oklch(0.62 0.13 152)",
+          "oklch(0.74 0.13 152)",
+          "oklch(0.86 0.08 152)",
+          "oklch(0.95 0.03 152)"
+        ]
+      },
+      "warn": {
+        "role": "tertiary",
+        "displayName": "Status Amber",
+        "canonical": "oklch(0.56 0.13 62)",
+        "tonalRamp": [
+          "oklch(0.22 0.05 62)",
+          "oklch(0.34 0.08 62)",
+          "oklch(0.46 0.11 62)",
+          "oklch(0.56 0.13 62)",
+          "oklch(0.66 0.13 66)",
+          "oklch(0.76 0.13 70)",
+          "oklch(0.87 0.08 70)",
+          "oklch(0.95 0.03 70)"
+        ]
+      },
+      "info": {
+        "role": "tertiary",
+        "displayName": "Status Blue",
+        "canonical": "oklch(0.5 0.12 250)",
+        "tonalRamp": [
+          "oklch(0.2 0.05 250)",
+          "oklch(0.32 0.08 250)",
+          "oklch(0.42 0.11 250)",
+          "oklch(0.5 0.12 250)",
+          "oklch(0.62 0.12 250)",
+          "oklch(0.72 0.11 250)",
+          "oklch(0.86 0.06 250)",
+          "oklch(0.95 0.02 250)"
+        ]
+      },
+      "destructive": {
+        "role": "secondary",
+        "displayName": "Deep Tomato",
+        "canonical": "#cf2f1a"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fffaf1",
+        "tonalRamp": [
+          "#6a5d50",
+          "#9e8b73",
+          "#e8dbc6",
+          "#f2e6d3",
+          "#f6ecdc",
+          "#f8eddc",
+          "#fffaf1",
+          "#fffdf8"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card Paper",
+        "canonical": "#fffdf8"
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "#fceede"
+      },
+      "sidebar": {
+        "role": "neutral",
+        "displayName": "Sidebar Cream",
+        "canonical": "#f8eddc"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Oat",
+        "canonical": "#f6ecdc"
+      },
+      "accent": {
+        "role": "neutral",
+        "displayName": "Deeper Oat",
+        "canonical": "#f2e6d3"
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Warm Border",
+        "canonical": "#e8dbc6"
+      },
+      "input": {
+        "role": "neutral",
+        "displayName": "Field Stroke",
+        "canonical": "#9e8b73"
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Paper-Tinted Grey",
+        "canonical": "#6a5d50"
+      },
+      "dark-foreground": {
+        "role": "neutral",
+        "displayName": "Dark: Cream Text",
+        "canonical": "#fff4e4"
+      },
+      "dark-card": {
+        "role": "neutral",
+        "displayName": "Dark: Card",
+        "canonical": "#1f1a15"
+      },
+      "dark-popover": {
+        "role": "neutral",
+        "displayName": "Dark: Popover",
+        "canonical": "#241e18"
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Dark: Muted",
+        "canonical": "#2b241d"
+      },
+      "dark-accent": {
+        "role": "neutral",
+        "displayName": "Dark: Hover",
+        "canonical": "#30281f"
+      },
+      "dark-sidebar": {
+        "role": "neutral",
+        "displayName": "Dark: Sidebar",
+        "canonical": "#1c1712"
+      },
+      "dark-border": {
+        "role": "neutral",
+        "displayName": "Dark: Border",
+        "canonical": "#3a3128"
+      },
+      "dark-input": {
+        "role": "neutral",
+        "displayName": "Dark: Field Stroke",
+        "canonical": "#75675a"
+      },
+      "dark-muted-foreground": {
+        "role": "neutral",
+        "displayName": "Dark: Secondary Text",
+        "canonical": "#b9ac9b"
+      },
+      "dark-destructive": {
+        "role": "secondary",
+        "displayName": "Dark: Destructive",
+        "canonical": "#e8472f"
+      },
+      "widget-control": {
+        "role": "neutral",
+        "displayName": "Widget Control",
+        "canonical": "#fff4e4"
+      },
+      "widget-control-muted": {
+        "role": "neutral",
+        "displayName": "Widget Control, Muted",
+        "canonical": "#5a4e42"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The two-line welcome headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Step headline on the onboarding field."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Main-app page titles; steps down to 22, 20 and 17px for the lockup, choice-card titles and sidebar headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Interface text, settings rows and descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, pill actions, progress rows and helper lines."
+      }
+    },
+    "shadows": [
+      {
+        "name": "compose-sheet",
+        "value": "0 28px 60px -36px rgba(23,19,15,0.55)",
+        "purpose": "The one deliberate drop shadow: under the onboarding try-it sheet."
+      },
+      {
+        "name": "widget-halo",
+        "value": "0 0 15px 0 rgba(0,0,0,0.40)",
+        "purpose": "Recording widget and its cards, floating over other apps."
+      },
+      {
+        "name": "overlay-md",
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "purpose": "Popovers, menus and select lists."
+      },
+      {
+        "name": "overlay-lg",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "Dialogs and sheets."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ob-rise",
+        "value": "0.24s cubic-bezier(0.22, 1, 0.36, 1) both; opacity 0 to 1, translateY 6px to 0",
+        "purpose": "Entrance of each onboarding screen's copy and stage."
+      },
+      {
+        "name": "ob-draw",
+        "value": "0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.15s both; stroke-dashoffset to 0",
+        "purpose": "The welcome squiggle draws itself once."
+      },
+      {
+        "name": "ob-rule",
+        "value": "0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.95s both; scaleX 0 to 1",
+        "purpose": "The rule extends after the squiggle has drawn."
+      },
+      {
+        "name": "progress-rule",
+        "value": "width 500ms ease-out",
+        "purpose": "The setup progress rule growing between steps."
+      },
+      {
+        "name": "control-state",
+        "value": "150ms",
+        "purpose": "Colour, border and press transitions on buttons, cards, keycaps and the coach bubble."
+      },
+      {
+        "name": "widget-feed-emerge",
+        "value": "340ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Widget notification card growing out of the pill."
+      },
+      {
+        "name": "widget-feed-retract",
+        "value": "240ms cubic-bezier(0.55, 0, 0.75, 0.2) forwards",
+        "purpose": "Widget notification card shrinking back into the pill."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation: none",
+        "purpose": "ob-rise, ob-draw, ob-rule and the widget feed animations are removed under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "onboarding-window",
+        "value": "1160px (fixed width, not resizable)"
+      },
+      {
+        "name": "md",
+        "value": "768px (sidebar becomes an off-canvas sheet below this)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on a working screen: yellow pill with ink text.",
+      "html": "<button class=\"ds-btn-primary\">Save changes</button>",
+      "css": ".ds-btn-primary { font-family: var(--font-sans, \"Inter Variable\", system-ui, sans-serif); display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 8px 16px; border: 0; border-radius: 9999px; background: var(--primary, #ffc530); color: var(--primary-foreground, #17130f); font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms; } .ds-btn-primary:hover { background: color-mix(in srgb, var(--primary, #ffc530) 85%, transparent); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring, #17130f) 50%, transparent); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action: paper pill with a 1px ink-tinted border.",
+      "html": "<button class=\"ds-btn-outline\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><path d=\"M12 19v3\"/></svg> System Default</button>",
+      "css": ".ds-btn-outline { font-family: var(--font-sans, \"Inter Variable\", system-ui, sans-serif); display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 8px 16px; border: 1px solid color-mix(in srgb, var(--foreground, #17130f) 20%, transparent); border-radius: 9999px; background: var(--background, #fffaf1); color: var(--foreground, #17130f); font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms; } .ds-btn-outline:hover { background: var(--accent, #f2e6d3); } .ds-btn-outline:focus-visible { outline: none; border-color: var(--ring, #17130f); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring, #17130f) 50%, transparent); }"
+    },
+    {
+      "name": "Link Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Text link: ink with an underline, never yellow.",
+      "html": "<a class=\"ds-link\" href=\"#\">Manage language models</a>",
+      "css": ".ds-link { font-family: var(--font-sans, \"Inter Variable\", system-ui, sans-serif); color: var(--foreground, #17130f); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--foreground, #17130f) 35%, transparent); transition: text-decoration-color 150ms; } .ds-link:hover { text-decoration-color: var(--foreground, #17130f); } .ds-link:focus-visible { outline: 2px solid var(--ring, #17130f); outline-offset: 2px; border-radius: 4px; }"
+    },
+    {
+      "name": "Setup Footer (Back / Skip / Continue)",
+      "kind": "custom",
+      "refersTo": "setup-button-primary",
+      "description": "The fixed footer of every setup step: ghost Back on the left, Skip pill and yellow Continue on the right.",
+      "html": "<div class=\"ds-ob-footer\"><button class=\"ds-ob-back\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 12H5\"/><path d=\"m12 19-7-7 7-7\"/></svg> Back</button><span class=\"ds-ob-right\"><button class=\"ds-ob-skip\">Skip</button><button class=\"ds-ob-continue\">Continue <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button></span></div>",
+      "css": ".ds-ob-footer { font-family: var(--font-sans, \"Inter Variable\", system-ui, sans-serif); display: flex; align-items: center; justify-content: space-between; min-width: 420px; padding: 20px 0 32px; } .ds-ob-right { display: flex; align-items: center; gap: 12px; } .ds-ob-back, .ds-ob-continue, .ds-ob-skip { font: inherit; display: inline-flex; align-items: center; gap: 8px; border-radius: 9999px; font-weight: 600; cursor: pointer; transition: background-color 150ms, border-color 150ms, color 150ms, transform 150ms, filter 150ms; } .ds-ob-continue { padding: 12px 22px; border: 0; background: var(--primary, #ffc530); color: var(--primary-foreground, #17130f); font-size: 14px; } .ds-ob-continue:hover { filter: brightness(0.94); } .ds-ob-continue:active, .ds-ob-back:active { transform: translateY(1px); } .ds-ob-back { padding: 12px; border: 0; background: transparent; color: var(--muted-foreground, #6a5d50); font-size: 14px; } .ds-ob-back:hover { background: var(--accent, #f2e6d3); color: var(--foreground, #17130f); } .ds-ob-skip { padding: 9px 16px; background: transparent; border: 1px solid color-mix(in srgb, var(--foreground, #17130f) 25%, transparent); color: var(--foreground, #17130f); font-size: 13px; } .ds-ob-skip:hover { background: var(--accent, #f2e6d3); border-color: color-mix(in srgb, var(--foreground, #17130f) 50%, transparent); } .ds-ob-footer button:focus-visible { outline: 2px solid var(--ring, #17130f); outline-offset: 2px; }"
+    },
+    {
+      "name": "Field Button",
+      "kind": "button",
+      "refersTo": "setup-button-field",
+      "description": "The primary action when it sits on the yellow field itself: ink pill with yellow text.",
+      "html": "<div class=\"ds-field\"><button class=\"ds-btn-field\">Get started <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button></div>",
+      "css": ".ds-field { background: var(--ob-field, #ffc530); padding: 28px; } .ds-btn-field { font-family: var(--font-sans, \"Inter Variable\", system-ui, sans-serif); display: inline-flex; align-items: center; gap: 8px; padding: 16px 28px; border: 0; border-radius: 9999px; background: var(--ob-field-foreground, #17130f); color: var(--ob-field, #ffc530); font-size: 16px; font-weight: 600; cursor: pointer; transition: opacity 150ms, transform 150ms; } .ds-btn-field:hover { opacity: 0.9; } .ds-btn-field:active { transform: translateY(1px); } .ds-btn-field:focus-visible { outline: 2px solid var(--ob-field-foreground, #17130f); outline-offset: 2px; }"
+    },
+    {
+      "name": "Choice Card",
+      "kind": "card",
+      "refersTo": "choice-card",
+      "description": "A whole-card radio for either/or setup choices. Selected: ink border, yellow wash, filled check disc.",
+      "html": "<div class=\"ds-choices\"><button class=\"ds-choice ds-choice-on\" role=\"radio\" aria-checked=\"true\"><span class=\"ds-choice-dot\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg></span><span><b class=\"ds-choice-title\">Local</b><span class=\"ds-choice-desc\">Runs on this computer. Private, works offline.</span></span></button><button class=\"ds-choice\" role=\"radio\" aria-checked=\"false\"><span class=\"ds-choice-dot\"></span><span><b class=\"ds-choice-title\">Cloud</b><span class=\"ds-choice-desc\">Runs online. Fastest, and tidies up your text.</span></span></button></div>",
+      "css": ".ds-choices { display: grid; gap: 12px; min-width: 380px; } .ds-choice { font-family: var(--font-sans, \"Inter Variable\", system-ui, sans-serif); display: flex; align-items: flex-start; gap: 16px; width: 100%; padding: 20px; text-align: left; border: 1px solid var(--border, #e8dbc6); border-radius: 16px; background: var(--card, #fffdf8); color: var(--foreground, #17130f); cursor: pointer; transition: background-color 150ms, border-color 150ms; } .ds-choice:hover { border-color: color-mix(in srgb, var(--foreground, #17130f) 30%, transparent); } .ds-choice-on, .ds-choice-on:hover { border-color: var(--foreground, #17130f); background: color-mix(in srgb, var(--primary, #ffc530) 20%, transparent); } .ds-choice:focus-visible { outline: 2px solid var(--ring, #17130f); outline-offset: 2px; } .ds-choice-dot { display: grid; place-items: center; width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; border-radius: 9999px; border: 1px solid var(--input, #9e8b73); } .ds-choice-on .ds-choice-dot { border-color: var(--foreground, #17130f); background: var(--foreground, #17130f); color: var(--background, #fffaf1); } .ds-choice-title { font-family: var(--font-display, \"Bricolage Grotesque Variable\", \"Inter Variable\", system-ui, sans-serif); display: block; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; } .ds-choice-desc { display: block; margin-top: 4px; font-size: 13px; color: var(--muted-foreground, #6a5d50); }"
+    },
+    {
+      "name": "Info Row with Done Mark",
+      "kind": "card",
+      "refersTo": "info-row",
+      "description": "Flat bordered row: icon tile, title, description and the ink check disc for done/granted.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-row-tile\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><path d=\"M12 19v3\"/></svg></span><span class=\"ds-row-text\"><b>Microphone</b><span>So Mumble can hear you.</span></span><span class=\"ds-done\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg></span></div>",
+      "css": ".ds-row { font-family: var(--font-sans, \"Inter Variable\", system-ui, sans-serif); display: flex; align-items: center; gap: 15px; min-width: 360px; padding: 17px 19px; border: 1px solid var(--border, #e8dbc6); border-radius: 16px; background: var(--card, #fffdf8); color: var(--foreground, #17130f); } .ds-row-tile { display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0; border-radius: 16px; background: var(--muted, #f6ecdc); } .ds-row-text { flex: 1; min-width: 0; } .ds-row-text b { display: block; font-size: 14px; font-weight: 600; } .ds-row-text span { font-size: 13px; line-height: 1.375; color: var(--muted-foreground, #6a5d50); } .ds-done { display: grid; place-items: center; width: 24px; height: 24px; flex-shrink: 0; border-radius: 9999px; background: var(--foreground, #17130f); color: var(--background, #fffaf1); }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Transparent field with a 1px warm stroke and 10px corners.",
+      "html": "<input class=\"ds-input\" placeholder=\"Paste your key\" />",
+      "css": ".ds-input { font-family: var(--font-sans, \"Inter Variable\", system-ui, sans-serif); height: 36px; width: 260px; padding: 4px 12px; border: 1px solid var(--input, #9e8b73); border-radius: 10px; background: transparent; color: var(--foreground, #17130f); font-size: 14px; outline: none; transition: color 150ms, box-shadow 150ms; } .ds-input::placeholder { color: var(--muted-foreground, #6a5d50); } .ds-input:focus-visible { border-color: var(--ring, #17130f); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring, #17130f) 50%, transparent); }"
+    },
+    {
+      "name": "Switch",
+      "kind": "custom",
+      "description": "Pill switch: warm grey off, yellow with an ink thumb on.",
+      "html": "<span class=\"ds-switches\"><span class=\"ds-switch\" role=\"switch\" aria-checked=\"false\" tabindex=\"0\"><span class=\"ds-switch-thumb\"></span></span><span class=\"ds-switch ds-switch-on\" role=\"switch\" aria-checked=\"true\" tabindex=\"0\"><span class=\"ds-switch-thumb\"></span></span></span>",
+      "css": ".ds-switches { display: inline-flex; gap: 16px; } .ds-switch { display: inline-flex; align-items: center; width: 32px; height: 18.4px; border: 1px solid transparent; border-radius: 9999px; background: var(--input, #9e8b73); cursor: pointer; transition: all 150ms; } .ds-switch-thumb { width: 16px; height: 16px; border-radius: 9999px; background: var(--background, #fffaf1); transition: transform 150ms; } .ds-switch-on { background: var(--primary, #ffc530); border-color: color-mix(in srgb, var(--foreground, #17130f) 70%, transparent); } .ds-switch-on .ds-switch-thumb { background: var(--primary-foreground, #17130f); transform: translateX(14px); } .ds-switch:focus-visible { outline: none; border-color: var(--ring, #17130f); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring, #17130f) 50%, transparent); }"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Cream sidebar rows; the active item is a solid yellow fill with semibold ink text.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item\" href=\"#\">Preferences</a><a class=\"ds-nav-item ds-nav-active\" href=\"#\" aria-current=\"page\">Dictation</a><a class=\"ds-nav-item\" href=\"#\">Shortcuts</a></nav>",
+      "css": ".ds-nav { font-family: var(--font-sans, \"Inter Variable\", system-ui, sans-serif); display: grid; gap: 4px; width: 220px; padding: 8px; background: var(--sidebar, #f8eddc); } .ds-nav-item { display: flex; align-items: center; height: 32px; padding: 8px; border-radius: 10px; color: var(--sidebar-foreground, #17130f); font-size: 14px; text-decoration: none; } .ds-nav-item:hover { background: var(--sidebar-accent, #17130f0f); } .ds-nav-active, .ds-nav-active:hover { background: var(--sidebar-primary, #ffc530); color: var(--sidebar-primary-foreground, #17130f); font-weight: 600; } .ds-nav-item:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--sidebar-ring, #17130f); }"
+    },
+    {
+      "name": "Squiggle Rule",
+      "kind": "custom",
+      "description": "The brand motif and setup progress bar: the logo squiggle running into a line whose solid part grows with progress.",
+      "html": "<div class=\"ds-squiggle-field\"><div class=\"ds-squiggle\"><svg viewBox=\"6 27 96 53\"><path d=\"M14 72 C14 50 20 35 33.5 35 C47 35 45.5 52 47.5 62 C49 69 51 72 55 72 C59 72 61 69 62.5 62 C64.5 52 63 35 76.5 35 C89.5 35 88.5 51 91 62 C92.7 69.5 96 72 102 72\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"16\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><div class=\"ds-squiggle-track\"><div class=\"ds-squiggle-fill\"></div></div></div></div>",
+      "css": ".ds-squiggle-field { background: var(--ob-field, #ffc530); padding: 24px; min-width: 320px; } .ds-squiggle { display: flex; align-items: flex-end; height: 18px; color: var(--ob-field-mark, #17130f); } .ds-squiggle svg { height: 100%; flex-shrink: 0; overflow: visible; } .ds-squiggle-track { position: relative; flex: 1; height: 30.2%; } .ds-squiggle-track::before { content: \"\"; position: absolute; inset: 0; border-radius: 0 9999px 9999px 0; background: currentColor; opacity: 0.2; } .ds-squiggle-fill { position: absolute; top: 0; bottom: 0; left: 0; width: 40%; border-radius: 0 9999px 9999px 0; background: currentColor; transition: width 500ms ease-out; } .ds-squiggle-field:hover .ds-squiggle-fill { width: 75%; }"
+    },
+    {
+      "name": "KeyCap",
+      "kind": "custom",
+      "refersTo": "keycap",
+      "description": "A drawn physical key with an inset bottom edge; turns yellow and presses down while held.",
+      "html": "<span class=\"ds-keys\"><span class=\"ds-keycap\" tabindex=\"0\"><span class=\"ds-keycap-word\">fn</span></span><span class=\"ds-keycap ds-keycap-active\"><span class=\"ds-keycap-word\">fn</span></span></span>",
+      "css": ".ds-keys { display: inline-flex; gap: 12px; align-items: flex-start; } .ds-keycap { font-family: var(--font-sans, \"Inter Variable\", system-ui, sans-serif); display: flex; align-items: flex-end; height: 78px; min-width: 78px; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--foreground, #17130f) 20%, transparent); box-shadow: inset 0 -4px 0 0 color-mix(in srgb, var(--foreground, #17130f) 16%, transparent); border-radius: 16px; background: var(--background, #fffaf1); color: var(--foreground, #17130f); font-size: 13px; font-weight: 500; line-height: 1; transition: all 150ms; } .ds-keycap-active, .ds-keycap:hover, .ds-keycap:focus-visible { transform: translateY(2px); border-color: var(--ink, #17130f); box-shadow: inset 0 -2px 0 0 var(--ink, #17130f); background: var(--brand, #ffc530); color: var(--brand-foreground, #17130f); outline: none; }"
+    },
+    {
+      "name": "Tooltip",
+      "kind": "custom",
+      "refersTo": "tooltip",
+      "description": "Ink tooltip with paper text (inverted in dark).",
+      "html": "<span class=\"ds-tooltip\">Toggle sidebar</span>",
+      "css": ".ds-tooltip { font-family: var(--font-sans, \"Inter Variable\", system-ui, sans-serif); display: inline-block; padding: 6px 12px; border-radius: 10px; background: var(--foreground, #17130f); color: var(--background, #fffaf1); font-size: 12px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Bold Setup, Calm App",
+    "overview": "Mumble has two registers drawn from one source, the README artwork. Setup is the poster: a full sunshine-yellow field (ink in dark), a flat illustrated figure, heavy Bricolage Grotesque lettering, and the logo's squiggle \"m\" running on into a long straight rule. The working app is the page that poster is printed on: warm paper, ink type, a cream sidebar, and yellow held back for the primary action, the active nav item, switches that are on, and the current selection.\n\nThe people using it are everyday, non-technical users. So the system is plain and physical rather than technical: one control per setup step, big readable type, a key drawn like a key, a check drawn as an ink disc. Nothing glows, nothing is glassy inside the app windows, and no state is carried by colour alone.\n\nLight is a yellow field with ink type. Dark is an ink field with cream type and yellow marks. Every surface is tinted warm: there is no neutral grey anywhere in the token set.",
+    "keyCharacteristics": [
+      "Two registers, one palette: yellow fields and display type in onboarding, paper and ink in working screens.",
+      "Yellow is a fill, never a text colour on paper; it always carries ink text.",
+      "Flat surfaces with 1px warm borders and 16px corners; pills for every button.",
+      "The squiggle-into-rule is the one brand motif, and it doubles as the setup progress bar.",
+      "Continue and Back sit in one fixed footer on every setup step.",
+      "Warm-tinted neutrals throughout; no cool greys."
+    ],
+    "rules": [
+      {
+        "name": "The Yellow Carries Ink Rule",
+        "body": "Yellow is a fill. It never sets text or thin icons on paper. Accent text on paper uses `brand-strong`; text links are ink with an underline.",
+        "section": "colors"
+      },
+      {
+        "name": "The Calm App Rule",
+        "body": "On working screens yellow appears only on the primary action, the active nav item, on-state switches and checks, and the current selection. Full yellow fields belong to onboarding.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Green Tick Rule",
+        "body": "In onboarding, done and granted are an ink check disc (cream disc in dark), never green. Status green exists only as a small working-app signal beside a label.",
+        "section": "colors"
+      },
+      {
+        "name": "The Headings Only Rule",
+        "body": "Bricolage Grotesque is for headings. Labels, buttons, data, inputs and navigation are always Inter.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Footer Rule",
+        "body": "Continue and Back live in the stage footer on every setup step. An instrument on the stage holds only its own \"change\" action and never its own advance button.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Card Rule",
+        "body": "A surface that sits in the page is flat with a 1px border. Only things that genuinely float (menus, dialogs, the compose sheet, the widget) cast a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep full yellow fields, illustration and display type to onboarding, and keep working screens paper and ink.",
+      "Do put ink on yellow, always. For accent-coloured text on paper use `brand-strong`.",
+      "Do make every button a pill and every in-page card flat with a 1px warm border and 16px corners.",
+      "Do keep Continue and Back in the fixed stage footer on every setup step.",
+      "Do show done and granted as the ink check disc in onboarding.",
+      "Do underline text links in ink.",
+      "Do pair every colour state with an icon or label change (check disc, ring-and-dot, semibold weight).",
+      "Do use the squiggle-into-rule as the brand motif and the setup progress bar.",
+      "Do keep tooltips ink and the recording widget dark with yellow marks in both themes.",
+      "Do draw keys with the inset bottom edge wherever a physical key is depicted.",
+      "Do remove entrance and draw animations under `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "Don't set yellow text or yellow line icons on paper.",
+      "Don't use green for success in onboarding.",
+      "Don't add gradients, glows or glass to app surfaces, or drop shadows to in-page cards.",
+      "Don't use Bricolage Grotesque for labels, buttons, inputs or data.",
+      "Don't introduce neutral greys; tint every neutral toward the paper.",
+      "Don't put an advance button inside a setup instrument or move the footer between steps.",
+      "Don't spread yellow across a working screen beyond the primary action, active nav item, on-state controls and current selection.",
+      "Don't add a numeric step counter to setup."
+    ]
+  }
+}
