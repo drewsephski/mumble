@@ -36,7 +36,10 @@ export function NavCloud() {
     },
   });
 
-  if (!authStatusQuery.data?.isAuthenticated) {
+  if (
+    !authStatusQuery.data?.isAuthenticated ||
+    authStatusQuery.data.isMumbleCloud
+  ) {
     return null;
   }
 

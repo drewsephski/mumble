@@ -31,6 +31,7 @@ process.env.SEQUENZY_COMPANY_ID ??= "test-sequenzy-company";
 // is constructed (WindowManager is a graph service since knot 1). Values are
 // never dereferenced in tests — windows are mocked — only read.
 const g = globalThis as Record<string, unknown>;
+g.__BUNDLED_MUMBLE_CLOUD_URL ??= "";
 g.MAIN_WINDOW_VITE_DEV_SERVER_URL ??= "";
 g.MAIN_WINDOW_VITE_NAME ??= "main_window";
 g.NOTES_WIDGET_WINDOW_VITE_NAME ??= "notes_widget_window";

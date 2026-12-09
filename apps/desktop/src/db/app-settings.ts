@@ -36,6 +36,14 @@ import {
   migrateSettings,
 } from "./settings-migrations";
 import { DEFAULT_HISTORY_RETENTION_PERIOD } from "../constants/history-retention";
+import {
+  DEFAULT_CLEANUP_MODEL,
+  DEFAULT_SPEECH_MODEL,
+} from "../constants/openrouter-models";
+import {
+  getOpenRouterLanguageModelSelectionKey,
+  getSpeechModelSelectionKey,
+} from "../utils/model-selection";
 
 // Singleton ID for app settings (we only have one settings record)
 const SETTINGS_ID = 1;
@@ -100,8 +108,14 @@ const defaultDictationSettings = (): AppSettingsData["dictation"] => {
 // Default settings. Built per call rather than cached at module load — the
 // dictation defaults read the OS language, which needs the app to be ready.
 const buildDefaultSettings = (): AppSettingsData => ({
+  // Transcripts are cleaned up from the start. Without an OpenRouter key this
+  // does nothing.
   formatterConfig: {
-    enabled: false,
+    enabled: true,
+    modelId: getOpenRouterLanguageModelSelectionKey(DEFAULT_CLEANUP_MODEL.id),
+    fallbackModelId: getOpenRouterLanguageModelSelectionKey(
+      DEFAULT_CLEANUP_MODEL.id,
+    ),
   },
   ui: {
     theme: "system",
@@ -139,7 +153,7 @@ const buildDefaultSettings = (): AppSettingsData => ({
   },
   shortcuts: getDefaultShortcuts(),
   modelProvidersConfig: {
-    defaultSpeechModel: "",
+    defaultSpeechModel: getSpeechModelSelectionKey(DEFAULT_SPEECH_MODEL),
     defaultEmbeddingModel: "",
   },
 });

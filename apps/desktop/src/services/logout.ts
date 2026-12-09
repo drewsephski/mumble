@@ -4,6 +4,7 @@ import type { ServiceMap } from "../main/managers/service-manager";
 import { logger } from "../main/logger";
 import { clearUserData, hasPendingUserData } from "../db/user-data";
 import { deleteAudioFilesForTranscriptions } from "../utils/audio-file-cleanup";
+import { mumbleCloudUrl } from "../utils/mumble-cloud";
 import { runAuthEffect } from "./auth-service";
 import { getRelaunchArgs } from "../main/launch-options";
 
@@ -13,7 +14,7 @@ type LogoutServices = Pick<
 >;
 
 export function getLogoutStatus(): { hasPendingChanges: boolean } {
-  return { hasPendingChanges: hasPendingUserData() };
+  return { hasPendingChanges: !mumbleCloudUrl() && hasPendingUserData() };
 }
 
 // The renderer shows progress before this bounded attempt to sync saved changes.
@@ -54,6 +55,12 @@ export async function syncBeforeLogout(
 export async function logoutAndClearUserData(
   services: Pick<LogoutServices, "authService">,
 ): Promise<{ success: true }> {
+  if (mumbleCloudUrl()) {
+    // Nothing is stored on the server, so this computer has the only copy of
+    // the user's history and dictionary. Only the sign-in goes away.
+    await runAuthEffect(services.authService.logout());
+    return { success: true };
+  }
   let audio: ReturnType<typeof clearUserData> = [];
   try {
     await runAuthEffect(

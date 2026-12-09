@@ -14,7 +14,7 @@ import { ERROR_CODE_CONFIG } from "../../src/types/widget-notification";
  */
 
 describe("error vocabulary pins", () => {
-  it("the UI code set has exactly these 15 members", () => {
+  it("the UI code set has exactly these 18 members", () => {
     expect(Object.values(ErrorCodes).sort()).toEqual(
       [
         "AUTH_REQUIRED",
@@ -26,6 +26,9 @@ describe("error vocabulary pins", () => {
         "MICROPHONE_CAPTURE_FAILED",
         "MODEL_MISSING",
         "NETWORK_ERROR",
+        "OPENROUTER_BUSY",
+        "OPENROUTER_CREDITS_REQUIRED",
+        "OPENROUTER_KEY_REQUIRED",
         "QUOTA_EXCEEDED",
         "RATE_LIMIT_EXCEEDED",
         "RETRY_IN_PROGRESS",
@@ -114,6 +117,11 @@ describe("error vocabulary pins", () => {
       MICROPHONE_CAPTURE_FAILED: "widget.notifications.type.noAudio.title",
       DRAFT_REQUIRES_LANGUAGE_MODEL:
         "widget.notifications.errorCode.draftRequiresLanguageModel.title",
+      OPENROUTER_KEY_REQUIRED:
+        "widget.notifications.errorCode.openRouterKeyRequired.title",
+      OPENROUTER_CREDITS_REQUIRED:
+        "widget.notifications.errorCode.openRouterCreditsRequired.title",
+      OPENROUTER_BUSY: "widget.notifications.errorCode.openRouterBusy.title",
     });
   });
 });

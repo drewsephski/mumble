@@ -10,6 +10,7 @@ import { WelcomeScreen } from "./components/screens/WelcomeScreen";
 import { PermissionsScreen } from "./components/screens/PermissionsScreen";
 import { DiscoverySourceScreen } from "./components/screens/DiscoverySourceScreen";
 import { ModelSelectionScreen } from "./components/screens/ModelSelectionScreen";
+import { OpenRouterKeyScreen } from "./components/screens/OpenRouterKeyScreen";
 import { SignInScreen } from "./components/screens/SignInScreen";
 import { TelemetryScreen } from "./components/screens/TelemetryScreen";
 import { DownloadScreen } from "./components/screens/DownloadScreen";
@@ -85,6 +86,8 @@ export function App() {
   const skippedScreensQuery = api.onboarding.getSkippedScreens.useQuery();
 
   // A signed-in user who picks Local skips the telemetry step.
+  const authStatusQuery = api.auth.getAuthStatus.useQuery();
+  const mumbleCloud = !!authStatusQuery.data?.isMumbleCloud;
   const [signedIn, setSignedIn] = useState(false);
   api.auth.onAuthStateChange.useSubscription(undefined, {
     onData: (authState) => setSignedIn(authState.isAuthenticated),
@@ -110,8 +113,9 @@ export function App() {
         flags: featureFlagsQuery.data,
         skipped: (skippedScreensQuery.data as OnboardingScreen[]) || [],
         signedIn,
+        mumbleCloud,
       }),
-    [featureFlagsQuery.data, skippedScreensQuery.data, signedIn],
+    [featureFlagsQuery.data, skippedScreensQuery.data, signedIn, mumbleCloud],
   );
 
   // Get active screens. The cloud-only dictation steps are inserted only when
@@ -388,6 +392,11 @@ export function App() {
 
       case OnboardingScreen.SignIn:
         return <SignInScreen onNext={navigateNext} onBack={navigateBack} />;
+
+      case OnboardingScreen.OpenRouterKey:
+        return (
+          <OpenRouterKeyScreen onNext={navigateNext} onBack={navigateBack} />
+        );
 
       case OnboardingScreen.Telemetry:
         return <TelemetryScreen onNext={navigateNext} onBack={navigateBack} />;

@@ -24,9 +24,10 @@ const createService = (persistedOnboarding: Record<string, unknown> | null) => {
     trackOnboardingModelSelected: vi.fn(),
   };
   const modelService = {
-    getSelectedModel: vi.fn(async () => null),
+    getSelectedModel: vi.fn(async (): Promise<string | null> => null),
     getDownloadedModels: vi.fn(async () => ({ "whisper-medium": {} })),
     setSelectedModel: vi.fn(async () => undefined),
+    setDefaultCleanupEnabled: vi.fn(async () => undefined),
   };
   const service = OnboardingService.createForTests(
     settingsService as unknown as SettingsService,
@@ -91,16 +92,33 @@ describe("OnboardingService.completeOnboarding", () => {
     );
   });
 
-  it("applies the cloud model at completion, when sign-in has happened", async () => {
+  it("applies OpenRouter speech and cleanup at completion for Cloud", async () => {
     const { service, modelService } = createService(null);
 
     await service.completeOnboarding(finalState());
 
-    expect(modelService.setSelectedModel).toHaveBeenCalledWith("amical-cloud");
+    expect(modelService.setSelectedModel).toHaveBeenCalledWith(
+      "openai/whisper-large-v3-turbo",
+    );
+    expect(modelService.setDefaultCleanupEnabled).toHaveBeenCalledWith(true);
   });
 
-  it("applies the first downloaded local model at completion, when the download has happened", async () => {
+  it("keeps an OpenRouter model the user already picked", async () => {
     const { service, modelService } = createService(null);
+    modelService.getSelectedModel.mockResolvedValue(
+      "microsoft/mai-transcribe-2.5",
+    );
+
+    await service.completeOnboarding(finalState());
+
+    expect(modelService.setSelectedModel).not.toHaveBeenCalled();
+  });
+
+  it("replaces the preset OpenRouter model and turns online cleanup off for Local", async () => {
+    const { service, modelService } = createService(null);
+    modelService.getSelectedModel.mockResolvedValue(
+      "openai/whisper-large-v3-turbo",
+    );
 
     await service.completeOnboarding(
       finalState({ selectedModelType: ModelType.Local }),
@@ -109,6 +127,16 @@ describe("OnboardingService.completeOnboarding", () => {
     expect(modelService.setSelectedModel).toHaveBeenCalledWith(
       "whisper-medium",
     );
+    expect(modelService.setDefaultCleanupEnabled).toHaveBeenCalledWith(false);
+  });
+
+  it("leaves the models alone when onboarding was completed before", async () => {
+    const { service, modelService } = createService({ completedVersion: 1 });
+
+    await service.completeOnboarding(finalState());
+
+    expect(modelService.setSelectedModel).not.toHaveBeenCalled();
+    expect(modelService.setDefaultCleanupEnabled).not.toHaveBeenCalled();
   });
 
   it("completes even when applying the model fails", async () => {

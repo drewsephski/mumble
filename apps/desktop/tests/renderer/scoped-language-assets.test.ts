@@ -100,6 +100,10 @@ vi.mock("@/trpc/react", () => ({
             : null,
         }),
       },
+      getModelUsage: { useQuery: () => ({ data: undefined }) },
+      bulkImportVocabulary: {
+        useMutation: () => ({ mutate: vi.fn(), isPending: false }),
+      },
       createVocabularyWord: {
         useMutation: () => ({ mutateAsync: vi.fn(), isPending: false }),
       },
@@ -117,6 +121,12 @@ vi.mock("@/trpc/react", () => ({
       },
       deleteOrganizationVocabulary: {
         useMutation: () => ({ mutateAsync: vi.fn(), isPending: false }),
+      },
+    },
+    models: {
+      onSelectionChanged: { useSubscription: () => undefined },
+      setSelectedModel: {
+        useMutation: () => ({ mutate: vi.fn(), isPending: false }),
       },
     },
     snippets: {

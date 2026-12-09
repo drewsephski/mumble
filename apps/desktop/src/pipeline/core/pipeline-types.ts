@@ -70,6 +70,8 @@ export interface TranscriptionProviderSession {
 export interface FormatParams {
   text: string;
   prompt: FormattingPrompt;
+  /** Stops the request; a formatter that cannot stop early may ignore it. */
+  signal?: AbortSignal;
 }
 
 export interface TranscriptionEngine {

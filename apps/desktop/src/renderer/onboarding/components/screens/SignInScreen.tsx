@@ -3,10 +3,11 @@ import { api } from "@/trpc/react";
 import { toast } from "sonner";
 import { useLogout } from "@/hooks/useLogout";
 import { useTranslation } from "react-i18next";
-import { ExternalLink, Loader2, Check, Mail } from "lucide-react";
+import { ExternalLink, KeyRound, Loader2, Check, Mail } from "lucide-react";
+import { OpenRouterKeyForm } from "@/components/openrouter-key-form";
 import { OnboardingLayout } from "../shared/OnboardingLayout";
 import { NavigationButtons } from "../shared/NavigationButtons";
-import { ObButton } from "../shared/ui";
+import { InfoRow, ObButton } from "../shared/ui";
 import { useApplyOnboardingModel } from "../shared/useApplyOnboardingModel";
 import { OnboardingScreen } from "../../../../types/onboarding";
 
@@ -16,7 +17,7 @@ interface SignInScreenProps {
 }
 
 /**
- * Cloud setup step: OAuth PKCE sign-in. A single "Sign in" button hands off to
+ * Cloud setup step with Mumble Cloud: OAuth PKCE sign-in, or a key of one's own. A single "Sign in" button hands off to
  * the system browser (no in-app credential entry); when the auth subscription
  * reports authenticated, the footer Continue unlocks.
  */
@@ -80,8 +81,13 @@ export function SignInScreen({ onNext, onBack }: SignInScreenProps) {
     onError: (err) => console.error("Auth state subscription error:", err),
   });
 
+  const { data: config } = api.settings.getModelProvidersConfig.useQuery();
+  const hasOwnKey = !!config?.openRouter?.apiKey;
+  const [addingKey, setAddingKey] = useState(false);
+
   // Cloud model is selected the moment auth lands, before the try-it segment.
-  useApplyOnboardingModel(authed);
+  const ready = authed || hasOwnKey;
+  useApplyOnboardingModel(ready);
 
   return (
     <OnboardingLayout
@@ -92,7 +98,7 @@ export function SignInScreen({ onNext, onBack }: SignInScreenProps) {
         <NavigationButtons
           onBack={onBack}
           onNext={onNext}
-          disableNext={!authed}
+          disableNext={!ready}
         />
       }
     >
@@ -128,6 +134,19 @@ export function SignInScreen({ onNext, onBack }: SignInScreenProps) {
               {t("onboarding.signIn.switchAccount")}
             </button>
           </>
+        ) : hasOwnKey ? (
+          <InfoRow
+            className="w-full gap-[13px] px-[17px] py-3.5"
+            tileClassName="size-[34px]"
+            icon={<KeyRound size={18} />}
+            title={t("onboarding.openRouterKey.verdict")}
+            trailing={
+              <Check
+                size={17}
+                className="text-emerald-600 dark:text-emerald-400"
+              />
+            }
+          />
         ) : (
           <>
             <ObButton
@@ -149,6 +168,19 @@ export function SignInScreen({ onNext, onBack }: SignInScreenProps) {
               <div className="mt-1 text-xs text-muted-foreground/80">
                 {t("onboarding.signIn.waiting")}
               </div>
+            )}
+            {addingKey ? (
+              <div className="mt-3 w-full border-t border-border pt-4">
+                <OpenRouterKeyForm />
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setAddingKey(true)}
+                className="mt-2 py-1 text-[13px] font-semibold text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {t("openRouterAccess.ownKey")}
+              </button>
             )}
           </>
         )}

@@ -432,6 +432,11 @@ export function createElectronMocks() {
     Tray: FakeTray as any,
     dialog: mockDialog,
     shell: mockShell,
+    safeStorage: {
+      isEncryptionAvailable: () => false,
+      encryptString: (text: string) => Buffer.from(text).reverse(),
+      decryptString: (data: Buffer) => Buffer.from(data).reverse().toString(),
+    },
     globalShortcut: mockGlobalShortcut,
     clipboard: mockClipboard,
     nativeImage: mockNativeImage,

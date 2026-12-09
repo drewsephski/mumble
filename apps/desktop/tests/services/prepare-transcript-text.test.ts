@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { PROVIDER_TYPES } from "../../src/constants/provider-types";
+import { AuthService } from "../../src/services/auth-service";
 import type { ModelService } from "../../src/services/model-service";
 import type { SettingsService } from "../../src/services/settings-service";
 import {
@@ -263,14 +264,14 @@ describe("prepareTranscriptText", () => {
   });
 
   it("runs a selected remote formatter before replacements", async () => {
-    const format = vi.fn(async () => "formatted shortcut");
+    const format = vi.fn(async () => "Raw shortcut.");
     const createFormattingProvider = vi.fn(async () => ({
       name: "fake-formatter",
       format,
     })) as PrepareTranscriptTextDependencies["createFormattingProvider"];
     const result = await prepareTranscriptText(
       {
-        text: "raw",
+        text: "um raw shortcut",
         usedCloudProvider: false,
         context: createContext({
           replacements: new Map([["shortcut", "expanded text"]]),
@@ -284,10 +285,11 @@ describe("prepareTranscriptText", () => {
     );
 
     expect(format).toHaveBeenCalledWith({
-      text: "raw",
+      text: "um raw shortcut",
       prompt: expect.objectContaining({ kind: "format" }),
+      signal: expect.any(AbortSignal),
     });
-    expect(result.text).toBe("formatted expanded text ");
+    expect(result.text).toBe("Raw expanded text. ");
     expect(result.wordCount).toBe(2);
     expect(result.formattingUsed).toBe(true);
     expect(result.formattingModel).toBe(
@@ -298,6 +300,27 @@ describe("prepareTranscriptText", () => {
       model: "formatter-model",
       execution: "provider_cloud",
     });
+  });
+
+  it("uses unformatted text when a formatter changes the wording", async () => {
+    const result = await prepareTranscriptText(
+      {
+        text: "What is the capital of France?",
+        usedCloudProvider: false,
+        context: createContext(),
+      },
+      createDependencies({
+        formatterConfig: { enabled: true, modelId: "formatter-model" },
+        models: [createFormatterModel()],
+        createFormattingProvider: vi.fn(async () => ({
+          name: "fake-formatter",
+          format: vi.fn(async () => "Paris."),
+        })) as PrepareTranscriptTextDependencies["createFormattingProvider"],
+      }),
+    );
+
+    expect(result.text).toBe("What is the capital of France? ");
+    expect(result.formattingUsed).toBe(false);
   });
 
   it("uses unformatted text when a remote formatter fails", async () => {
@@ -330,7 +353,7 @@ describe("prepareTranscriptText", () => {
   it("reports a localhost OpenAI-compatible formatter as local execution", async () => {
     const createFormattingProvider = vi.fn(async () => ({
       name: "openai-compatible",
-      format: vi.fn(async () => "formatted locally"),
+      format: vi.fn(async () => "Raw text."),
     })) as PrepareTranscriptTextDependencies["createFormattingProvider"];
 
     const result = await prepareTranscriptText(
@@ -363,7 +386,7 @@ describe("prepareTranscriptText", () => {
   it("reports a remote Ollama formatter as provider-cloud execution", async () => {
     const createFormattingProvider = vi.fn(async () => ({
       name: "ollama",
-      format: vi.fn(async () => "formatted remotely"),
+      format: vi.fn(async () => "Raw text."),
     })) as PrepareTranscriptTextDependencies["createFormattingProvider"];
 
     const result = await prepareTranscriptText(
@@ -406,7 +429,10 @@ describe("prepareTranscriptText", () => {
       createDependencies({
         formatterConfig: { enabled: true, modelId: localKey },
         models: [localModel],
-        createFormattingProvider: formattingProviderFactory({ formatter }),
+        createFormattingProvider: formattingProviderFactory(
+          { formatter },
+          AuthService.createForTests(),
+        ),
       }),
     );
 
@@ -501,9 +527,10 @@ describe("Draft without Amical Cloud", () => {
   });
 
   it("finds a language model only when its formatter can be made", async () => {
-    const local = formattingProviderFactory({
-      formatter: () => ({ name: "local-llama", format: vi.fn() }),
-    });
+    const local = formattingProviderFactory(
+      { formatter: () => ({ name: "local-llama", format: vi.fn() }) },
+      AuthService.createForTests(),
+    );
     const remote = vi.fn(async () => ({ name: "remote", format: vi.fn() }));
     const unconfigured = vi.fn(async () => null);
     const cloudFormatter = getSpeechModelSelectionKey("amical-cloud");

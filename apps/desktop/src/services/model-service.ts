@@ -51,7 +51,17 @@ import {
 } from "../main/runtime/tags";
 import { addRelease, step, up } from "../main/runtime/layer-helpers";
 import { getUserAgent } from "../utils/http-client";
+import { amicalCloudAvailable, mumbleCloudUrl } from "../utils/mumble-cloud";
+import {
+  findOpenRouterAccess,
+  openRouterAccessRequired,
+} from "./openrouter-access";
 import { type RemoteProvider } from "../constants/remote-providers";
+import {
+  DEFAULT_CLEANUP_MODEL,
+  DEFAULT_SPEECH_MODEL,
+  isOpenRouterSpeechModel,
+} from "../constants/openrouter-models";
 import {
   isOllamaEmbeddingModelName,
   normalizeOllamaUrl,
@@ -66,6 +76,7 @@ import {
 import {
   findModelBySelectionValue,
   getModelSelectionKey,
+  getOpenRouterLanguageModelSelectionKey,
   getSpeechModelIdFromStoredSelection,
   getSpeechModelSelectionKey,
   isAmicalCloudSelectionValue,
@@ -79,6 +90,12 @@ type FetchedModel = Pick<
   "id" | "name" | "provider" | "providerType" | "providerInstanceId"
 > &
   Partial<DBModel>;
+
+const AMICAL_CLOUD_MODEL_ID = "amical-cloud";
+
+const DEFAULT_CLEANUP_SELECTION = getOpenRouterLanguageModelSelectionKey(
+  DEFAULT_CLEANUP_MODEL.id,
+);
 
 const PROVIDER_REQUEST_TIMEOUT_MS = 10_000;
 
@@ -122,7 +139,9 @@ function findLocalCatalogModel(modelId: string):
       target: LocalModelTarget;
     }
   | undefined {
-  const speech = AVAILABLE_MODELS.find((m) => m.id === modelId);
+  const speech = AVAILABLE_MODELS.find(
+    (m) => m.id === modelId && m.setup === "offline",
+  );
   if (speech) {
     return { model: speech, target: LOCAL_SPEECH_TARGET };
   }
@@ -354,56 +373,13 @@ class ModelService extends EventEmitter {
       const savedSelection = await this.getSelectedModel();
 
       if (savedSelection) {
-        // Validate the saved selection is still available
-        const availableModel = AVAILABLE_MODELS.find(
-          (m) => m.id === savedSelection,
-        );
-
-        // Check if it's a cloud model and user is authenticated
-        if (availableModel?.setup === "cloud") {
-          const isAuthenticated = await runAuthEffect(
-            this.authService.isAuthenticated(),
-          );
-
-          if (!isAuthenticated) {
-            // Cloud model selected but not authenticated - auto-switch to local model
-            const downloadedModels = await this.getValidDownloadedModels();
-            const downloadedModelIds = Object.keys(downloadedModels);
-
-            if (downloadedModelIds.length > 0) {
-              let newModelId = downloadedModelIds[0];
-              for (const candidateId of LOCAL_MODEL_PREFERENCE) {
-                if (downloadedModels[candidateId]) {
-                  newModelId = candidateId;
-                  break;
-                }
-              }
-
-              await this.applySpeechModelSelection(
-                newModelId,
-                "manual",
-                savedSelection,
-              );
-
-              logger.main.info(
-                "Auto-switched from cloud model to local model on startup (not authenticated)",
-                {
-                  from: savedSelection,
-                  to: newModelId,
-                },
-              );
-            } else {
-              // No local models available
-              await this.applySpeechModelSelection(
-                null,
-                "cleared",
-                savedSelection,
-              );
-              logger.main.warn(
-                "Cleared cloud model selection on startup - not authenticated and no local models available",
-              );
-            }
-          }
+        // Amical Cloud needs a sign-in; every other model works without one.
+        if (
+          savedSelection === AMICAL_CLOUD_MODEL_ID &&
+          (mumbleCloudUrl() ||
+            !(await runAuthEffect(this.authService.isAuthenticated())))
+        ) {
+          await this.leaveAmicalCloud();
         }
       } else {
         // No saved selection, check if we have downloaded models to auto-select
@@ -429,6 +405,14 @@ class ModelService extends EventEmitter {
         }
       }
 
+      const formatter = await this.settingsService.getFormatterConfig();
+      if (
+        formatter?.modelId === DEFAULT_CLEANUP_SELECTION ||
+        formatter?.fallbackModelId === DEFAULT_CLEANUP_SELECTION
+      ) {
+        await this.recordDefaultCleanupModel();
+      }
+
       // Validate all default models after sync
       await this.validateAndClearInvalidDefaults();
       await this.validateAndNormalizeFormatterConfigSelections();
@@ -444,63 +428,47 @@ class ModelService extends EventEmitter {
 
   // Setup auth event listeners to handle logout
   private setupAuthEventListeners(): void {
+    this.authService.on("signed-in", async () => {
+      if (!mumbleCloudUrl()) return;
+      try {
+        // The account is enough for cleanup, like a saved key.
+        await this.offerDefaultCleanupModel();
+      } catch (error) {
+        logger.main.error("Could not set the cleanup model after sign-in", {
+          error,
+        });
+      }
+    });
     this.authService.on("logged-out", async () => {
       try {
-        const selectedModelId = await this.getSelectedModel();
-
-        if (selectedModelId) {
-          // Check if the selected model is a cloud model
-          const availableModel = AVAILABLE_MODELS.find(
-            (m) => m.id === selectedModelId,
-          );
-
-          if (availableModel?.setup === "cloud") {
-            // Cloud model selected but user logged out - auto-switch to first downloaded local model
-            const downloadedModels = await this.getValidDownloadedModels();
-            const downloadedModelIds = Object.keys(downloadedModels);
-
-            if (downloadedModelIds.length > 0) {
-              // Find the best local model from preferred order
-              let newModelId = downloadedModelIds[0]; // Fallback to first available
-              for (const candidateId of LOCAL_MODEL_PREFERENCE) {
-                if (downloadedModels[candidateId]) {
-                  newModelId = candidateId;
-                  break;
-                }
-              }
-
-              await this.applySpeechModelSelection(
-                newModelId,
-                "manual",
-                selectedModelId,
-              );
-
-              logger.main.info(
-                "Auto-switched from cloud model to local model after logout",
-                {
-                  from: selectedModelId,
-                  to: newModelId,
-                },
-              );
-            } else {
-              // No local models available, clear selection
-              await this.applySpeechModelSelection(
-                null,
-                "cleared",
-                selectedModelId,
-              );
-
-              logger.main.warn(
-                "Cleared cloud model selection after logout - no local models available",
-              );
-            }
-          }
+        if ((await this.getSelectedModel()) === AMICAL_CLOUD_MODEL_ID) {
+          await this.leaveAmicalCloud();
         }
       } catch (error) {
         logger.main.error("Error handling logout in model manager", {
           error: error instanceof Error ? error.message : String(error),
         });
       }
+    });
+  }
+
+  /**
+   * Amical Cloud cannot be used without a sign-in: use the best downloaded
+   * model, or the default one when nothing is downloaded.
+   */
+  private async leaveAmicalCloud(): Promise<void> {
+    const downloaded = Object.keys(await this.getValidDownloadedModels());
+    const nextModelId =
+      LOCAL_MODEL_PREFERENCE.find((id) => downloaded.includes(id)) ??
+      downloaded[0] ??
+      DEFAULT_SPEECH_MODEL;
+    await this.applySpeechModelSelection(
+      nextModelId,
+      "manual",
+      AMICAL_CLOUD_MODEL_ID,
+    );
+    logger.main.info("Signed out of Amical Cloud, switched speech model", {
+      to: nextModelId,
     });
   }
 
@@ -531,7 +499,9 @@ class ModelService extends EventEmitter {
 
   // Get all available models from manifest
   getAvailableModels(): AvailableWhisperModel[] {
-    return AVAILABLE_MODELS;
+    return amicalCloudAvailable()
+      ? AVAILABLE_MODELS
+      : AVAILABLE_MODELS.filter(({ id }) => id !== AMICAL_CLOUD_MODEL_ID);
   }
 
   getAvailableLanguageModels(): AvailableLanguageModel[] {
@@ -1046,7 +1016,16 @@ class ModelService extends EventEmitter {
       // Check if it's a cloud model
       const availableModel = AVAILABLE_MODELS.find((m) => m.id === modelId);
 
-      if (availableModel?.setup === "cloud") {
+      if (isOpenRouterSpeechModel(modelId)) {
+        if (
+          !(await findOpenRouterAccess({
+            settingsService: this.settingsService,
+            authService: this.authService,
+          }))
+        ) {
+          throw openRouterAccessRequired();
+        }
+      } else if (availableModel?.setup === "cloud") {
         // Cloud model - check authentication
         const isAuthenticated = await runAuthEffect(
           this.authService.isAuthenticated(),
@@ -1132,6 +1111,7 @@ class ModelService extends EventEmitter {
       if (!response.ok) {
         return {
           success: false,
+          rejected: response.status === 401,
           error: await extractProviderErrorMessage(response),
         };
       }
@@ -1466,9 +1446,15 @@ class ModelService extends EventEmitter {
 
     // Fill before the checks: a re-sync that drops the formatting model
     // clears it, as removing the model does, and picks no other one.
-    const firstLanguageModel = newModels.find(
+    const languageModels = newModels.filter(
       (model) => model.type === "language",
     );
+    const firstLanguageModel =
+      languageModels.find(
+        (model) =>
+          providerType === PROVIDER_TYPES.openRouter &&
+          model.id === DEFAULT_CLEANUP_MODEL.id,
+      ) ?? languageModels[0];
     if (firstLanguageModel) {
       await this.fillEmptyFormattingModel(
         getModelSelectionKey(
@@ -1483,6 +1469,58 @@ class ModelService extends EventEmitter {
     // Validate default models after sync
     await this.validateAndClearInvalidDefaults();
     await this.validateAndNormalizeFormatterConfigSelections();
+  }
+
+  /** The default cleanup model works without a model sync: record it, so that
+   * it resolves like a synced model. */
+  private async recordDefaultCleanupModel(): Promise<void> {
+    const providerInstanceId = getSystemProviderInstanceId(
+      PROVIDER_TYPES.openRouter,
+    );
+    if (
+      await modelExists(
+        providerInstanceId,
+        "language",
+        DEFAULT_CLEANUP_MODEL.id,
+      )
+    ) {
+      return;
+    }
+    await upsertModel({
+      ...DEFAULT_CLEANUP_MODEL,
+      type: "language",
+      providerType: PROVIDER_TYPES.openRouter,
+      providerInstanceId,
+      provider: getProviderDisplayName(PROVIDER_TYPES.openRouter),
+    });
+  }
+
+  /** Turns cleanup with the default model on or off. A formatting model that
+   * the user chose stays as it is. */
+  async setDefaultCleanupEnabled(enabled: boolean): Promise<void> {
+    const config = await this.settingsService.getFormatterConfig();
+    if (config?.modelId && config.modelId !== DEFAULT_CLEANUP_SELECTION) {
+      return;
+    }
+    if (enabled) {
+      await this.recordDefaultCleanupModel();
+    }
+    await this.settingsService.setFormatterConfig(
+      enabled
+        ? {
+            enabled,
+            modelId: DEFAULT_CLEANUP_SELECTION,
+            fallbackModelId: DEFAULT_CLEANUP_SELECTION,
+          }
+        : { enabled },
+    );
+  }
+
+  /** A saved OpenRouter key is enough for cleanup: offer its default model,
+   * and use it unless the user has chosen a formatting model. */
+  async offerDefaultCleanupModel(): Promise<void> {
+    await this.recordDefaultCleanupModel();
+    await this.fillEmptyFormattingModel(DEFAULT_CLEANUP_SELECTION, "manual");
   }
 
   /**
@@ -1699,7 +1737,7 @@ class ModelService extends EventEmitter {
         const availableModel = AVAILABLE_MODELS.find(
           (m) => m.id === speechModelId,
         );
-        const isAmicalModel = availableModel?.provider === "Mumble Cloud";
+        const isCloudModel = availableModel?.setup === "cloud";
         const existsInDb = await modelExists(
           getSystemProviderInstanceId(PROVIDER_TYPES.localWhisper),
           "speech",
@@ -1710,8 +1748,8 @@ class ModelService extends EventEmitter {
           await this.settingsService.setDefaultSpeechModel(normalizedSelection);
         }
 
-        // Amical cloud models are always valid; local models must exist in DB
-        if (!isAmicalModel && !existsInDb) {
+        // Cloud models are always valid; local models must exist in DB
+        if (!isCloudModel && !existsInDb) {
           logger.main.info("Clearing invalid default speech model", {
             modelId: speechModelId,
           });

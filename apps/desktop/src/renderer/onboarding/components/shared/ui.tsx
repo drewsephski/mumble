@@ -115,7 +115,7 @@ export function InfoRow({
   tileClassName?: string;
   icon: React.ReactNode;
   title: string;
-  description: React.ReactNode;
+  description?: React.ReactNode;
   trailing: React.ReactNode;
 }) {
   return (
@@ -128,7 +128,11 @@ export function InfoRow({
       <Tile className={tileClassName}>{icon}</Tile>
       <div className="flex-1">
         <b className="block text-sm font-semibold">{title}</b>
-        <span className="text-[13px] text-muted-foreground">{description}</span>
+        {description && (
+          <span className="text-[13px] text-muted-foreground">
+            {description}
+          </span>
+        )}
       </div>
       {trailing}
     </div>

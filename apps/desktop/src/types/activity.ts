@@ -8,6 +8,7 @@ import {
 } from "@amical/api-contracts/apps/v1";
 import { z } from "zod";
 
+import { isOpenRouterSpeechModel } from "../constants/openrouter-models";
 import {
   PROVIDER_TYPES,
   SYSTEM_PROVIDER_INSTANCE_IDS,
@@ -195,6 +196,9 @@ export function inferHistoricalActivityModel(
   if (model === "amical-cloud") {
     return activityModelForProvider(PROVIDER_TYPES.amical, model);
   }
+  if (isOpenRouterSpeechModel(model)) {
+    return activityModelForProvider(PROVIDER_TYPES.openRouter, model);
+  }
   if (model.startsWith("whisper-")) {
     return activityModelForProvider(PROVIDER_TYPES.localWhisper, model);
   }
@@ -205,8 +209,13 @@ export function transcriptionActivityModel(
   model: string,
   usedAmicalCloud: boolean,
 ): ActivityModel {
+  if (usedAmicalCloud) {
+    return activityModelForProvider(PROVIDER_TYPES.amical, model);
+  }
   return activityModelForProvider(
-    usedAmicalCloud ? PROVIDER_TYPES.amical : PROVIDER_TYPES.localWhisper,
+    isOpenRouterSpeechModel(model)
+      ? PROVIDER_TYPES.openRouter
+      : PROVIDER_TYPES.localWhisper,
     model,
   );
 }

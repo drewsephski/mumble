@@ -98,6 +98,9 @@ vi.mock("@/trpc/react", () => ({
         useMutation: () => ({ mutateAsync: mocks.syncBeforeLogout }),
       },
     },
+    settings: {
+      getModelProvidersConfig: { useQuery: () => ({ data: null }) },
+    },
     telemetry: {
       trackEvent: { useMutation: () => ({ mutate: vi.fn() }) },
     },

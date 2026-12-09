@@ -1,42 +1,34 @@
 import { extractFormattedText } from "@amical/dictation-common-utils";
 import { FormattingProvider, FormatParams } from "../../core/pipeline-types";
 import { logger } from "../../../main/logger";
+import { DEFAULT_CLEANUP_MODEL } from "../../../constants/openrouter-models";
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 
 import { generateText } from "ai";
+import type { OpenRouterAccess } from "../../../services/openrouter-access";
 import { getUserAgent } from "../../../utils/http-client";
 
 export class OpenRouterProvider implements FormattingProvider {
   readonly name = "openrouter";
 
-  private provider: ReturnType<typeof createOpenRouter>;
-  private endpoint = "https://openrouter.ai/api/v1/chat/completions";
-  private model: string;
-
-  constructor(apiKey: string, model: string) {
-    // Configure OpenRouter provider
-    this.provider = createOpenRouter({
-      apiKey: apiKey,
-      headers: {
-        "User-Agent": getUserAgent(),
-      },
-    });
-
-    this.model = model;
-  }
+  constructor(
+    private readonly access: OpenRouterAccess,
+    private readonly model: string,
+  ) {}
 
   async format(params: FormatParams): Promise<string> {
     try {
       const {
         text,
         prompt: { systemPrompt, userPrompt },
+        signal,
       } = params;
 
       // Build user prompt with context
       const userPromptContent = userPrompt(text);
       const requestPayload = {
         provider: this.name,
-        endpoint: this.endpoint,
+        endpoint: this.access.baseUrl,
         model: this.model,
         temperature: 0.1,
         maxTokens: 5000,
@@ -46,12 +38,25 @@ export class OpenRouterProvider implements FormattingProvider {
 
       logger.pipeline.debug("Formatting LLM request payload", requestPayload);
 
+      const provider = createOpenRouter({
+        apiKey: await this.access.getToken(),
+        baseURL: this.access.baseUrl,
+        headers: { "User-Agent": getUserAgent() },
+      });
       const { text: aiResponse } = await generateText({
-        model: this.provider(this.model),
+        // Cleanup needs no reasoning, and dictation waits for the answer. Other
+        // models may refuse to have it turned off.
+        model: provider(
+          this.model,
+          this.model === DEFAULT_CLEANUP_MODEL.id
+            ? { reasoning: { effort: "none" } }
+            : undefined,
+        ),
         instructions: requestPayload.instructions,
         prompt: requestPayload.prompt,
         temperature: requestPayload.temperature,
         maxOutputTokens: requestPayload.maxTokens,
+        abortSignal: signal,
       });
 
       logger.pipeline.debug("Formatting LLM raw response", {

@@ -3,6 +3,10 @@ import {
   PROVIDER_TYPES,
   type ProviderType,
 } from "../../../constants/provider-types";
+import {
+  findOpenRouterAccess,
+  type OpenRouterAccessDependencies,
+} from "../../../services/openrouter-access";
 import type { SettingsService } from "../../../services/settings-service";
 import { OllamaFormatter } from "./ollama-formatter";
 import { OpenAICompatibleFormatter } from "./openai-compatible-formatter";
@@ -19,15 +23,16 @@ const registry: {
   [K in RemoteFormattingProviderType]: (
     settingsService: SettingsService,
     modelId: string,
+    authService: OpenRouterAccessDependencies["authService"],
   ) => Promise<FormattingProvider | null>;
 } = {
-  [PROVIDER_TYPES.openRouter]: async (settingsService, modelId) => {
-    const config = await settingsService.getOpenRouterConfig();
-    if (!config?.apiKey) {
-      return null;
-    }
-
-    return new OpenRouterProvider(config.apiKey, modelId);
+  [PROVIDER_TYPES.openRouter]: async (
+    settingsService,
+    modelId,
+    authService,
+  ) => {
+    const access = await findOpenRouterAccess({ settingsService, authService });
+    return access && new OpenRouterProvider(access, modelId);
   },
   [PROVIDER_TYPES.ollama]: async (settingsService, modelId) => {
     const config = await settingsService.getOllamaConfig();
@@ -55,6 +60,7 @@ export async function createRemoteFormattingProvider(
   settingsService: SettingsService,
   provider: RemoteFormattingProviderType,
   modelId: string,
+  authService: OpenRouterAccessDependencies["authService"],
 ) {
-  return registry[provider](settingsService, modelId);
+  return registry[provider](settingsService, modelId, authService);
 }

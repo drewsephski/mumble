@@ -1,3 +1,8 @@
+import {
+  OPENROUTER_MAI_TRANSCRIBE,
+  OPENROUTER_WHISPER_TURBO,
+} from "./openrouter-models";
+
 export type LocalSpeechEngine = "whisper" | "parakeet";
 
 export interface AvailableWhisperModel {
@@ -149,6 +154,69 @@ export const AVAILABLE_MODELS: AvailableWhisperModel[] = [
     setup: "cloud",
     provider: "Mumble Cloud",
     providerIcon: "/assets/icon_logo.svg",
+  },
+  {
+    id: OPENROUTER_WHISPER_TURBO,
+    name: "Whisper Large v3 Turbo",
+    type: "whisper",
+    description: "Fast, low-cost transcription. Best with a short dictionary.",
+    checksum: "",
+    filename: "",
+    downloadUrl: "",
+    size: 0,
+    sizeFormatted: "Cloud",
+    modelSize: "Cloud",
+    features: [
+      {
+        icon: "cloud",
+        tooltip: "Cloud-based processing with your OpenRouter key",
+      },
+      {
+        icon: "bolt",
+        tooltip: "Fast transcription",
+      },
+      {
+        icon: "languages",
+        tooltip: "Multilingual support",
+      },
+    ],
+    speed: 4.5,
+    accuracy: 4.0,
+    setup: "cloud",
+    provider: "OpenRouter",
+    providerIcon: "/icons/models/cloud.svg",
+  },
+  {
+    id: OPENROUTER_MAI_TRANSCRIBE,
+    name: "MAI Transcribe 2.5",
+    type: "whisper",
+    description:
+      "Accurate transcription that can use up to 1,000 dictionary words.",
+    checksum: "",
+    filename: "",
+    downloadUrl: "",
+    size: 0,
+    sizeFormatted: "Cloud",
+    modelSize: "Cloud",
+    features: [
+      {
+        icon: "cloud",
+        tooltip: "Cloud-based processing with your OpenRouter key",
+      },
+      {
+        icon: "book-open",
+        tooltip: "Best for a large dictionary",
+      },
+      {
+        icon: "languages",
+        tooltip: "Multilingual support",
+      },
+    ],
+    speed: 4.5,
+    accuracy: 4.5,
+    setup: "cloud",
+    provider: "OpenRouter",
+    providerIcon: "/icons/models/cloud.svg",
   },
   {
     id: "whisper-tiny",

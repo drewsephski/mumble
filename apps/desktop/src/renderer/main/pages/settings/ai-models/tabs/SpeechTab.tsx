@@ -18,7 +18,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Loader2, LogIn, Cloud } from "lucide-react";
+import { Loader2, LogIn, Cloud, KeyRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   TooltipContent,
@@ -39,6 +39,9 @@ import {
 import { api } from "@/trpc/react";
 import { useLocalModelSupported } from "@/hooks/useLocalModelSupported";
 import { useTranslation } from "react-i18next";
+import { OpenRouterAccessForm } from "@/components/openrouter-access-form";
+import { OpenRouterKeyForm } from "@/components/openrouter-key-form";
+import { isOpenRouterSpeechModel } from "@/constants/openrouter-models";
 
 export default function SpeechTab() {
   const { t } = useTranslation();
@@ -50,7 +53,17 @@ export default function SpeechTab() {
     undefined,
   );
 
+  // The model to select once the user has signed in or saved an OpenRouter key
+  const [modelNeedingKey, setModelNeedingKey] = useState<string | null>(null);
+
   // tRPC queries
+  const modelProvidersConfigQuery =
+    api.settings.getModelProvidersConfig.useQuery();
+  const { data: authStatus } = api.auth.getAuthStatus.useQuery();
+  const isMumbleCloud = !!authStatus?.isMumbleCloud;
+  const hasOpenRouterAccess =
+    !!modelProvidersConfigQuery.data?.openRouter?.apiKey ||
+    (isMumbleCloud && !!isAuthenticated);
   const availableModelsQuery = api.models.getAvailableModels.useQuery();
   const downloadedModelsQuery = api.models.getDownloadedModels.useQuery();
   const isTranscriptionAvailableQuery =
@@ -101,6 +114,10 @@ export default function SpeechTab() {
         setSelectedModelMutation.mutate({ modelId: pendingCloudModel });
         setPendingCloudModel(null);
       }
+      if (authState.isAuthenticated && isMumbleCloud && modelNeedingKey) {
+        setSelectedModelMutation.mutate({ modelId: modelNeedingKey });
+        setModelNeedingKey(null);
+      }
     },
     onError: (error) => {
       console.error("Auth state subscription error:", error);
@@ -116,6 +133,11 @@ export default function SpeechTab() {
     if (isCloudModel && !isAuthenticated) {
       setPendingCloudModel(modelId);
       setShowLoginDialog(true);
+      return;
+    }
+
+    if (isOpenRouterSpeechModel(modelId) && !hasOpenRouterAccess) {
+      setModelNeedingKey(modelId);
       return;
     }
 
@@ -138,6 +160,13 @@ export default function SpeechTab() {
       toast.error(t("settings.aiModels.speech.toast.loginStartFailed"));
     }
   };
+
+  const AccessForm = isMumbleCloud ? OpenRouterAccessForm : OpenRouterKeyForm;
+  const accessLabel = t(
+    isMumbleCloud
+      ? "openRouterAccess.signIn"
+      : "settings.aiModels.speech.addOpenRouterKey",
+  );
 
   // Loading state
   const loading =
@@ -199,14 +228,19 @@ export default function SpeechTab() {
                         const progress =
                           modelActions.downloadProgress[model.id];
                         const isCloudModel = model.provider === "Mumble Cloud";
+                        const isOpenRouterModel = isOpenRouterSpeechModel(
+                          model.id,
+                        );
 
-                        // Cloud models can be selected if authenticated, local models need to be
-                        // downloaded — and local requires macOS 15+.
+                        // Amical Cloud needs a sign-in. OpenRouter models ask for a
+                        // sign-in or a key when there is neither. Local models need to be downloaded — and
+                        // local requires macOS 15+.
                         const canSelect = isCloudModel
                           ? (isAuthenticated ?? false)
-                          : isDownloaded &&
-                            isTranscriptionAvailable &&
-                            localSupported;
+                          : isOpenRouterModel ||
+                            (isDownloaded &&
+                              isTranscriptionAvailable &&
+                              localSupported);
 
                         return (
                           <TableRow
@@ -300,6 +334,34 @@ export default function SpeechTab() {
                                     {model.sizeFormatted}
                                   </div>
                                 </div>
+                              ) : isOpenRouterModel ? (
+                                <div className="flex flex-col items-center space-y-1">
+                                  {hasOpenRouterAccess ? (
+                                    <div className="w-8 h-8 rounded-full bg-blue-500/10 flex items-center justify-center">
+                                      <Cloud className="w-4 h-4 text-blue-500" />
+                                    </div>
+                                  ) : (
+                                    <button
+                                      type="button"
+                                      onClick={(event) => {
+                                        event.stopPropagation();
+                                        setModelNeedingKey(model.id);
+                                      }}
+                                      className="w-8 h-8 rounded-full bg-blue-500 hover:bg-blue-600 flex items-center justify-center text-white transition-colors"
+                                      title={accessLabel}
+                                      aria-label={accessLabel}
+                                    >
+                                      {isMumbleCloud ? (
+                                        <LogIn className="w-4 h-4" />
+                                      ) : (
+                                        <KeyRound className="w-4 h-4" />
+                                      )}
+                                    </button>
+                                  )}
+                                  <div className="text-xs text-muted-foreground text-center">
+                                    {model.sizeFormatted}
+                                  </div>
+                                </div>
                               ) : (
                                 <LocalModelAction
                                   modelId={model.id}
@@ -328,6 +390,38 @@ export default function SpeechTab() {
       </Card>
 
       <DeleteModelDialog {...modelActions.deleteDialog} />
+
+      <Dialog
+        open={modelNeedingKey !== null}
+        onOpenChange={(open) => !open && setModelNeedingKey(null)}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>
+              {t(
+                isMumbleCloud
+                  ? "openRouterAccess.dialogTitle"
+                  : "openRouterKey.dialogTitle",
+              )}
+            </DialogTitle>
+            <DialogDescription>
+              {t(
+                isMumbleCloud
+                  ? "openRouterAccess.dialogDescription"
+                  : "openRouterKey.dialogDescription",
+              )}
+            </DialogDescription>
+          </DialogHeader>
+          <AccessForm
+            onSaved={() => {
+              if (modelNeedingKey) {
+                setSelectedModelMutation.mutate({ modelId: modelNeedingKey });
+              }
+              setModelNeedingKey(null);
+            }}
+          />
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={showLoginDialog} onOpenChange={setShowLoginDialog}>
         <DialogContent>

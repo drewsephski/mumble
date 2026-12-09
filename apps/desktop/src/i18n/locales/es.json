@@ -141,13 +141,14 @@
       "cards": {
         "cloud": {
           "name": "Cloud",
-          "tag": "La experiencia completa de Mumble",
+          "tag": "Rápido y listo al instante",
           "bullets": [
-            "La transcripción más precisa",
-            "Formato con IA integrado",
-            "Nada que descargar ni configurar"
+            "Transcripción rápida y precisa",
+            "Limpieza con IA integrada",
+            "Nada que descargar"
           ],
-          "caveat": "Necesita internet y una cuenta gratuita"
+          "caveat": "Necesita internet y una clave de OpenRouter",
+          "caveatAccount": "Necesita internet y una cuenta"
         },
         "local": {
           "name": "Local",
@@ -168,9 +169,9 @@
     },
     "signIn": {
       "title": "Inicia sesión en Mumble",
-      "subtitle": "Se necesita una cuenta para usar Mumble Cloud.",
+      "subtitle": "Tu cuenta incluye la transcripción y la limpieza del texto.",
       "button": "Iniciar sesión",
-      "fine": "El inicio de sesión se abre en tu navegador · Plan gratuito incluido · sin tarjeta de crédito",
+      "fine": "El inicio de sesión se abre en tu navegador. Para crear una cuenta necesitas un código de invitación.",
       "waiting": "Esperando a que termines de iniciar sesión en tu navegador…",
       "verdict": "Sesión iniciada",
       "switchAccount": "Usar otra cuenta",
@@ -299,7 +300,7 @@
         "speechModel": "Modelo de voz",
         "shortcut": "Atajo de dictado",
         "microphone": "Micrófono",
-        "cloudModel": "Mumble Cloud",
+        "cloudModel": "Whisper Large v3 Turbo (OpenRouter)",
         "localModel": "{{model}}",
         "shortcutValue": "Mantén presionado {{key}}"
       }
@@ -311,6 +312,11 @@
       "tryIt": "Probar",
       "draft": "Borrador",
       "done": "Listo"
+    },
+    "openRouterKey": {
+      "title": "Conecta OpenRouter",
+      "subtitle": "Tu clave se usa para transcribir y limpiar el texto. El uso se cobra en tu cuenta de OpenRouter.",
+      "verdict": "Clave de OpenRouter agregada"
     }
   },
   "widget": {
@@ -354,7 +360,8 @@
         "upgradePlan": "Mejorar plan",
         "undo": "Deshacer",
         "view": "Ver",
-        "copy": "Copiar"
+        "copy": "Copiar",
+        "addCredits": "Agregar créditos"
       },
       "type": {
         "noAudio": {
@@ -441,6 +448,18 @@
         "draftRequiresLanguageModel": {
           "title": "Borrador requiere un modelo de lenguaje",
           "description": "Cambia a Mumble Cloud o elige un modelo de formato en la configuración de Dictado para usar Borrador."
+        },
+        "openRouterKeyRequired": {
+          "title": "Se necesita una clave de OpenRouter",
+          "description": "Agrega una clave válida de OpenRouter en Modelos de IA para transcribir."
+        },
+        "openRouterCreditsRequired": {
+          "title": "Sin créditos en OpenRouter",
+          "description": "Agrega créditos a tu cuenta de OpenRouter o aumenta el límite de tu clave."
+        },
+        "openRouterBusy": {
+          "title": "OpenRouter está ocupado",
+          "description": "Hay demasiadas solicitudes en este momento. Espera un poco e inténtalo de nuevo."
         }
       }
     }
@@ -1091,7 +1110,30 @@
       "learned": {
         "badge": "Aprendida",
         "tooltip": "Agregada a partir de tu corrección. Se escuchó como «{{heard}}»."
-      }
+      },
+      "import": {
+        "button": "Importar palabras",
+        "title": "Importar palabras",
+        "description": "Pega nombres y términos, uno por línea o separados por comas.",
+        "placeholder": "Siobhan\nKubernetes\ntRPC",
+        "chooseFile": "Elegir un archivo de texto",
+        "found": "Palabras encontradas: {{found}}",
+        "tooLong": "Demasiado largas para importar (más de {{max}} caracteres): {{skipped}}",
+        "cancel": "Cancelar",
+        "importing": "Importando...",
+        "confirm": "Importar",
+        "done": "Palabras agregadas: {{added}}. Ya estaban en tu vocabulario: {{duplicates}}.",
+        "failed": "No se pudieron importar las palabras: {{message}}"
+      },
+      "modelUsage": {
+        "all": "{{model}} usa tus {{words}} palabras.",
+        "some": "{{model}} puede usar {{usable}} de tus {{words}} palabras.",
+        "none": "{{model}} no usa tu vocabulario mientras escucha.",
+        "switch": "Cambiar a {{model}}",
+        "switched": "Ahora usas {{model}}",
+        "switchFailed": "No se pudo cambiar el modelo de voz. {{message}}"
+      },
+      "showMore": "Mostrar más"
     },
     "snippets": {
       "title": "Fragmentos",
@@ -1293,7 +1335,8 @@
         "loadAtStartup": {
           "label": "Cargar el modelo de voz al iniciar",
           "description": "Carga el modelo de voz local al iniciar Mumble para una transcripción más rápida."
-        }
+        },
+        "addOpenRouterKey": "Agrega una clave de OpenRouter para usar este modelo"
       },
       "language": {
         "tabs": {
@@ -1324,5 +1367,24 @@
         }
       }
     }
+  },
+  "openRouterKey": {
+    "label": "Clave de API de OpenRouter",
+    "placeholder": "sk-or-...",
+    "save": "Guardar clave",
+    "checking": "Comprobando la clave...",
+    "getKey": "Obtener una clave en OpenRouter",
+    "saved": "Clave de OpenRouter guardada",
+    "saveFailed": "No se pudo guardar la clave. {{message}}",
+    "rejected": "OpenRouter no reconoce esta clave. Comprueba que la hayas copiado entera.",
+    "dialogTitle": "Agrega tu clave de OpenRouter",
+    "dialogDescription": "Este modelo funciona a través de OpenRouter. Las grabaciones y transcripciones se envían allí y el uso se cobra en tu cuenta de OpenRouter."
+  },
+  "openRouterAccess": {
+    "signIn": "Iniciar sesión en Mumble",
+    "fine": "El inicio de sesión se abre en tu navegador. Para crear una cuenta necesitas un código de invitación.",
+    "ownKey": "Usar tu propia clave de OpenRouter",
+    "dialogTitle": "Inicia sesión para usar este modelo",
+    "dialogDescription": "Las grabaciones y transcripciones pasan por el servidor de Mumble hacia OpenRouter. Mumble no las guarda."
   }
 }

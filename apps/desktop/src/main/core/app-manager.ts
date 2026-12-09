@@ -47,11 +47,14 @@ export class AppManager {
   }
 
   handleDeepLink(url: string): void {
-    logger.main.info("Handling deep link:", url);
-
     // Parse the URL
     try {
       const parsedUrl = new URL(url);
+      // The query can hold a sign-in code, so it stays out of the log.
+      logger.main.info("Handling deep link:", {
+        host: parsedUrl.host,
+        path: parsedUrl.pathname,
+      });
 
       // Handle auth callback
       // For custom scheme URLs like amical://oauth/callback
@@ -65,6 +68,11 @@ export class AppManager {
           void runAuthEffect(
             this.authService.handleAuthCallback(code, state),
           ).catch(() => undefined);
+        } else {
+          this.authService.rejectAuthCallback(
+            state,
+            parsedUrl.searchParams.get("error") ?? "no code",
+          );
         }
       }
 

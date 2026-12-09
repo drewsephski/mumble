@@ -2,6 +2,7 @@ import { eq, sql } from "drizzle-orm";
 import { db } from ".";
 import { appSettings, dictationStats } from "./schema";
 import { notifyDictationStatsChanged } from "./dictation-stats-events";
+import { amicalAccountId } from "../utils/mumble-cloud";
 
 type DbTransaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
@@ -19,8 +20,7 @@ function readAuth(database: typeof db | DbTransaction) {
 }
 
 export function getLifetimeStats(): LifetimeStats | null {
-  const auth = readAuth(db);
-  const accountId = auth?.isAuthenticated ? auth.userInfo?.sub : null;
+  const accountId = amicalAccountId(readAuth(db));
   if (accountId === undefined) return null;
 
   const totals = db
@@ -64,10 +64,10 @@ export function incrementDictationStats(
   const totalTranscriptions = Math.max(0, Math.trunc(transcriptionCount));
   if (totalWords === 0 && totalTranscriptions === 0) return;
 
-  const auth = readAuth(tx);
+  const accountId = amicalAccountId(readAuth(tx));
   const scopes = ["device"];
-  if (auth?.isAuthenticated && auth.userInfo?.sub) {
-    scopes.push(`account:${auth.userInfo.sub}`);
+  if (accountId) {
+    scopes.push(`account:${accountId}`);
   }
   for (const scope of scopes) {
     tx.insert(dictationStats)

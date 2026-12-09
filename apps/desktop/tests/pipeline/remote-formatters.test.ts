@@ -73,7 +73,14 @@ describe("remote formatters", () => {
   });
 
   it("keeps OpenRouter formatting on its Chat Completions endpoint", async () => {
-    const formatter = new OpenRouterProvider("test-key", "test-model");
+    const formatter = new OpenRouterProvider(
+      {
+        source: "key",
+        baseUrl: "https://openrouter.ai/api/v1",
+        getToken: async () => "test-key",
+      },
+      "test-model",
+    );
 
     await expect(formatter.format(formatParams)).resolves.toBe("formatted");
 

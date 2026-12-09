@@ -141,13 +141,14 @@
       "cards": {
         "cloud": {
           "name": "Cloud",
-          "tag": "The full Mumble experience",
+          "tag": "Fast and ready right away",
           "bullets": [
-            "Most accurate transcription",
-            "AI formatting built in",
-            "Nothing to download or set up"
+            "Fast, accurate transcription",
+            "AI cleanup built in",
+            "Nothing to download"
           ],
-          "caveat": "Needs internet and a free account"
+          "caveat": "Needs internet and an OpenRouter key",
+          "caveatAccount": "Needs internet and an account"
         },
         "local": {
           "name": "Local",
@@ -165,9 +166,9 @@
     },
     "signIn": {
       "title": "Sign in to Mumble",
-      "subtitle": "An account is needed to use Mumble Cloud.",
+      "subtitle": "Your account includes transcription and cleanup.",
       "button": "Sign in",
-      "fine": "Sign-in opens in your browser · Free plan included · no card required",
+      "fine": "Sign-in opens in your browser. You need an invite code to create an account.",
       "waiting": "Waiting for sign-in to finish in your browser…",
       "verdict": "Signed in",
       "switchAccount": "Use a different account",
@@ -296,7 +297,7 @@
         "speechModel": "Speech model",
         "shortcut": "Dictation shortcut",
         "microphone": "Microphone",
-        "cloudModel": "Mumble Cloud",
+        "cloudModel": "Whisper Large v3 Turbo (OpenRouter)",
         "localModel": "{{model}}",
         "shortcutValue": "Hold {{key}}"
       }
@@ -308,6 +309,11 @@
       "tryIt": "Try it",
       "draft": "Draft",
       "done": "Done"
+    },
+    "openRouterKey": {
+      "title": "Connect OpenRouter",
+      "subtitle": "Your key is used for transcription and text cleanup. Usage is billed to your OpenRouter account.",
+      "verdict": "OpenRouter key added"
     }
   },
   "widget": {
@@ -351,7 +357,8 @@
         "upgradePlan": "Upgrade plan",
         "undo": "Undo",
         "view": "View",
-        "copy": "Copy"
+        "copy": "Copy",
+        "addCredits": "Add credits"
       },
       "type": {
         "noAudio": {
@@ -438,6 +445,18 @@
         "draftRequiresLanguageModel": {
           "title": "Draft needs a language model",
           "description": "Switch to Mumble Cloud, or choose a formatting model in Dictation settings, to use Draft."
+        },
+        "openRouterKeyRequired": {
+          "title": "OpenRouter key needed",
+          "description": "Add a valid OpenRouter key in AI Models to transcribe."
+        },
+        "openRouterCreditsRequired": {
+          "title": "OpenRouter credits used up",
+          "description": "Add credits to your OpenRouter account, or raise the limit on your key."
+        },
+        "openRouterBusy": {
+          "title": "OpenRouter is busy",
+          "description": "Too many requests right now. Wait a moment and try again."
         }
       }
     }
@@ -1088,7 +1107,30 @@
       "learned": {
         "badge": "Learned",
         "tooltip": "Added from your correction. Heard as “{{heard}}”."
-      }
+      },
+      "import": {
+        "button": "Import words",
+        "title": "Import words",
+        "description": "Paste names and terms, one per line or separated by commas.",
+        "placeholder": "Siobhan\nKubernetes\ntRPC",
+        "chooseFile": "Choose a text file",
+        "found": "Words found: {{found}}",
+        "tooLong": "Too long to import (over {{max}} characters): {{skipped}}",
+        "cancel": "Cancel",
+        "importing": "Importing...",
+        "confirm": "Import",
+        "done": "Words added: {{added}}. Already in your vocabulary: {{duplicates}}.",
+        "failed": "Failed to import words: {{message}}"
+      },
+      "modelUsage": {
+        "all": "{{model}} uses all {{words}} of your words.",
+        "some": "{{model}} can use {{usable}} of your {{words}} words.",
+        "none": "{{model}} doesn't use your vocabulary while it listens.",
+        "switch": "Switch to {{model}}",
+        "switched": "Now using {{model}}",
+        "switchFailed": "Couldn't switch the speech model. {{message}}"
+      },
+      "showMore": "Show more"
     },
     "snippets": {
       "title": "Snippets",
@@ -1290,7 +1332,8 @@
         "loadAtStartup": {
           "label": "Load speech model at startup",
           "description": "Load the local speech model when Mumble starts, for faster transcription."
-        }
+        },
+        "addOpenRouterKey": "Add an OpenRouter key to use this model"
       },
       "language": {
         "tabs": {
@@ -1321,5 +1364,24 @@
         }
       }
     }
+  },
+  "openRouterKey": {
+    "label": "OpenRouter API key",
+    "placeholder": "sk-or-...",
+    "save": "Save key",
+    "checking": "Checking key...",
+    "getKey": "Get a key from OpenRouter",
+    "saved": "OpenRouter key saved",
+    "saveFailed": "Couldn't save the key. {{message}}",
+    "rejected": "OpenRouter doesn't recognize this key. Check that you copied all of it.",
+    "dialogTitle": "Add your OpenRouter key",
+    "dialogDescription": "This model runs through OpenRouter. Recordings and transcripts are sent there, and usage is billed to your OpenRouter account."
+  },
+  "openRouterAccess": {
+    "signIn": "Sign in to Mumble",
+    "fine": "Sign-in opens in your browser. You need an invite code to create an account.",
+    "ownKey": "Use your own OpenRouter key",
+    "dialogTitle": "Sign in to use this model",
+    "dialogDescription": "Recordings and transcripts go through the Mumble server to OpenRouter. Mumble doesn't store them."
   }
 }

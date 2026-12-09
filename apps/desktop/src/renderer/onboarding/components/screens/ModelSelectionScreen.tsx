@@ -12,6 +12,7 @@ import {
 } from "../../../../types/onboarding";
 import { Cloud, Cpu, Check, Lock } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { api } from "@/trpc/react";
 
 interface ModelSelectionScreenProps {
   onNext: (
@@ -70,6 +71,7 @@ export function ModelSelectionScreen({
   initialSelection,
 }: ModelSelectionScreenProps) {
   const { t } = useTranslation();
+  const { data: authStatus } = api.auth.getAuthStatus.useQuery();
   const { recommendation } = useSystemRecommendation();
   const { localSupported } = useLocalModelSupported();
 
@@ -161,7 +163,11 @@ export function ModelSelectionScreen({
               <BulletLine key={i} text={bullet} lead={i === 0} />
             ))}
             <CaveatLine
-              text={t("onboarding.modelSelection.cards.cloud.caveat")}
+              text={t(
+                authStatus?.isMumbleCloud
+                  ? "onboarding.modelSelection.cards.cloud.caveatAccount"
+                  : "onboarding.modelSelection.cards.cloud.caveat",
+              )}
             />
           </ul>
         </button>

@@ -9,6 +9,7 @@ import {
   ONBOARDING_WINDOW_TITLE,
   TRY_IT_WINDOW_TITLES,
 } from "../../../constants/window-titles";
+import { MAX_VOCABULARY_HINTS } from "../../../utils/vocabulary-hints";
 import { resolveSessionSkills } from "../transcription/skill-resolution";
 
 /**
@@ -33,7 +34,7 @@ export async function buildFormatterPrompt(context: {
         : [],
     ),
     {
-      vocabulary: context.vocabulary,
+      vocabulary: context.vocabulary.slice(-MAX_VOCABULARY_HINTS),
       ...cursorText(context.accessibilityContext),
     },
   );

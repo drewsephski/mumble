@@ -39,6 +39,9 @@ export function MobileAppDialogContent(
 export function MobileAppButton() {
   const { t } = useTranslation();
   const { mutate: trackEvent } = api.telemetry.trackEvent.useMutation();
+  const { data: authStatus } = api.auth.getAuthStatus.useQuery();
+  // The mobile app signs in to Amical, not to Mumble Cloud.
+  if (!authStatus || authStatus.isMumbleCloud) return null;
 
   return (
     <Dialog

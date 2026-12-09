@@ -4,8 +4,8 @@ import type { OnboardingFeatureFlags } from "../types/onboarding";
 /**
  * Canonical onboarding screen order.
  *
- * The setup step differs by branch (SignIn for cloud, Download for local) and
- * the try-it steps differ (formatting demo for cloud, verbatim for local).
+ * The setup step differs by branch (SignIn or OpenRouterKey for cloud, Download
+ * for local) and the try-it steps differ (formatting demo for cloud, verbatim for local).
  * Mic/Shortcut/Language are SHARED
  * across both branches (see getActiveOnboardingScreens).
  */
@@ -13,10 +13,12 @@ const BASE_ORDER: OnboardingScreen[] = [
   OnboardingScreen.Welcome,
   OnboardingScreen.DiscoverySource,
   OnboardingScreen.ModelSelection,
-  OnboardingScreen.SignIn, // cloud-only setup
-  // Local users decide on telemetry right after choosing, before the setup
-  // steps where they most often drop off. Cloud users get it on with sign-in.
-  OnboardingScreen.Telemetry, // local-only setup
+  // Users decide on telemetry right after choosing, before the setup steps
+  // where they most often drop off. A sign-in turns it on, so signed-in users
+  // skip this.
+  OnboardingScreen.Telemetry, // shared setup
+  OnboardingScreen.SignIn, // cloud-only setup with Mumble Cloud
+  OnboardingScreen.OpenRouterKey, // cloud-only setup without it
   OnboardingScreen.Download, // local-only setup
   // Permissions open the Configure phase: both grants are exercised seconds
   // later (mic -> meter, accessibility -> keycap/PTT), and asking after the
@@ -40,6 +42,7 @@ const BASE_ORDER: OnboardingScreen[] = [
 
 const CLOUD_ONLY = new Set<OnboardingScreen>([
   OnboardingScreen.SignIn,
+  OnboardingScreen.OpenRouterKey,
   OnboardingScreen.DictationEmail,
   OnboardingScreen.DictationNotes,
   OnboardingScreen.DraftIntro,
@@ -49,7 +52,6 @@ const CLOUD_ONLY = new Set<OnboardingScreen>([
 ]);
 
 const LOCAL_ONLY = new Set<OnboardingScreen>([
-  OnboardingScreen.Telemetry,
   OnboardingScreen.Download,
   OnboardingScreen.DictationLocal,
 ]);
@@ -80,6 +82,7 @@ export const SCREEN_PHASE: Record<OnboardingScreen, OnboardingPhase> = {
   [OnboardingScreen.DiscoverySource]: "getStarted",
   [OnboardingScreen.ModelSelection]: "setUp",
   [OnboardingScreen.SignIn]: "setUp",
+  [OnboardingScreen.OpenRouterKey]: "setUp",
   [OnboardingScreen.Telemetry]: "setUp",
   [OnboardingScreen.Download]: "setUp",
   [OnboardingScreen.MicTest]: "configure",
@@ -108,7 +111,7 @@ export function phasesForScreens(
 
 /**
  * Compute the active onboarding screens for the current model selection,
- * feature flags, and explicitly-skipped screens. The cloud setup (SignIn) and
+ * feature flags, and explicitly-skipped screens. The cloud setup (SignIn or OpenRouterKey) and
  * try-it steps appear only for cloud; the local setup (Download) appears only
  * for local; Mic/Shortcut/Language are shared.
  */
@@ -117,8 +120,10 @@ export function getActiveOnboardingScreens(opts: {
   flags: OnboardingFeatureFlags | undefined;
   skipped: OnboardingScreen[];
   /** A sign-in turns telemetry on with no opt-out, so the telemetry step is
-   *  only for users who are not signed in. */
+   *  only for users who are not signed in. Not so with Mumble Cloud. */
   signedIn?: boolean;
+  /** People sign in to Mumble Cloud instead of adding an OpenRouter key. */
+  mumbleCloud?: boolean;
 }): OnboardingScreen[] {
   const skipped = new Set(opts.skipped);
   const isCloud = opts.modelType === ModelType.Cloud;
@@ -128,7 +133,15 @@ export function getActiveOnboardingScreens(opts: {
     if (skipped.has(screen)) return false;
     if (CLOUD_ONLY.has(screen) && !isCloud) return false;
     if (LOCAL_ONLY.has(screen) && !isLocal) return false;
-    if (screen === OnboardingScreen.Telemetry && opts.signedIn) return false;
+    if (
+      screen === OnboardingScreen.Telemetry &&
+      opts.signedIn &&
+      !opts.mumbleCloud
+    )
+      return false;
+    if (screen === OnboardingScreen.SignIn && !opts.mumbleCloud) return false;
+    if (screen === OnboardingScreen.OpenRouterKey && opts.mumbleCloud)
+      return false;
 
     if (opts.flags) {
       if (screen === OnboardingScreen.Welcome && opts.flags.skipWelcome)

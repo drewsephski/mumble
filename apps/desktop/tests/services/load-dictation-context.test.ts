@@ -59,7 +59,7 @@ describe("loadDictationContext", () => {
     expect(context).toMatchObject({
       sessionId: "session-1",
       languages: ["en", "es"],
-      vocabulary: ["new hint", "old hint"],
+      vocabulary: ["old hint", "new hint"],
       formattingStyle: "formal",
       audio: { source: "microphone" },
       accessibilityContext: null,

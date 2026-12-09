@@ -1,5 +1,6 @@
 export * from "./cloud-request";
 export * from "./cloud";
+export * from "./openrouter";
 export * from "./whisper";
 export * from "./service";
 export * from "./union";

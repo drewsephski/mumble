@@ -25,6 +25,7 @@ import {
   type AuthState,
 } from "./auth-service";
 import type { RemoteConfigService } from "./remote-config-service";
+import { amicalAccountId } from "../utils/mumble-cloud";
 
 // How often the slot is fetched while signed in with the flag on.
 const POLL_INTERVAL_MS = 5 * 60_000;
@@ -161,7 +162,7 @@ export class WidgetFeedService {
       const appScope = yield* AppScopeTag;
       const service = new WidgetFeedService(authService, remoteConfigService);
       const onAuthenticated = (authState: AuthState) => {
-        const accountId = authState.userInfo?.sub;
+        const accountId = amicalAccountId(authState);
         if (accountId) service.activate(accountId);
       };
       const onLoggedOut = () => service.clear();
@@ -187,9 +188,8 @@ export class WidgetFeedService {
       const authState = yield* Effect.promise(() =>
         runAuthEffect(authService.getAuthState()).catch(() => null),
       );
-      if (authState?.isAuthenticated && authState.userInfo?.sub) {
-        service.activate(authState.userInfo.sub);
-      }
+      const accountId = amicalAccountId(authState);
+      if (accountId) service.activate(accountId);
       logger.main.info("Widget feed service initialized");
       up("widgetFeedService");
       return service;

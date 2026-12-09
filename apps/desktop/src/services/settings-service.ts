@@ -490,11 +490,16 @@ export class SettingsService extends EventEmitter {
   }
 
   /**
-   * Get OpenRouter configuration
+   * Get OpenRouter configuration. A key saved in settings wins over
+   * OPENROUTER_API_KEY, which is never written to the database.
    */
   async getOpenRouterConfig(): Promise<{ apiKey: string } | undefined> {
     const config = await this.getModelProvidersConfig();
-    return config?.openRouter;
+    if (config?.openRouter?.apiKey) {
+      return config.openRouter;
+    }
+    const envApiKey = process.env.OPENROUTER_API_KEY?.trim();
+    return envApiKey ? { apiKey: envApiKey } : undefined;
   }
 
   /**

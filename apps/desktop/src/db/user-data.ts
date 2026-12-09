@@ -17,10 +17,12 @@ import {
   vocabulary,
 } from "./schema";
 import type { SyncDatabase } from "./settings-sync/types";
+import { mumbleCloudUrl } from "../utils/mumble-cloud";
 
 export function getUserDataAccountId(
   database: SyncDatabase = db,
 ): string | null {
+  if (mumbleCloudUrl()) return null;
   return (
     database.select().from(appSettings).where(eq(appSettings.id, 1)).get()?.data
       .auth?.userInfo?.sub ?? null

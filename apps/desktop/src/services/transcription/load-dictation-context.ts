@@ -1,4 +1,5 @@
 import { v4 as uuid } from "uuid";
+import { MAX_KEYTERMS } from "../../constants/openrouter-models";
 import { getAllSnippets } from "../../db/snippets";
 import { getAllVocabulary } from "../../db/vocabulary";
 import { selectVocabularyHints } from "../../utils/vocabulary-hints";
@@ -36,7 +37,7 @@ export async function loadDictationContext(
 
   return {
     sessionId: options.sessionId ?? uuid(),
-    vocabulary: selectVocabularyHints(vocabularyEntries),
+    vocabulary: selectVocabularyHints(vocabularyEntries, MAX_KEYTERMS),
     replacements,
     languages,
     formattingStyle: "formal",

@@ -141,21 +141,19 @@
       "cards": {
         "cloud": {
           "name": "Cloud",
-          "tag": "Das volle Mumble-Erlebnis",
+          "tag": "Schnell und sofort einsatzbereit",
           "bullets": [
-            "Präziseste Transkription",
-            "KI-Formatierung integriert",
-            "Nichts herunterzuladen oder einzurichten"
+            "Schnelle, präzise Transkription",
+            "KI-Bereinigung integriert",
+            "Kein Download nötig"
           ],
-          "caveat": "Benötigt Internet und ein kostenloses Konto"
+          "caveat": "Benötigt Internet und einen OpenRouter-Schlüssel",
+          "caveatAccount": "Benötigt Internet und ein Konto"
         },
         "local": {
           "name": "Lokal",
           "tag": "Privat und offline",
-          "bullets": [
-            "Läuft komplett auf deinem Gerät",
-            "Kein Konto nötig"
-          ],
+          "bullets": ["Läuft komplett auf deinem Gerät", "Kein Konto nötig"],
           "caveats": [
             "Geschwindigkeit und Genauigkeit hängen von deiner Hardware ab",
             "Einmaliger Download"
@@ -168,9 +166,9 @@
     },
     "signIn": {
       "title": "Bei Mumble anmelden",
-      "subtitle": "Für Mumble Cloud wird ein Konto benötigt.",
+      "subtitle": "Dein Konto enthält Transkription und Textbereinigung.",
       "button": "Anmelden",
-      "fine": "Anmeldung im Browser · Kostenloser Tarif inklusive · keine Kreditkarte nötig",
+      "fine": "Die Anmeldung öffnet sich im Browser. Für ein neues Konto brauchst du einen Einladungscode.",
       "waiting": "Warten auf Abschluss der Anmeldung im Browser…",
       "verdict": "Angemeldet",
       "switchAccount": "Anderes Konto verwenden",
@@ -299,7 +297,7 @@
         "speechModel": "Spracherkennungsmodell",
         "shortcut": "Diktat-Tastenkürzel",
         "microphone": "Mikrofon",
-        "cloudModel": "Mumble Cloud",
+        "cloudModel": "Whisper Large v3 Turbo (OpenRouter)",
         "localModel": "{{model}}",
         "shortcutValue": "{{key}} halten"
       }
@@ -311,6 +309,11 @@
       "tryIt": "Ausprobieren",
       "draft": "Entwurf",
       "done": "Fertig"
+    },
+    "openRouterKey": {
+      "title": "OpenRouter verbinden",
+      "subtitle": "Dein Schlüssel wird für Transkription und Textbereinigung verwendet. Die Nutzung wird deinem OpenRouter-Konto berechnet.",
+      "verdict": "OpenRouter-Schlüssel hinzugefügt"
     }
   },
   "widget": {
@@ -354,7 +357,8 @@
         "upgradePlan": "Tarif upgraden",
         "undo": "Rückgängig",
         "view": "Anzeigen",
-        "copy": "Kopieren"
+        "copy": "Kopieren",
+        "addCredits": "Guthaben aufladen"
       },
       "type": {
         "noAudio": {
@@ -441,6 +445,18 @@
         "draftRequiresLanguageModel": {
           "title": "Entwurf erfordert ein Sprachmodell",
           "description": "Wechsle zu Mumble Cloud oder wähle in den Diktat-Einstellungen ein Formatierungsmodell, um Entwurf zu nutzen."
+        },
+        "openRouterKeyRequired": {
+          "title": "OpenRouter-Schlüssel erforderlich",
+          "description": "Füge unter KI-Modelle einen gültigen OpenRouter-Schlüssel hinzu, um zu transkribieren."
+        },
+        "openRouterCreditsRequired": {
+          "title": "OpenRouter-Guthaben aufgebraucht",
+          "description": "Lade dein OpenRouter-Guthaben auf oder erhöhe das Limit deines Schlüssels."
+        },
+        "openRouterBusy": {
+          "title": "OpenRouter ist ausgelastet",
+          "description": "Zurzeit gibt es zu viele Anfragen. Warte kurz und versuche es erneut."
         }
       }
     }
@@ -1091,7 +1107,30 @@
       "learned": {
         "badge": "Gelernt",
         "tooltip": "Aus deiner Korrektur hinzugefügt. Gehört als „{{heard}}“."
-      }
+      },
+      "import": {
+        "button": "Wörter importieren",
+        "title": "Wörter importieren",
+        "description": "Füge Namen und Begriffe ein, einen pro Zeile oder durch Kommas getrennt.",
+        "placeholder": "Siobhan\nKubernetes\ntRPC",
+        "chooseFile": "Textdatei auswählen",
+        "found": "Gefundene Wörter: {{found}}",
+        "tooLong": "Zu lang für den Import (über {{max}} Zeichen): {{skipped}}",
+        "cancel": "Abbrechen",
+        "importing": "Wird importiert...",
+        "confirm": "Importieren",
+        "done": "Hinzugefügte Wörter: {{added}}. Bereits im Vokabular: {{duplicates}}.",
+        "failed": "Wörter konnten nicht importiert werden: {{message}}"
+      },
+      "modelUsage": {
+        "all": "{{model}} verwendet alle {{words}} deiner Wörter.",
+        "some": "{{model}} kann {{usable}} deiner {{words}} Wörter verwenden.",
+        "none": "{{model}} verwendet dein Vokabular beim Zuhören nicht.",
+        "switch": "Zu {{model}} wechseln",
+        "switched": "{{model}} wird jetzt verwendet",
+        "switchFailed": "Das Sprachmodell konnte nicht gewechselt werden. {{message}}"
+      },
+      "showMore": "Mehr anzeigen"
     },
     "snippets": {
       "title": "Textbausteine",
@@ -1293,7 +1332,8 @@
         "loadAtStartup": {
           "label": "Spracherkennungsmodell beim Start laden",
           "description": "Lädt das lokale Spracherkennungsmodell beim Start von Mumble für schnellere Transkription."
-        }
+        },
+        "addOpenRouterKey": "OpenRouter-Schlüssel hinzufügen, um dieses Modell zu verwenden"
       },
       "language": {
         "tabs": {
@@ -1324,5 +1364,24 @@
         }
       }
     }
+  },
+  "openRouterKey": {
+    "label": "OpenRouter-API-Schlüssel",
+    "placeholder": "sk-or-...",
+    "save": "Schlüssel speichern",
+    "checking": "Schlüssel wird geprüft...",
+    "getKey": "Schlüssel bei OpenRouter erstellen",
+    "saved": "OpenRouter-Schlüssel gespeichert",
+    "saveFailed": "Der Schlüssel konnte nicht gespeichert werden. {{message}}",
+    "rejected": "OpenRouter erkennt diesen Schlüssel nicht. Prüfe, ob du ihn vollständig kopiert hast.",
+    "dialogTitle": "OpenRouter-Schlüssel hinzufügen",
+    "dialogDescription": "Dieses Modell läuft über OpenRouter. Aufnahmen und Transkripte werden dorthin gesendet, und die Nutzung wird deinem OpenRouter-Konto berechnet."
+  },
+  "openRouterAccess": {
+    "signIn": "Bei Mumble anmelden",
+    "fine": "Die Anmeldung öffnet sich im Browser. Für ein neues Konto brauchst du einen Einladungscode.",
+    "ownKey": "Eigenen OpenRouter-Schlüssel verwenden",
+    "dialogTitle": "Melde dich an, um dieses Modell zu nutzen",
+    "dialogDescription": "Aufnahmen und Transkripte gehen über den Mumble-Server an OpenRouter. Mumble speichert sie nicht."
   }
 }

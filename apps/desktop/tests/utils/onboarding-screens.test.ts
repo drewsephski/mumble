@@ -13,7 +13,7 @@ const flags = {
 };
 
 describe("getActiveOnboardingScreens", () => {
-  it("cloud flow: SignIn setup + shared config + try-it + draft, no Download", () => {
+  it("cloud flow: Telemetry + OpenRouterKey setup + shared config + try-it + draft, no Download", () => {
     const screens = getActiveOnboardingScreens({
       modelType: ModelType.Cloud,
       flags,
@@ -23,7 +23,8 @@ describe("getActiveOnboardingScreens", () => {
       OnboardingScreen.Welcome,
       OnboardingScreen.DiscoverySource,
       OnboardingScreen.ModelSelection,
-      OnboardingScreen.SignIn,
+      OnboardingScreen.Telemetry,
+      OnboardingScreen.OpenRouterKey,
       OnboardingScreen.Permissions,
       OnboardingScreen.MicTest,
       OnboardingScreen.Shortcut,
@@ -38,7 +39,20 @@ describe("getActiveOnboardingScreens", () => {
     ]);
   });
 
-  it("local flow: Telemetry + Download setup + shared config, no SignIn or try-it", () => {
+  it("asks for a sign-in instead of a key with Mumble Cloud, and still asks about telemetry", () => {
+    const screens = getActiveOnboardingScreens({
+      modelType: ModelType.Cloud,
+      flags,
+      skipped: [],
+      signedIn: true,
+      mumbleCloud: true,
+    });
+    expect(screens).toContain(OnboardingScreen.SignIn);
+    expect(screens).toContain(OnboardingScreen.Telemetry);
+    expect(screens).not.toContain(OnboardingScreen.OpenRouterKey);
+  });
+
+  it("local flow: Telemetry + Download setup + shared config, no OpenRouterKey or cloud try-it", () => {
     const screens = getActiveOnboardingScreens({
       modelType: ModelType.Local,
       flags,
@@ -92,14 +106,13 @@ describe("getActiveOnboardingScreens", () => {
     }
   });
 
-  it("hides both setup steps and try-it when model not yet chosen", () => {
+  it("hides the branch setup steps and try-it when model not yet chosen", () => {
     const screens = getActiveOnboardingScreens({
       modelType: undefined,
       flags,
       skipped: [],
     });
-    expect(screens).not.toContain(OnboardingScreen.SignIn);
-    expect(screens).not.toContain(OnboardingScreen.Telemetry);
+    expect(screens).not.toContain(OnboardingScreen.OpenRouterKey);
     expect(screens).not.toContain(OnboardingScreen.Download);
     expect(screens).not.toContain(OnboardingScreen.DictationEmail);
     expect(screens).not.toContain(OnboardingScreen.DictationNotes);
@@ -108,7 +121,8 @@ describe("getActiveOnboardingScreens", () => {
     expect(screens).not.toContain(OnboardingScreen.DraftShortcut);
     expect(screens).not.toContain(OnboardingScreen.DraftCompose);
     expect(screens).not.toContain(OnboardingScreen.DraftSelection);
-    // shared config still present
+    // shared steps still present
+    expect(screens).toContain(OnboardingScreen.Telemetry);
     expect(screens).toContain(OnboardingScreen.MicTest);
   });
 

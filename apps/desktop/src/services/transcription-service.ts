@@ -5,6 +5,8 @@ import {
 import { WhisperProvider } from "../pipeline/providers/transcription/whisper-provider";
 import { LocalLlamaEngine } from "../pipeline/providers/formatting/local-llama-engine";
 import { AmicalCloudProvider } from "../pipeline/providers/transcription/amical-cloud-provider";
+import { OpenRouterTranscriptionProvider } from "../pipeline/providers/transcription/openrouter-provider";
+import { isOpenRouterSpeechModel } from "../constants/openrouter-models";
 import { ModelService } from "../services/model-service";
 import { SettingsService } from "../services/settings-service";
 import { TelemetryService } from "../services/telemetry-service";
@@ -166,6 +168,7 @@ const LOCAL_LANGUAGE_MODEL_SETTING_EVENTS = [
 export class TranscriptionService {
   private whisperEngine: WhisperProvider;
   private cloudEngine: AmicalCloudProvider;
+  private openRouterEngine: OpenRouterTranscriptionProvider;
   private localLlama: LocalLlamaEngine;
   private readonly createFormattingProvider: FormattingProviderFactory;
   private activeLiveSession: LiveTranscriptionSession | null = null;
@@ -200,12 +203,19 @@ export class TranscriptionService {
       () => this.activeLiveSession !== null || this.historyRetryInProgress,
       onWorkerFailure,
     );
-    this.createFormattingProvider = formattingProviderFactory(this.localLlama);
+    this.createFormattingProvider = formattingProviderFactory(
+      this.localLlama,
+      authService,
+    );
     this.cloudEngine = new AmicalCloudProvider(
       authService,
       telemetryService,
       settingsService,
     );
+    this.openRouterEngine = new OpenRouterTranscriptionProvider({
+      settingsService,
+      authService,
+    });
     this.vadService = vadService;
     this.settingsService = settingsService;
     this.vadLock = makeTokenLock();
@@ -457,6 +467,10 @@ export class TranscriptionService {
       return this.cloudEngine;
     }
 
+    if (isOpenRouterSpeechModel(selectedModelId)) {
+      return this.openRouterEngine;
+    }
+
     // Default to whisper for all other models
     return this.whisperEngine;
   }
@@ -546,15 +560,10 @@ export class TranscriptionService {
       this.settingsService.on(event, this.applyLocalLanguageModelLoading);
     }
 
-    // Check if the selected model is a cloud model
-    const selectedModelId = await this.modelService.getSelectedModel();
-    const model = selectedModelId
-      ? AVAILABLE_MODELS.find((m) => m.id === selectedModelId)
-      : null;
-    const isCloudModel = model?.provider === "Mumble Cloud";
+    const engine = await this.selectEngine();
 
     // Only preload for local models
-    if (!isCloudModel) {
+    if (engine === this.whisperEngine) {
       // Check if we should preload the speech model
       const transcriptionSettings =
         await this.settingsService.getTranscriptionSettings();
@@ -605,7 +614,7 @@ export class TranscriptionService {
       } else {
         logger.transcription.info("Speech model preloading disabled");
       }
-    } else {
+    } else if (engine === this.cloudEngine) {
       // Cloud model selected: warm auth so the first dictation's first chunk
       // doesn't block on a token-refresh roundtrip.
       try {
@@ -630,7 +639,7 @@ export class TranscriptionService {
       const selectedModelId = await this.modelService.getSelectedModel();
       if (selectedModelId) {
         const model = AVAILABLE_MODELS.find((m) => m.id === selectedModelId);
-        if (model?.provider === "Mumble Cloud") {
+        if (model?.setup === "cloud") {
           return true;
         }
       }
@@ -653,6 +662,11 @@ export class TranscriptionService {
     this.modelLoadMutex.runExclusive(async () => {
       try {
         this.modelWasPreloaded = false;
+
+        // Cloud models have nothing to load.
+        if ((await this.selectEngine()) !== this.whisperEngine) {
+          return;
+        }
 
         // Check if preloading is enabled and models are available
         if (this.settingsService) {
@@ -1324,6 +1338,7 @@ export class TranscriptionService {
     }
     await this.whisperEngine.dispose();
     await this.cloudEngine.dispose();
+    await this.openRouterEngine.dispose();
     await this.localLlama.dispose();
     // VAD service is managed by ServiceManager
     logger.transcription.info("Transcription service disposed");

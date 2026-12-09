@@ -480,7 +480,11 @@ export async function searchVocabulary(searchTerm: string, limit = 20) {
   });
 }
 
-// Bulk import vocabulary words
+/** Rows per insert: SQLite limits the number of values in one statement. */
+const IMPORT_BATCH_SIZE = 500;
+
+// Bulk import vocabulary words. Words that are already there are left alone;
+// the result holds only the new ones.
 export async function bulkImportVocabulary(
   words: Omit<
     NewVocabulary,
@@ -499,11 +503,17 @@ export async function bulkImportVocabulary(
   }));
 
   return db.transaction((tx) => {
-    const created = tx
-      .insert(vocabulary)
-      .values(vocabularyWords)
-      .returning()
-      .all();
+    const created: Vocabulary[] = [];
+    for (let i = 0; i < vocabularyWords.length; i += IMPORT_BATCH_SIZE) {
+      created.push(
+        ...tx
+          .insert(vocabulary)
+          .values(vocabularyWords.slice(i, i + IMPORT_BATCH_SIZE))
+          .onConflictDoNothing()
+          .returning()
+          .all(),
+      );
+    }
     recordLocalSyncMutations(
       tx,
       created.map((row) => ({

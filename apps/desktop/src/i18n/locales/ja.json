@@ -141,21 +141,19 @@
       "cards": {
         "cloud": {
           "name": "クラウド",
-          "tag": "Mumbleのフル体験",
+          "tag": "高速で、すぐに使える",
           "bullets": [
-            "最も精度の高い文字起こし",
-            "AIフォーマット機能を内蔵",
-            "ダウンロードや設定は不要"
+            "高速で正確な文字起こし",
+            "AIによる整形機能を内蔵",
+            "ダウンロード不要"
           ],
-          "caveat": "インターネット接続と無料アカウントが必要"
+          "caveat": "インターネット接続とOpenRouterのキーが必要",
+          "caveatAccount": "インターネット接続とアカウントが必要"
         },
         "local": {
           "name": "ローカル",
           "tag": "プライベート＆オフライン",
-          "bullets": [
-            "すべてデバイス上で動作",
-            "アカウント不要"
-          ],
+          "bullets": ["すべてデバイス上で動作", "アカウント不要"],
           "caveats": [
             "速度と精度はハードウェアに依存します",
             "初回のみダウンロードが必要"
@@ -168,9 +166,9 @@
     },
     "signIn": {
       "title": "Mumbleにログイン",
-      "subtitle": "Mumble Cloudの利用にはアカウントが必要です。",
+      "subtitle": "アカウントには文字起こしとテキストの整形が含まれます。",
       "button": "ログイン",
-      "fine": "ログイン画面はブラウザで開きます · 無料プランあり · カード登録不要",
+      "fine": "ログイン画面はブラウザで開きます。アカウントの作成には招待コードが必要です。",
       "waiting": "ブラウザでのログイン完了を待っています…",
       "verdict": "ログイン済み",
       "switchAccount": "別のアカウントを使用",
@@ -299,7 +297,7 @@
         "speechModel": "音声モデル",
         "shortcut": "ディクテーションショートカット",
         "microphone": "マイク",
-        "cloudModel": "Mumble Cloud",
+        "cloudModel": "Whisper Large v3 Turbo (OpenRouter)",
         "localModel": "{{model}}",
         "shortcutValue": "{{key}} を長押し"
       }
@@ -311,6 +309,11 @@
       "tryIt": "試してみる",
       "draft": "下書き",
       "done": "完了"
+    },
+    "openRouterKey": {
+      "title": "OpenRouterに接続",
+      "subtitle": "キーは文字起こしとテキストの整形に使われます。利用料金はお使いのOpenRouterアカウントに請求されます。",
+      "verdict": "OpenRouterのキーを追加しました"
     }
   },
   "widget": {
@@ -354,7 +357,8 @@
         "upgradePlan": "プランをアップグレード",
         "undo": "元に戻す",
         "view": "表示",
-        "copy": "コピー"
+        "copy": "コピー",
+        "addCredits": "クレジットを追加"
       },
       "type": {
         "noAudio": {
@@ -441,6 +445,18 @@
         "draftRequiresLanguageModel": {
           "title": "下書きには言語モデルが必要です",
           "description": "下書きを使うには、Mumble Cloudに切り替えるか、音声入力の設定でフォーマットモデルを選択してください。"
+        },
+        "openRouterKeyRequired": {
+          "title": "OpenRouterのキーが必要です",
+          "description": "文字起こしには、AIモデルで有効なOpenRouterのキーを追加してください。"
+        },
+        "openRouterCreditsRequired": {
+          "title": "OpenRouterのクレジットがありません",
+          "description": "OpenRouterアカウントにクレジットを追加するか、キーの上限を引き上げてください。"
+        },
+        "openRouterBusy": {
+          "title": "OpenRouterが混み合っています",
+          "description": "現在リクエストが多すぎます。少し待ってからもう一度お試しください。"
         }
       }
     }
@@ -1091,7 +1107,30 @@
       "learned": {
         "badge": "学習済み",
         "tooltip": "修正内容から追加されました。「{{heard}}」と認識されていました。"
-      }
+      },
+      "import": {
+        "button": "単語をインポート",
+        "title": "単語をインポート",
+        "description": "名前や用語を1行に1つずつ、またはカンマ区切りで貼り付けてください。",
+        "placeholder": "Siobhan\nKubernetes\ntRPC",
+        "chooseFile": "テキストファイルを選択",
+        "found": "見つかった単語: {{found}}",
+        "tooLong": "長すぎてインポートできない単語（{{max}}文字超）: {{skipped}}",
+        "cancel": "キャンセル",
+        "importing": "インポート中...",
+        "confirm": "インポート",
+        "done": "追加した単語: {{added}}。登録済みの単語: {{duplicates}}。",
+        "failed": "単語をインポートできませんでした: {{message}}"
+      },
+      "modelUsage": {
+        "all": "{{model}}は{{words}}語すべてを使用します。",
+        "some": "{{model}}は{{words}}語のうち{{usable}}語を使用できます。",
+        "none": "{{model}}は音声認識時に単語帳を使用しません。",
+        "switch": "{{model}}に切り替える",
+        "switched": "{{model}}に切り替えました",
+        "switchFailed": "音声モデルを切り替えられませんでした。{{message}}"
+      },
+      "showMore": "さらに表示"
     },
     "snippets": {
       "title": "スニペット",
@@ -1293,7 +1332,8 @@
         "loadAtStartup": {
           "label": "起動時に音声モデルを読み込む",
           "description": "Mumble の起動時にローカル音声モデルを読み込み、文字起こしを高速化します。"
-        }
+        },
+        "addOpenRouterKey": "このモデルを使うにはOpenRouterのキーを追加してください"
       },
       "language": {
         "tabs": {
@@ -1324,5 +1364,24 @@
         }
       }
     }
+  },
+  "openRouterKey": {
+    "label": "OpenRouter APIキー",
+    "placeholder": "sk-or-...",
+    "save": "キーを保存",
+    "checking": "キーを確認中...",
+    "getKey": "OpenRouterでキーを取得",
+    "saved": "OpenRouterのキーを保存しました",
+    "saveFailed": "キーを保存できませんでした。{{message}}",
+    "rejected": "OpenRouter でこのキーが認識されません。キー全体をコピーしたか確認してください。",
+    "dialogTitle": "OpenRouterのキーを追加",
+    "dialogDescription": "このモデルはOpenRouter経由で動作します。録音と文字起こしはOpenRouterに送信され、利用料金はお使いのOpenRouterアカウントに請求されます。"
+  },
+  "openRouterAccess": {
+    "signIn": "Mumbleにログイン",
+    "fine": "ログイン画面はブラウザで開きます。アカウントの作成には招待コードが必要です。",
+    "ownKey": "自分のOpenRouterキーを使う",
+    "dialogTitle": "このモデルを使うにはログインしてください",
+    "dialogDescription": "録音と文字起こしはMumbleのサーバーを経由してOpenRouterに送信されます。Mumbleには保存されません。"
   }
 }

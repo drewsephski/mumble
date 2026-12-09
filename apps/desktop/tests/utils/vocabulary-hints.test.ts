@@ -26,7 +26,7 @@ function manualWords(count: number, newestFirstFrom = 1_000_000): Vocabulary[] {
 }
 
 describe("selectVocabularyHints", () => {
-  it("keeps the newest-first list, without replacements, for users with no learned words", () => {
+  it("keeps the newest words, newest last, without replacements", () => {
     const entries = [
       entry("old", 1),
       entry("new", 3),
@@ -36,12 +36,12 @@ describe("selectVocabularyHints", () => {
     ];
     const hints = selectVocabularyHints(entries);
     expect(hints).toHaveLength(MAX_VOCABULARY_HINTS);
-    expect(hints[0]).toBe("m0");
+    expect(hints.at(-1)).toBe("m0");
     expect(hints).not.toContain("typo");
     expect(hints).not.toContain("old");
   });
 
-  it("sends learned words first, each group newest first", () => {
+  it("sends learned words first, each group newest last", () => {
     const hints = selectVocabularyHints([
       entry("manualOld", 1),
       entry("learnedOld", 2, "auto"),
@@ -49,10 +49,10 @@ describe("selectVocabularyHints", () => {
       entry("learnedNew", 4, "auto"),
     ]);
     expect(hints).toEqual([
-      "learnedNew",
       "learnedOld",
-      "manualNew",
+      "learnedNew",
       "manualOld",
+      "manualNew",
     ]);
   });
 
@@ -72,5 +72,10 @@ describe("selectVocabularyHints", () => {
     expect(oneSlot).toHaveLength(MAX_VOCABULARY_HINTS);
     expect(oneSlot[0]).toBe("learnedNew");
     expect(oneSlot).not.toContain("learnedOld");
+  });
+
+  it("takes a larger limit for a speech model that accepts more words", () => {
+    const words = manualWords(MAX_VOCABULARY_HINTS + 50);
+    expect(selectVocabularyHints(words, 1000)).toHaveLength(words.length);
   });
 });

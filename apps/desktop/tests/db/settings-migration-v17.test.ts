@@ -67,8 +67,8 @@ describe("migrateToV17", () => {
     });
   });
 
-  it("is registered as the current migration", () => {
-    expect(CURRENT_SETTINGS_VERSION).toBe(17);
+  it("is registered", () => {
+    expect(CURRENT_SETTINGS_VERSION).toBeGreaterThanOrEqual(17);
     expect(
       migrateSettings(
         { modelProvidersConfig: { defaultLanguageModel: MODEL } },

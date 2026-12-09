@@ -1,5 +1,7 @@
 export interface ValidationResult {
   success: boolean;
+  /** The provider answered that it does not know the key. */
+  rejected?: boolean;
   error?: string;
 }
 

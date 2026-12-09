@@ -16,6 +16,10 @@ import type { ModelService } from "./model-service";
 import type { AppSettingsData } from "../db/schema";
 import { isLocalModelSupported } from "../utils/os-version";
 import {
+  DEFAULT_SPEECH_MODEL,
+  isOpenRouterSpeechModel,
+} from "../constants/openrouter-models";
+import {
   OnboardingScreen,
   FeatureInterest,
   type OnboardingState,
@@ -259,7 +263,7 @@ export class OnboardingService extends EventEmitter {
 
       // Track model selection. The actual model is applied at completion —
       // at selection time its prerequisites don't exist yet (cloud needs the
-      // sign-in screen's auth, local needs the download screen's model), so
+      // OpenRouter key, local needs the download screen's model), so
       // applying here would throw and fail the whole preference save.
       if (preferences.selectedModelType !== undefined) {
         updates.selectedModelType = preferences.selectedModelType;
@@ -312,7 +316,7 @@ export class OnboardingService extends EventEmitter {
 
   /**
    * Apply the chosen speech model once its prerequisite exists — cloud needs the
-   * sign-in screen's auth, local needs the download screen's model. Called when
+   * OpenRouter key, local needs the download screen's model. Called when
    * each prerequisite completes (so the try-it segment has a usable model rather
    * than firing "no model selected"), and again at completion as a safety net.
    * Idempotent and best-effort: never throws, and leaves an existing selection
@@ -323,15 +327,23 @@ export class OnboardingService extends EventEmitter {
       const state = await this.getOnboardingState();
       const modelType = state?.selectedModelType;
 
+      const current = await this.modelService.getSelectedModel();
+      const currentIsOpenRouter = !!current && isOpenRouterSpeechModel(current);
+
       if (modelType === "cloud") {
-        const current = await this.modelService.getSelectedModel();
-        if (current === "amical-cloud") return;
-        await this.modelService.setSelectedModel("amical-cloud");
-        logger.main.info("Set default speech model to amical-cloud");
+        if (!currentIsOpenRouter) {
+          await this.modelService.setSelectedModel(DEFAULT_SPEECH_MODEL);
+          logger.main.info(
+            `Set default speech model to ${DEFAULT_SPEECH_MODEL}`,
+          );
+        }
+        await this.modelService.setDefaultCleanupEnabled(true);
       } else if (modelType === "local") {
-        // Keep an existing selection if any, otherwise use first downloaded model
-        const current = await this.modelService.getSelectedModel();
-        if (current) return;
+        // A new install starts on OpenRouter. Choosing Local keeps the text on
+        // this computer too, not only the recording.
+        await this.modelService.setDefaultCleanupEnabled(false);
+        // Keep an existing local selection, otherwise use the first downloaded model
+        if (current && !currentIsOpenRouter) return;
         const downloadedIds = Object.keys(
           await this.modelService.getDownloadedModels(),
         );
@@ -373,8 +385,11 @@ export class OnboardingService extends EventEmitter {
 
       // Apply the chosen speech model as a safety net — normally already done
       // when the sign-in/download prerequisite completed. Best-effort; never
-      // blocks completion.
-      await this.applySelectedModel();
+      // blocks completion. Onboarding also reopens when a permission is lost;
+      // then the models the user has chosen since stay.
+      if (!persisted?.completedVersion) {
+        await this.applySelectedModel();
+      }
 
       // Track completion event
       this.telemetryService.trackOnboardingCompleted({

@@ -127,6 +127,7 @@ export const buildNotificationDescription = (
 export const DISCORD_SUPPORT_URL = "https://amical.ai/community";
 // Billing, opened from the cap toast; `from` tells the page where the click came from.
 export const QUOTA_BILLING_PATH = `${BILLING_RETURN_PATH}?from=quota`;
+export const OPENROUTER_CREDITS_URL = "https://openrouter.ai/settings/credits";
 
 const MICROPHONE_NOTIFICATION_CONFIG: WidgetNotificationConfig = {
   title: { key: "widget.notifications.type.noAudio.title" },
@@ -238,6 +239,43 @@ export const ERROR_CODE_CONFIG: Record<ErrorCode, WidgetNotificationConfig> = {
       label: { key: "widget.notifications.action.support" },
       icon: "discord",
       externalUrl: DISCORD_SUPPORT_URL,
+    },
+  },
+  [ErrorCodes.OPENROUTER_KEY_REQUIRED]: {
+    title: {
+      key: "widget.notifications.errorCode.openRouterKeyRequired.title",
+    },
+    description: {
+      key: "widget.notifications.errorCode.openRouterKeyRequired.description",
+    },
+    subDescription: { key: "widget.notifications.recordingSaved" },
+    primaryAction: {
+      label: { key: "widget.notifications.action.aiModels" },
+      navigateTo: "/settings/ai-models",
+    },
+  },
+  [ErrorCodes.OPENROUTER_CREDITS_REQUIRED]: {
+    title: {
+      key: "widget.notifications.errorCode.openRouterCreditsRequired.title",
+    },
+    description: {
+      key: "widget.notifications.errorCode.openRouterCreditsRequired.description",
+    },
+    subDescription: { key: "widget.notifications.recordingSaved" },
+    primaryAction: {
+      label: { key: "widget.notifications.action.addCredits" },
+      externalUrl: OPENROUTER_CREDITS_URL,
+    },
+  },
+  [ErrorCodes.OPENROUTER_BUSY]: {
+    title: { key: "widget.notifications.errorCode.openRouterBusy.title" },
+    description: {
+      key: "widget.notifications.errorCode.openRouterBusy.description",
+    },
+    subDescription: { key: "widget.notifications.recordingSaved" },
+    primaryAction: {
+      label: { key: "widget.notifications.action.viewHistory" },
+      navigateTo: "/history",
     },
   },
   [ErrorCodes.NETWORK_ERROR]: {

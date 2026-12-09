@@ -1,6 +1,6 @@
 import { randomBytes, createHash } from "crypto";
 import { EventEmitter } from "events";
-import { shell } from "electron";
+import { app, shell } from "electron";
 import {
   Cause,
   Data,
@@ -19,6 +19,12 @@ import { logger } from "../main/logger";
 import { down, up } from "../main/runtime/layer-helpers";
 import { AppScopeTag, AuthServiceTag } from "../main/runtime/tags";
 import { getAmicalClientHeaders, getUserAgent } from "../utils/http-client";
+import {
+  MUMBLE_CLIENT_ID,
+  mumbleCloudApiUrl,
+  mumbleCloudUrl,
+} from "../utils/mumble-cloud";
+import { decryptToken, encryptToken } from "../utils/token-encryption";
 import type {
   ContractFailureKind,
   ContractFailureProperties,
@@ -30,6 +36,40 @@ interface AuthConfig {
   authorizationEndpoint: string;
   tokenEndpoint: string;
   redirectUri: string;
+  /** Set for Mumble Cloud only. */
+  mumble?: {
+    /** The API that access tokens are issued for. */
+    resource: string;
+    revocationEndpoint: string;
+  };
+}
+
+const REVOKE_TIMEOUT_MS = 3_000;
+
+function authConfigFromEnvironment(): AuthConfig {
+  const cloudUrl = mumbleCloudUrl();
+  if (cloudUrl) {
+    return {
+      clientId: MUMBLE_CLIENT_ID,
+      authorizationEndpoint: `${cloudUrl}/api/auth/oauth2/authorize`,
+      tokenEndpoint: `${cloudUrl}/api/auth/oauth2/token`,
+      // The scheme that src/main/app.ts registers.
+      redirectUri: `${app.isPackaged ? "amical" : "amical-dev"}://oauth/callback`,
+      mumble: {
+        resource: mumbleCloudApiUrl(cloudUrl),
+        revocationEndpoint: `${cloudUrl}/api/auth/oauth2/revoke`,
+      },
+    };
+  }
+  return {
+    clientId: process.env.AUTH_CLIENT_ID || __BUNDLED_AUTH_CLIENT_ID,
+    authorizationEndpoint:
+      process.env.AUTHORIZATION_ENDPOINT ||
+      __BUNDLED_AUTH_AUTHORIZATION_ENDPOINT,
+    tokenEndpoint:
+      process.env.AUTH_TOKEN_ENDPOINT || __BUNDLED_AUTH_TOKEN_ENDPOINT,
+    redirectUri: process.env.AUTH_REDIRECT_URI || __BUNDLED_AUTH_REDIRECT_URI,
+  };
 }
 
 export interface AuthState {
@@ -68,6 +108,25 @@ export class AuthServiceFailure extends Data.TaggedError("AuthServiceFailure")<{
   readonly message: string;
   readonly cause?: unknown;
 }> {}
+
+const mapTokens = (
+  state: AuthState,
+  map: (token: string) => string | null,
+): AuthState => ({
+  ...state,
+  idToken: state.idToken && map(state.idToken),
+  accessToken: state.accessToken && map(state.accessToken),
+  refreshToken: state.refreshToken && map(state.refreshToken),
+});
+
+const sealAuthState = (state: AuthState) => mapTokens(state, encryptToken);
+
+const openAuthState = (stored: AuthState): AuthState => {
+  const state = mapTokens(stored, decryptToken);
+  // Saved on another computer, or the system's key is gone: sign in again.
+  const isReadable = !stored.refreshToken || !!state.refreshToken;
+  return isReadable ? state : { ...state, isAuthenticated: false };
+};
 
 function authFailure(
   cause: unknown,
@@ -167,15 +226,7 @@ export class AuthService extends EventEmitter {
     // leak, so lift Node's default warning limit of 10.
     this.setMaxListeners(30);
 
-    this.config = {
-      clientId: process.env.AUTH_CLIENT_ID || __BUNDLED_AUTH_CLIENT_ID,
-      authorizationEndpoint:
-        process.env.AUTHORIZATION_ENDPOINT ||
-        __BUNDLED_AUTH_AUTHORIZATION_ENDPOINT,
-      tokenEndpoint:
-        process.env.AUTH_TOKEN_ENDPOINT || __BUNDLED_AUTH_TOKEN_ENDPOINT,
-      redirectUri: process.env.AUTH_REDIRECT_URI || __BUNDLED_AUTH_REDIRECT_URI,
-    };
+    this.config = authConfigFromEnvironment();
 
     logger.main.info("AuthService initialized with config:", {
       clientId: this.config.clientId,
@@ -343,17 +394,25 @@ export class AuthService extends EventEmitter {
             redirect_uri: this.config.redirectUri,
             response_type: "code",
             scope: "openid profile email offline_access",
-            prompt: options?.signUp ? "create" : "select_account",
+            // Mumble Cloud links to sign-up from its sign-in page.
+            prompt: this.config.mumble
+              ? "login"
+              : options?.signUp
+                ? "create"
+                : "select_account",
             state,
             code_challenge: challenge,
             code_challenge_method: "S256",
+            ...(this.config.mumble && {
+              resource: this.config.mumble.resource,
+            }),
           });
           return `${this.config.authorizationEndpoint}?${params.toString()}`;
         },
         catch: (cause) => authFailure(cause, "Unable to start OAuth flow"),
       });
 
-      logger.main.info("Starting OAuth flow with URL:", authUrl);
+      logger.main.info("Opening the sign-in page in the browser");
       yield* Effect.tryPromise({
         try: () => shell.openExternal(authUrl),
         catch: (cause) => authFailure(cause, "Unable to open OAuth flow"),
@@ -456,7 +515,7 @@ export class AuthService extends EventEmitter {
       // failed logout). "signed-in" fires only for a completed sign-in.
       this.emit("signed-in", authState);
       logger.main.info("Authentication successful", {
-        userInfo: authState.userInfo,
+        userId: authState.userInfo?.sub,
       });
     }).pipe(
       Effect.tapError((error) =>
@@ -467,6 +526,64 @@ export class AuthService extends EventEmitter {
         }),
       ),
     );
+  }
+
+  /** The sign-in page sent the user back without a code. */
+  rejectAuthCallback(state: string | null, reason: string): void {
+    // Anyone can open a deep link; only the one for this sign-in counts.
+    if (!this.pendingAuth || state !== this.pendingAuth.state) return;
+    this.pendingAuth = null;
+    const error = new Error(`Sign-in did not finish: ${reason}`);
+    logger.main.error("Error handling auth callback:", error);
+    this.emit("auth-error", error);
+  }
+
+  private tokenRequest(
+    fields: Record<string, string>,
+    signal: AbortSignal,
+  ): Promise<Response> {
+    const { mumble, tokenEndpoint } = this.config;
+    return fetch(tokenEndpoint, {
+      method: "POST",
+      signal,
+      headers: {
+        // OAuth prescribes a form; Amical's server takes JSON.
+        "Content-Type": mumble
+          ? "application/x-www-form-urlencoded"
+          : "application/json",
+        "User-Agent": getUserAgent(),
+        ...getAmicalClientHeaders(),
+      },
+      body: mumble
+        ? new URLSearchParams({
+            ...fields,
+            resource: mumble.resource,
+          }).toString()
+        : JSON.stringify(fields),
+    });
+  }
+
+  /** Ends the session on the server too. Sign-out does not depend on it. */
+  private async revokeRefreshToken(refreshToken: string): Promise<void> {
+    if (!this.config.mumble) return;
+    try {
+      const response = await fetch(this.config.mumble.revocationEndpoint, {
+        method: "POST",
+        signal: AbortSignal.timeout(REVOKE_TIMEOUT_MS),
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "User-Agent": getUserAgent(),
+        },
+        body: new URLSearchParams({
+          client_id: this.config.clientId,
+          token: refreshToken,
+          token_type_hint: "refresh_token",
+        }).toString(),
+      });
+      if (!response.ok) throw new Error(`Status ${response.status}`);
+    } catch (error) {
+      logger.main.warn("Could not revoke the session on the server", { error });
+    }
   }
 
   private exchangeCodeForToken(
@@ -487,17 +604,7 @@ export class AuthService extends EventEmitter {
       };
 
       const response = yield* Effect.tryPromise({
-        try: (signal) =>
-          fetch(this.config.tokenEndpoint, {
-            method: "POST",
-            signal,
-            headers: {
-              "Content-Type": "application/json",
-              "User-Agent": getUserAgent(),
-              ...getAmicalClientHeaders(),
-            },
-            body: JSON.stringify(body),
-          }),
+        try: (signal) => this.tokenRequest(body, signal),
         catch: (cause) => authFailure(cause, "Token exchange failed"),
       });
 
@@ -520,7 +627,7 @@ export class AuthService extends EventEmitter {
       }
 
       const tokenResponse = yield* this.parseSuccessfulTokenResponse(response);
-      logger.main.debug("Token exchange successful", tokenResponse);
+      logger.main.debug("Token exchange successful");
       return tokenResponse;
     }).pipe(
       Effect.tapError((error) =>
@@ -542,7 +649,8 @@ export class AuthService extends EventEmitter {
     return Effect.gen({ self: this }, function* () {
       const logoutGeneration = yield* this.advanceGenerationAndAbortRefresh();
       this.pendingAuth = null;
-      const previous = preserveAccount ? yield* this.getAuthState() : null;
+      const current = yield* this.getAuthState();
+      const previous = preserveAccount ? current : null;
 
       for (const handler of this.beforeLogoutHandlers) {
         yield* handler().pipe(
@@ -585,6 +693,11 @@ export class AuthService extends EventEmitter {
         );
       }
 
+      const refreshToken = preserveAccount ? null : current?.refreshToken;
+      if (refreshToken) {
+        yield* Effect.promise(() => this.revokeRefreshToken(refreshToken));
+      }
+
       this.emit("logged-out");
       logger.main.info("User logged out");
     });
@@ -603,11 +716,25 @@ export class AuthService extends EventEmitter {
       try: () => getSettingsSection("auth"),
       catch: (cause) =>
         authFailure(cause, "Unable to read authentication state"),
-    }).pipe(Effect.map((auth) => auth as AuthState | null));
+    }).pipe(
+      Effect.map((auth) => (auth ? openAuthState(auth as AuthState) : null)),
+    );
   }
 
-  /** Get the ID token, refreshing near-expiry tokens first. */
+  /** The token for Mumble Cloud, refreshed when it is about to expire. Null
+   * when the user is signed out or signs in somewhere else. */
+  getAccessToken(): Effect.Effect<string | null, AuthServiceFailure> {
+    if (!this.config.mumble) return Effect.succeed(null);
+    return this.refreshTokenIfNeeded().pipe(
+      Effect.andThen(this.getAuthState()),
+      Effect.map((authState) => authState?.accessToken || null),
+    );
+  }
+
+  /** Get the ID token for Amical's servers, refreshing near-expiry tokens
+   * first. A Mumble Cloud token is not for them and stays here. */
   getIdToken(): Effect.Effect<string | null, AuthServiceFailure> {
+    if (this.config.mumble) return Effect.succeed(null);
     return this.refreshTokenIfNeeded().pipe(
       Effect.andThen(this.getAuthState()),
       Effect.map((authState) => authState?.idToken || null),
@@ -888,17 +1015,7 @@ export class AuthService extends EventEmitter {
       };
 
       const response = yield* Effect.tryPromise({
-        try: () =>
-          fetch(this.config.tokenEndpoint, {
-            method: "POST",
-            signal: controller.signal,
-            headers: {
-              "Content-Type": "application/json",
-              "User-Agent": getUserAgent(),
-              ...getAmicalClientHeaders(),
-            },
-            body: JSON.stringify(body),
-          }),
+        try: () => this.tokenRequest(body, controller.signal),
         catch: (cause) => authFailure(cause, "Token refresh failed"),
       });
       if (controller.signal.aborted || generation !== this.authGeneration) {
@@ -1053,7 +1170,7 @@ export class AuthService extends EventEmitter {
       return yield* Effect.tryPromise({
         try: () =>
           updateAuthSettings(
-            authState,
+            authState && sealAuthState(authState),
             () => !signal?.aborted && generation === this.authGeneration,
             clearLocalData,
           ),

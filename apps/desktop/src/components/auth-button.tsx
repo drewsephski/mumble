@@ -156,18 +156,20 @@ export function AuthButton() {
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem
-              onClick={() => {
-                setMobileAppOpen(true);
-                trackEvent({
-                  event: "mobile_app_qr_opened",
-                  payload: { source: "account_menu" },
-                });
-              }}
-            >
-              <Smartphone className="mr-2 h-4 w-4" />
-              {t("settings.sidebar.mobileApp.label")}
-            </DropdownMenuItem>
+            {!authStatusQuery.data?.isMumbleCloud && (
+              <DropdownMenuItem
+                onClick={() => {
+                  setMobileAppOpen(true);
+                  trackEvent({
+                    event: "mobile_app_qr_opened",
+                    payload: { source: "account_menu" },
+                  });
+                }}
+              >
+                <Smartphone className="mr-2 h-4 w-4" />
+                {t("settings.sidebar.mobileApp.label")}
+              </DropdownMenuItem>
+            )}
             <DropdownMenuItem
               onClick={() => logout.requestLogout(accountButtonRef)}
               disabled={isBusy}

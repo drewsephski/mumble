@@ -1,7 +1,15 @@
 import { z } from "zod";
 import { SyncIdSchema } from "@amical/api-contracts/apps/v1";
 import { createRouter, procedure } from "../trpc";
+import { AVAILABLE_MODELS } from "../../constants/models";
 import {
+  isOpenRouterSpeechModel,
+  OPENROUTER_MAI_TRANSCRIBE,
+} from "../../constants/openrouter-models";
+import { countUsableWords } from "../../utils/dictionary-usage";
+import { selectVocabularyHints } from "../../utils/vocabulary-hints";
+import {
+  getAllVocabulary,
   getVocabulary,
   getVocabularyById,
   getVocabularyByWord,
@@ -98,6 +106,31 @@ export const vocabularyRouter = createRouter({
     .query(async ({ input }) => {
       return await getVocabularyCount(input.search, input.scope);
     }),
+
+  // How many dictionary words the selected speech model can use, and a model
+  // that can use more. A local model gets no suggestion to go online.
+  getModelUsage: procedure.query(async ({ ctx }) => {
+    const modelId = await ctx.services.modelService.getSelectedModel();
+    const model = AVAILABLE_MODELS.find(({ id }) => id === modelId);
+    if (!model) return null;
+
+    const words = selectVocabularyHints(await getAllVocabulary(), Infinity);
+    const usable = countUsableWords(model.id, words);
+    const alternative = AVAILABLE_MODELS.find(
+      ({ id }) => id === OPENROUTER_MAI_TRANSCRIBE,
+    );
+    return {
+      model: model.name,
+      words: words.length,
+      usable,
+      alternative:
+        alternative &&
+        isOpenRouterSpeechModel(model.id) &&
+        countUsableWords(alternative.id, words) > usable
+          ? { id: alternative.id, name: alternative.name }
+          : null,
+    };
+  }),
 
   getScopeAccess: procedure.query(async () => getActiveOrganizationAccess()),
 

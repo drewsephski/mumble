@@ -13,8 +13,8 @@ interface TelemetryScreenProps {
 }
 
 /**
- * Local setup step: share usage data or not. Telemetry stays off until the
- * user chooses (Cloud users get it on with sign-in instead). Nothing is
+ * Setup step: share usage data or not. Telemetry stays off until the user
+ * chooses (signed-in users get it on with sign-in instead). Nothing is
  * preselected; the choice saves on Continue.
  */
 export function TelemetryScreen({ onNext, onBack }: TelemetryScreenProps) {

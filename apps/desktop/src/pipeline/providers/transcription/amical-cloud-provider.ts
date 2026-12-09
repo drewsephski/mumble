@@ -35,6 +35,7 @@ import {
   AmicalCloudGrpcTransport,
   type ObservedGrpcStreamFailure,
 } from "./amical-cloud-grpc-transport";
+import { MAX_VOCABULARY_HINTS } from "../../../utils/vocabulary-hints";
 import { AmicalCloudHttpTransport } from "./amical-cloud-http-transport";
 import {
   CloudAuth,
@@ -613,7 +614,9 @@ class AmicalCloudSession implements TranscriptionProviderSession {
         currentLanguages: context.languages ?? [],
         currentAccessibilityContext: context.accessibilityContext ?? null,
         currentAggregatedTranscription: context.aggregatedTranscription,
-        currentVocabulary: context.vocabulary ?? [],
+        currentVocabulary: (context.vocabulary ?? []).slice(
+          -MAX_VOCABULARY_HINTS,
+        ),
         currentSessionId: context.sessionId,
         currentIsInstruct: context.isInstruct ?? false,
         currentEnabledLabs: enabledLabs ?? state.currentEnabledLabs,

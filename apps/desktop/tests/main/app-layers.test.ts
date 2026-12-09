@@ -500,6 +500,9 @@ describe("app layer graph (pre-cutover)", () => {
   ])(
     "keeps the transcription service when the preload fails: $name",
     async ({ error, captured }) => {
+      spyOnMethod(ModelService.prototype, "getSelectedModel").mockResolvedValue(
+        "whisper-medium",
+      );
       spyOnMethod(
         TranscriptionService.prototype,
         "isModelAvailable",

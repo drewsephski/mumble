@@ -41,6 +41,7 @@ import type {
   VocabularyLearningCompletedEvent,
   VocabularyAutoUndoneEvent,
 } from "../types/telemetry-events";
+import { mumbleCloudUrl } from "../utils/mumble-cloud";
 
 export type ContractFailureKind = "invalid_json" | "schema_mismatch";
 
@@ -512,7 +513,8 @@ export class TelemetryService extends EventEmitter {
    * until they opt in.
    */
   async handleSignIn(): Promise<void> {
-    if (!this.enabled) {
+    // Mumble Cloud users keep the choice they made in onboarding.
+    if (!this.enabled && !mumbleCloudUrl()) {
       await this.optIn();
     }
   }

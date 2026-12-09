@@ -33,6 +33,7 @@
         "POSTHOG_API_KEY",
         "POSTHOG_HOST",
         "TELEMETRY_ENABLED",
+        "MUMBLE_CLOUD_URL",
         "AUTH_CLIENT_ID",
         "AUTHORIZATION_ENDPOINT",
         "AUTH_TOKEN_ENDPOINT",

@@ -154,6 +154,19 @@ describe("settings sync durable store", () => {
     expect(await database.select().from(syncOutbox)).toHaveLength(2);
   });
 
+  it("imports thousands of words, skips ones already there, and syncs only the new ones", async () => {
+    await beginUserSyncSession("user-1", database);
+    await bulkImportVocabulary([{ word: "word1" }, { word: "word1200" }]);
+
+    const created = await bulkImportVocabulary(
+      Array.from({ length: 2500 }, (_, i) => ({ word: `word${i}` })),
+    );
+
+    expect(created).toHaveLength(2498);
+    expect(await database.select().from(vocabulary)).toHaveLength(2500);
+    expect(await database.select().from(syncOutbox)).toHaveLength(2500);
+  });
+
   it("queues writes after login before the sync session starts", async () => {
     clearUserData();
     await updateSettingsSection("auth", {

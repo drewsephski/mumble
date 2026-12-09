@@ -13,6 +13,9 @@ export default defineConfig({
     __BUNDLED_TELEMETRY_ENABLED: JSON.stringify(
       process.env.TELEMETRY_ENABLED !== "false",
     ),
+    __BUNDLED_MUMBLE_CLOUD_URL: JSON.stringify(
+      process.env.MUMBLE_CLOUD_URL || "",
+    ),
     __BUNDLED_AUTH_CLIENT_ID: JSON.stringify(process.env.AUTH_CLIENT_ID || ""),
     __BUNDLED_AUTH_AUTHORIZATION_ENDPOINT: JSON.stringify(
       process.env.AUTHORIZATION_ENDPOINT || "",

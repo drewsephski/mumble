@@ -22,6 +22,9 @@ import {
 import { api } from "@/trpc/react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
+import { ImportWordsDialog } from "./import-dialog";
+import { DictionaryModelUsage } from "./model-usage";
+import { MAX_WORD_LENGTH } from "./parse-words";
 
 type VocabularyItem = {
   id: string;
@@ -36,6 +39,8 @@ type VocabularyItem = {
   createdAt: Date;
   updatedAt: Date;
 };
+
+const PAGE_SIZE = 200;
 
 type ScopeFilter = "all" | "user" | "org";
 
@@ -106,7 +111,7 @@ function VocabularyDialog({
                     "settings.vocabulary.dialog.misspellingPlaceholder",
                   )}
                   value={formData.word}
-                  maxLength={60}
+                  maxLength={MAX_WORD_LENGTH}
                   onChange={(e) =>
                     onFormDataChange({ ...formData, word: e.target.value })
                   }
@@ -131,7 +136,7 @@ function VocabularyDialog({
             <Input
               placeholder={t("settings.vocabulary.dialog.newWordPlaceholder")}
               value={formData.word}
-              maxLength={60}
+              maxLength={MAX_WORD_LENGTH}
               onChange={(e) =>
                 onFormDataChange({ ...formData, word: e.target.value })
               }
@@ -237,15 +242,22 @@ export default function VocabularySettingsPage() {
     ORGANIZATION_VOCABULARY_ENABLED && scopeAccessQuery.data != null;
   const scope = showOrganizationVocabulary ? selectedScope : "user";
 
-  const vocabularyQuery = api.vocabulary.getVocabulary.useQuery({
-    limit: 200,
-    offset: 0,
-    sortBy: "dateAdded",
-    sortOrder: "desc",
-    scope,
-  });
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const vocabularyQuery = api.vocabulary.getVocabulary.useQuery(
+    {
+      // One more than is shown tells whether there are more.
+      limit: visibleCount + 1,
+      offset: 0,
+      sortBy: "dateAdded",
+      sortOrder: "desc",
+      scope,
+    },
+    { placeholderData: (previous) => previous },
+  );
 
-  const vocabularyItems = vocabularyQuery.data || [];
+  const loadedItems = vocabularyQuery.data || [];
+  const vocabularyItems = loadedItems.slice(0, visibleCount);
+  const hasMore = loadedItems.length > visibleCount;
   const vocabularyLoading = vocabularyQuery.isLoading;
 
   // tRPC mutations
@@ -253,7 +265,7 @@ export default function VocabularySettingsPage() {
   const createVocabularyMutation =
     api.vocabulary.createVocabularyWord.useMutation({
       onSuccess: () => {
-        utils.vocabulary.getVocabulary.invalidate();
+        void utils.vocabulary.invalidate();
         toast.success(t("settings.vocabulary.toast.added"));
       },
       onError: (error) => {
@@ -265,7 +277,7 @@ export default function VocabularySettingsPage() {
   const createOrganizationVocabularyMutation =
     api.vocabulary.createOrganizationVocabularyWord.useMutation({
       onSuccess: () => {
-        utils.vocabulary.getVocabulary.invalidate();
+        void utils.vocabulary.invalidate();
         toast.success(t("settings.vocabulary.toast.added"));
       },
       onError: (error) => {
@@ -277,7 +289,7 @@ export default function VocabularySettingsPage() {
 
   const updateVocabularyMutation = api.vocabulary.updateVocabulary.useMutation({
     onSuccess: () => {
-      utils.vocabulary.getVocabulary.invalidate();
+      void utils.vocabulary.invalidate();
       toast.success(t("settings.vocabulary.toast.updated"));
     },
     onError: (error) => {
@@ -289,7 +301,7 @@ export default function VocabularySettingsPage() {
   const updateOrganizationVocabularyMutation =
     api.vocabulary.updateOrganizationVocabulary.useMutation({
       onSuccess: () => {
-        utils.vocabulary.getVocabulary.invalidate();
+        void utils.vocabulary.invalidate();
         toast.success(t("settings.vocabulary.toast.updated"));
       },
       onError: (error) => {
@@ -303,7 +315,7 @@ export default function VocabularySettingsPage() {
 
   const deleteVocabularyMutation = api.vocabulary.deleteVocabulary.useMutation({
     onSuccess: () => {
-      utils.vocabulary.getVocabulary.invalidate();
+      void utils.vocabulary.invalidate();
       toast.success(t("settings.vocabulary.toast.deleted"));
     },
     onError: (error) => {
@@ -317,7 +329,7 @@ export default function VocabularySettingsPage() {
   const deleteOrganizationVocabularyMutation =
     api.vocabulary.deleteOrganizationVocabulary.useMutation({
       onSuccess: () => {
-        utils.vocabulary.getVocabulary.invalidate();
+        void utils.vocabulary.invalidate();
         toast.success(t("settings.vocabulary.toast.deleted"));
       },
       onError: (error) => {
@@ -443,20 +455,23 @@ export default function VocabularySettingsPage() {
           </p>
         </div>
 
-        <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-          <DialogTrigger asChild>
-            <Button
-              onClick={() => resetForm()}
-              className="flex items-center gap-2"
-              disabled={addDisabled}
-            >
-              <Plus className="w-4 h-4" />
-              {scope === "org"
-                ? t("settings.vocabulary.scope.addOrganization")
-                : t("settings.vocabulary.addButton")}
-            </Button>
-          </DialogTrigger>
-        </Dialog>
+        <div className="flex items-center gap-2">
+          {scope !== "org" && <ImportWordsDialog />}
+          <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+            <DialogTrigger asChild>
+              <Button
+                onClick={() => resetForm()}
+                className="flex items-center gap-2"
+                disabled={addDisabled}
+              >
+                <Plus className="w-4 h-4" />
+                {scope === "org"
+                  ? t("settings.vocabulary.scope.addOrganization")
+                  : t("settings.vocabulary.addButton")}
+              </Button>
+            </DialogTrigger>
+          </Dialog>
+        </div>
       </div>
 
       {showOrganizationVocabulary && (
@@ -488,6 +503,8 @@ export default function VocabularySettingsPage() {
             : t("settings.vocabulary.scope.unavailable")}
         </p>
       )}
+
+      <DictionaryModelUsage />
 
       {/* Vocabulary List */}
       <Card className="p-0 overflow-clip">
@@ -572,6 +589,18 @@ export default function VocabularySettingsPage() {
           )}
         </CardContent>
       </Card>
+
+      {hasMore && (
+        <div className="mt-4 flex justify-center">
+          <Button
+            variant="outline"
+            disabled={vocabularyQuery.isFetching}
+            onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+          >
+            {t("settings.vocabulary.showMore")}
+          </Button>
+        </div>
+      )}
 
       {/* Dialog Components */}
       <VocabularyDialog

@@ -4,6 +4,7 @@ import { z } from "zod";
 import { WEB_APP_ORIGIN } from "../../constants/web-app";
 import { createRouter, procedure } from "../trpc";
 import { logger } from "../../main/logger";
+import { mumbleCloudUrl } from "../../utils/mumble-cloud";
 import { runAuthEffect, type AuthState } from "../../services/auth-service";
 import {
   getLogoutStatus,
@@ -24,6 +25,8 @@ export const authRouter = createRouter({
       userId: authState?.userInfo?.sub || null,
       userEmail: authState?.userInfo?.email || null,
       userName: authState?.userInfo?.name || null,
+      // Amical's own features (billing, invites, its mobile app) do not apply.
+      isMumbleCloud: mumbleCloudUrl() !== null,
     };
   }),
 

@@ -15,6 +15,7 @@ export enum OnboardingScreen {
   DiscoverySource = "discovery",
   ModelSelection = "models",
   SignIn = "signin",
+  OpenRouterKey = "openrouter_key",
   Telemetry = "telemetry",
   Download = "download",
   MicTest = "mic_test",

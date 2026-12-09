@@ -43,6 +43,7 @@ import {
   ActivityReportingDependencyFailure,
   type ActivityReportingClientError,
 } from "./activity-reporting-errors";
+import { amicalAccountId } from "../utils/mumble-cloud";
 
 const POLL_INTERVAL_MS = 5 * 60_000;
 
@@ -111,13 +112,13 @@ export class ActivityReportingService {
   };
 
   private readonly onAuthenticated = (authState: AuthState) => {
-    const accountId = authState.userInfo?.sub;
+    const accountId = amicalAccountId(authState);
     if (!accountId || !this.initialized || this.stopped) return;
     this.activateAccount(accountId);
   };
 
   private readonly onTokenRefreshed = (authState: AuthState) => {
-    const accountId = authState.userInfo?.sub;
+    const accountId = amicalAccountId(authState);
     if (
       !this.authorizationBlocked ||
       !accountId ||
@@ -235,8 +236,9 @@ export class ActivityReportingService {
         this.authService.getAuthState(),
       );
       if (this.stopped || !this.initialized) return;
-      if (authState?.isAuthenticated && authState.userInfo?.sub) {
-        this.activateAccount(authState.userInfo.sub);
+      const accountId = amicalAccountId(authState);
+      if (accountId) {
+        this.activateAccount(accountId);
         return;
       }
       this.currentAccountId = null;

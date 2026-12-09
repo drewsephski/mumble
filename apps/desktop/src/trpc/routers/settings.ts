@@ -621,7 +621,9 @@ export const settingsRouter = createRouter({
       if (!settingsService) {
         throw new Error("SettingsService not available");
       }
-      return await settingsService.getModelProvidersConfig();
+      const config = await settingsService.getModelProvidersConfig();
+      const openRouter = await settingsService.getOpenRouterConfig();
+      return openRouter ? { ...config, openRouter } : config;
     } catch (error) {
       const logger = ctx.logger;
       if (logger) {
@@ -667,6 +669,7 @@ export const settingsRouter = createRouter({
           throw new Error("SettingsService not available");
         }
         await settingsService.setOpenRouterConfig(input);
+        await ctx.services.modelService?.offerDefaultCleanupModel();
 
         const logger = ctx.logger;
         if (logger) {

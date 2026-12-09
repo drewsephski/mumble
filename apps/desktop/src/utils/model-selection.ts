@@ -1,6 +1,8 @@
+import { isOpenRouterSpeechModel } from "../constants/openrouter-models";
 import {
   PROVIDER_TYPES,
   getSystemProviderInstanceId,
+  type ProviderType,
 } from "../constants/provider-types";
 
 const MODEL_SELECTION_SEPARATOR = "::";
@@ -132,12 +134,30 @@ export function findModelBySelectionValue<
   );
 }
 
+function speechProviderType(modelId: string): ProviderType {
+  if (modelId === "amical-cloud") {
+    return PROVIDER_TYPES.amical;
+  }
+  return isOpenRouterSpeechModel(modelId)
+    ? PROVIDER_TYPES.openRouter
+    : PROVIDER_TYPES.localWhisper;
+}
+
 export function getSpeechModelSelectionKey(modelId: string): string {
   return getModelSelectionKey(
-    modelId === "amical-cloud"
-      ? getSystemProviderInstanceId(PROVIDER_TYPES.amical)
-      : getSystemProviderInstanceId(PROVIDER_TYPES.localWhisper),
+    getSystemProviderInstanceId(speechProviderType(modelId)),
     "speech",
+    modelId,
+  );
+}
+
+/** Selection key of a language model called through OpenRouter. */
+export function getOpenRouterLanguageModelSelectionKey(
+  modelId: string,
+): string {
+  return getModelSelectionKey(
+    getSystemProviderInstanceId(PROVIDER_TYPES.openRouter),
+    "language",
     modelId,
   );
 }

@@ -14,6 +14,7 @@ import {
 } from "./auth-service";
 import { cloudUsageEvents } from "./cloud-usage-events";
 import { parseCloudUsage, type CloudUsage } from "../types/usage";
+import { amicalAccountId } from "../utils/mumble-cloud";
 
 // The server writes dictation word counts to the database every 10 s, so a
 // read right after a dictation returns the old number.
@@ -53,7 +54,7 @@ export class UsageService {
       const appScope = yield* AppScopeTag;
       const service = new UsageService(authService);
       const onAuthenticated = (authState: AuthState) => {
-        const accountId = authState.userInfo?.sub;
+        const accountId = amicalAccountId(authState);
         if (accountId) service.activate(accountId);
       };
       const onLoggedOut = () => service.clear();
@@ -79,9 +80,8 @@ export class UsageService {
       const authState = yield* Effect.promise(() =>
         runAuthEffect(authService.getAuthState()).catch(() => null),
       );
-      if (authState?.isAuthenticated && authState.userInfo?.sub) {
-        service.activate(authState.userInfo.sub);
-      }
+      const accountId = amicalAccountId(authState);
+      if (accountId) service.activate(accountId);
       logger.main.info("Usage service initialized");
       up("usageService");
       return service;

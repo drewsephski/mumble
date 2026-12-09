@@ -42,6 +42,7 @@ export default function AdvancedSettingsPage() {
   // tRPC queries and mutations
   const preferencesQuery = api.settings.getPreferences.useQuery();
   const telemetryQuery = api.settings.getTelemetrySettings.useQuery();
+  const authStatusQuery = api.auth.getAuthStatus.useQuery();
   const dataPathQuery = api.settings.getDataPath.useQuery();
   const logFilePathQuery = api.settings.getLogFilePath.useQuery();
   const machineIdQuery = api.settings.getMachineId.useQuery();
@@ -88,12 +89,14 @@ export default function AdvancedSettingsPage() {
       }
     },
   });
-  // Signed-in users have no opt-out. A signed-in user who opted out earlier
+  // With Amical, signed-in users have no opt-out. A signed-in user who opted out earlier
   // keeps the toggle until they turn telemetry on.
   const showTelemetryToggle =
     isAuthenticated !== null &&
     telemetryQuery.data !== undefined &&
-    (!isAuthenticated || !telemetryEnabled);
+    (!isAuthenticated ||
+      !telemetryEnabled ||
+      !!authStatusQuery.data?.isMumbleCloud);
 
   const resetAppMutation = api.settings.resetApp.useMutation({
     onMutate: () => {

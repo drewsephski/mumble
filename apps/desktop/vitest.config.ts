@@ -12,6 +12,8 @@ export default defineConfig({
     hookTimeout: 30000,
     // Run tests sequentially to avoid database conflicts
     threads: false,
+    // Newer Node versions have their own localStorage, which hides jsdom's.
+    execArgv: ["--no-experimental-webstorage"],
     // Isolate environment for each test file
     isolate: true,
   },

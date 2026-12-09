@@ -3,6 +3,7 @@ import { Match } from "effect";
 import { ErrorCodes, type DictationErrorCode, type ErrorCode } from "../error";
 import type { AccessForbidden } from "./cloud-request";
 import type { ServerRejected } from "./cloud";
+import type { OpenRouterRefused } from "./openrouter";
 import { isCloudError } from "./cloud";
 import { isDictationError, type DictationError } from "./union";
 
@@ -77,6 +78,13 @@ const accessForbiddenCode = (error: AccessForbidden): ErrorCode =>
     ? ErrorCodes.INTERNAL_SERVER_ERROR
     : ErrorCodes.AUTH_REQUIRED;
 
+const OPENROUTER_REFUSED_CODES: Record<OpenRouterRefused["reason"], ErrorCode> =
+  {
+    key: ErrorCodes.OPENROUTER_KEY_REQUIRED,
+    credits: ErrorCodes.OPENROUTER_CREDITS_REQUIRED,
+    busy: ErrorCodes.OPENROUTER_BUSY,
+  };
+
 /**
  * The exhaustive projection: every variant to its frozen analytics/toast
  * code. Adding a variant without an arm here fails to compile — this is the
@@ -108,6 +116,10 @@ export const projectCode = (error: DictationError): ErrorCode =>
       () => ErrorCodes.LOCAL_TRANSCRIPTION_UNSUPPORTED,
     ),
     Match.tag("EngineDisposed", () => ErrorCodes.WORKER_INITIALIZATION_FAILED),
+    Match.tag(
+      "OpenRouterRefused",
+      (refused) => OPENROUTER_REFUSED_CODES[refused.reason],
+    ),
     Match.tag("DependencyFailure", () => ErrorCodes.UNKNOWN),
     Match.exhaustive,
   );

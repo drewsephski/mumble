@@ -42,6 +42,7 @@ import {
   registerLocalSyncMutationHandler,
   type SyncContext,
 } from "../db/sync";
+import { amicalAccountId } from "../utils/mumble-cloud";
 
 const POLL_INTERVAL_MS = 5 * 60_000;
 const EDIT_DEBOUNCE_MS = 750;
@@ -141,14 +142,14 @@ export class SettingsSyncSupervisor {
   };
 
   private readonly onAuthenticated = (authState: AuthState) => {
-    const accountId = authState.userInfo?.sub;
+    const accountId = amicalAccountId(authState);
     if (!accountId || !this.initialized || this.stopping) return;
     const epoch = this.fenceBoundary(true, false);
     this.offer({ _tag: "Authenticated", epoch, accountId });
   };
 
   private readonly onTokenRefreshed = (authState: AuthState) => {
-    const accountId = authState.userInfo?.sub;
+    const accountId = amicalAccountId(authState);
     if (
       !accountId ||
       accountId !== this.activeAccountId ||
@@ -679,10 +680,7 @@ export class SettingsSyncSupervisor {
     }
 
     const transition = Effect.gen({ self: this }, function* () {
-      const accountId =
-        event.authState?.isAuthenticated && event.authState.userInfo?.sub
-          ? event.authState.userInfo.sub
-          : null;
+      const accountId = amicalAccountId(event.authState);
       if (!accountId) {
         pauseSyncSession();
         this.notifyRenderers();

@@ -29,6 +29,7 @@ import {
   getSpeechModelSelectionKey,
   isAmicalCloudSelectionValue,
 } from "../../utils/model-selection";
+import { keepsSpokenWords } from "../../utils/preserved-words";
 import { applyTextReplacements } from "../../utils/text-replacement";
 import type { ModelService } from "../model-service";
 import type { SettingsService } from "../settings-service";
@@ -38,6 +39,7 @@ import {
   activityModelForProvider,
   type ActivityModel,
 } from "../../types/activity";
+import type { OpenRouterAccessDependencies } from "../openrouter-access";
 
 export type FormattingProviderFactory = (
   settingsService: SettingsService,
@@ -152,6 +154,7 @@ export async function hasDraftLanguageModel(
  * llama engine, the others call their provider. */
 export function formattingProviderFactory(
   localLlama: Pick<LocalLlamaEngine, "formatter">,
+  authService: OpenRouterAccessDependencies["authService"],
 ): FormattingProviderFactory {
   return async (settingsService, model) => {
     if (model.providerType !== PROVIDER_TYPES.localLlama) {
@@ -159,6 +162,7 @@ export function formattingProviderFactory(
         settingsService,
         model.providerType as RemoteFormattingProviderType,
         model.id,
+        authService,
       );
     }
     const localModel = localLlamaModelFor(model);
@@ -166,11 +170,15 @@ export function formattingProviderFactory(
   };
 }
 
+/** How long dictation waits for OpenRouter to clean up a transcript. */
+const cleanupTimeLimit = (text: string): number => 6_000 + text.length * 5;
+
 async function formatWithProvider(
   provider: FormattingProvider,
   text: string,
   context: DictationContext,
   isDraft: boolean,
+  timeLimitMs?: number,
 ): Promise<{ text: string; duration: number } | null> {
   const startedAt = performance.now();
 
@@ -180,8 +188,31 @@ async function formatWithProvider(
       vocabulary: context.vocabulary,
       accessibilityContext: context.accessibilityContext,
     });
-    const formattedText = await provider.format({ text, prompt });
+    const formattedText = await provider.format({
+      text,
+      prompt,
+      signal:
+        timeLimitMs === undefined
+          ? undefined
+          : AbortSignal.timeout(timeLimitMs),
+    });
     const duration = performance.now() - startedAt;
+
+    // A Draft is meant to be new text; a dictation must keep its words.
+    if (
+      !isDraft &&
+      !keepsSpokenWords(text, formattedText, context.vocabulary)
+    ) {
+      logger.transcription.warn(
+        "Formatting changed the wording, using unformatted text",
+        {
+          originalLength: text.length,
+          formattedLength: formattedText.length,
+          formattingDuration: duration,
+        },
+      );
+      return null;
+    }
 
     logger.transcription.info("Text formatted successfully", {
       originalLength: text.length,
@@ -277,6 +308,9 @@ export async function prepareTranscriptText(
             text,
             input.context,
             localDraft,
+            model.providerType === PROVIDER_TYPES.openRouter && !localDraft
+              ? cleanupTimeLimit(text)
+              : undefined,
           );
           if (result) {
             text = result.text;

@@ -183,6 +183,7 @@ jobs:
           POSTHOG_PROJECT_ID: ${{ secrets.POSTHOG_PROJECT_ID }}
           FEEDBACK_SURVEY_ID: ${{ secrets.FEEDBACK_SURVEY_ID }}
           GLEAP_API_KEY: ${{ secrets.GLEAP_API_KEY }}
+          MUMBLE_CLOUD_URL: ${{ vars.MUMBLE_CLOUD_URL }}
           AUTH_CLIENT_ID: ${{ secrets.AUTH_CLIENT_ID }}
           AUTHORIZATION_ENDPOINT: ${{ secrets.AUTHORIZATION_ENDPOINT }}
           AUTH_TOKEN_ENDPOINT: ${{ secrets.AUTH_TOKEN_ENDPOINT }}
@@ -206,6 +207,7 @@ jobs:
           POSTHOG_HOST: https://app.posthog.com
           POSTHOG_API_KEY: ""
           FEEDBACK_SURVEY_ID: ""
+          MUMBLE_CLOUD_URL: ""
           AUTH_CLIENT_ID: ""
           AUTHORIZATION_ENDPOINT: ""
           AUTH_TOKEN_ENDPOINT: ""
@@ -228,6 +230,7 @@ jobs:
           POSTHOG_PROJECT_ID: ${{ secrets.POSTHOG_PROJECT_ID }}
           FEEDBACK_SURVEY_ID: ${{ secrets.FEEDBACK_SURVEY_ID }}
           GLEAP_API_KEY: ${{ secrets.GLEAP_API_KEY }}
+          MUMBLE_CLOUD_URL: ${{ vars.MUMBLE_CLOUD_URL }}
           AUTH_CLIENT_ID: ${{ secrets.AUTH_CLIENT_ID }}
           AUTHORIZATION_ENDPOINT: ${{ secrets.AUTHORIZATION_ENDPOINT }}
           AUTH_TOKEN_ENDPOINT: ${{ secrets.AUTH_TOKEN_ENDPOINT }}
@@ -468,6 +471,7 @@ jobs:
           POSTHOG_HOST: https://app.posthog.com
           POSTHOG_API_KEY: ""
           FEEDBACK_SURVEY_ID: ""
+          MUMBLE_CLOUD_URL: ""
           AUTH_CLIENT_ID: ""
           AUTHORIZATION_ENDPOINT: ""
           AUTH_TOKEN_ENDPOINT: ""
