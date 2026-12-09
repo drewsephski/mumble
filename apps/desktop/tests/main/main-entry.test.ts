@@ -49,7 +49,7 @@ describe("main entry", () => {
     expect(dialog.showMessageBox).toHaveBeenCalledWith(
       expect.objectContaining({
         type: "error",
-        title: "Amical failed to start",
+        title: "Mumble failed to start",
         detail: expect.stringContaining("Stage: module_load"),
       }),
     );

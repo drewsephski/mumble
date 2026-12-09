@@ -453,7 +453,7 @@ export class TranscriptionService {
     const model = AVAILABLE_MODELS.find((m) => m.id === selectedModelId);
 
     // Use cloud provider for Amical Cloud models
-    if (model?.provider === "Amical Cloud") {
+    if (model?.provider === "Mumble Cloud") {
       return this.cloudEngine;
     }
 
@@ -551,7 +551,7 @@ export class TranscriptionService {
     const model = selectedModelId
       ? AVAILABLE_MODELS.find((m) => m.id === selectedModelId)
       : null;
-    const isCloudModel = model?.provider === "Amical Cloud";
+    const isCloudModel = model?.provider === "Mumble Cloud";
 
     // Only preload for local models
     if (!isCloudModel) {
@@ -630,7 +630,7 @@ export class TranscriptionService {
       const selectedModelId = await this.modelService.getSelectedModel();
       if (selectedModelId) {
         const model = AVAILABLE_MODELS.find((m) => m.id === selectedModelId);
-        if (model?.provider === "Amical Cloud") {
+        if (model?.provider === "Mumble Cloud") {
           return true;
         }
       }

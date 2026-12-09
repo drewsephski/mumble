@@ -18,11 +18,11 @@ if (arch !== "x64" && arch !== "arm64") {
   throw new Error("Usage: pnpm verify:windows-package <x64|arm64>");
 }
 
-const packageRoot = resolve(__dirname, "..", "out", `Amical-win32-${arch}`);
+const packageRoot = resolve(__dirname, "..", "out", `Mumble-win32-${arch}`);
 // VC runtime DLLs copied from System32 can be ARM64X binaries with an x64
 // machine header, so forge.config.ts enforces their presence instead.
 const requiredNames = new Set([
-  "amical.exe",
+  "mumble.exe",
   "node.exe",
   "windowshelper.exe",
   `win32-${arch}.node`,

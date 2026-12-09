@@ -250,7 +250,7 @@ jobs:
         id: windows_package_catalog
         shell: pwsh
         run: |
-          $packageRoot = Join-Path $env:GITHUB_WORKSPACE "apps\desktop\out\Amical-win32-${{ matrix.arch }}"
+          $packageRoot = Join-Path $env:GITHUB_WORKSPACE "apps\desktop\out\Mumble-win32-${{ matrix.arch }}"
           $catalogPath = Join-Path $packageRoot "artifact-signing-package-catalog.txt"
 
           $isPortableExecutable = {
@@ -360,7 +360,7 @@ jobs:
           file-digest: SHA256
           timestamp-rfc3161: http://timestamp.acs.microsoft.com
           timestamp-digest: SHA256
-          description: Amical
+          description: Mumble
           description-url: https://amical.ai
 
       - name: Sign packaged Windows app (ARM64)
@@ -371,7 +371,7 @@ jobs:
           AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
           AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
         run: |
-          $packageRoot = Join-Path $env:GITHUB_WORKSPACE "apps\desktop\out\Amical-win32-${{ matrix.arch }}"
+          $packageRoot = Join-Path $env:GITHUB_WORKSPACE "apps\desktop\out\Mumble-win32-${{ matrix.arch }}"
           $targets = @(
             Get-Content "${{ steps.windows_package_catalog.outputs.catalog_path }}" |
               Where-Object { $_ } |
@@ -382,7 +382,7 @@ jobs:
           $signtool = "${{ steps.windows_signing.outputs.signtool_path }}"
           $dlib = "${{ steps.windows_signing.outputs.dlib_path }}"
           $metadata = "${{ steps.windows_signing.outputs.metadata_path }}"
-          & $signtool sign /v /fd SHA256 /tr http://timestamp.acs.microsoft.com /td SHA256 /d Amical /du https://amical.ai /dlib $dlib /dmdf $metadata $targets
+          & $signtool sign /v /fd SHA256 /tr http://timestamp.acs.microsoft.com /td SHA256 /d Mumble /du https://amical.ai /dlib $dlib /dmdf $metadata $targets
           if ($LASTEXITCODE -ne 0) {
             throw "signtool failed with exit code $LASTEXITCODE"
           }
@@ -505,8 +505,8 @@ jobs:
             exit 1
           fi
           for dmg in "${dmgs[@]}"; do
-            mv "$dmg" "Amical-macos-${{ matrix.arch }}.dmg"
-            echo "Renamed $dmg → Amical-macos-${{ matrix.arch }}.dmg"
+            mv "$dmg" "Mumble-macos-${{ matrix.arch }}.dmg"
+            echo "Renamed $dmg → Mumble-macos-${{ matrix.arch }}.dmg"
           done
 
       - name: Rename artifacts (Windows)
@@ -526,8 +526,8 @@ jobs:
             exit 1
           fi
           for exe in "${exes[@]}"; do
-            mv "$exe" "Amical-windows-${{ matrix.arch }}.exe"
-            echo "Renamed $exe → Amical-windows-${{ matrix.arch }}.exe"
+            mv "$exe" "Mumble-windows-${{ matrix.arch }}.exe"
+            echo "Renamed $exe → Mumble-windows-${{ matrix.arch }}.exe"
           done
 
           nupkgs=(*.nupkg)
@@ -536,12 +536,12 @@ jobs:
             exit 1
           fi
           source_nupkg="${nupkgs[0]}"
-          if [[ "$source_nupkg" != Amical-*-full.nupkg ]]; then
+          if [[ "$source_nupkg" != Mumble-*-full.nupkg ]]; then
             echo "::error::Unexpected Squirrel package name: $source_nupkg"
             exit 1
           fi
 
-          named_nupkg="Amical-windows-${{ matrix.arch }}-${source_nupkg#Amical-}"
+          named_nupkg="Mumble-windows-${{ matrix.arch }}-${source_nupkg#Mumble-}"
           named_releases="RELEASES-windows-${{ matrix.arch }}"
           source_entries=$(awk -v package="$source_nupkg" '
             $2 == package { count++ }
@@ -569,7 +569,7 @@ jobs:
         with:
           name: macos-${{ matrix.arch }}
           path: |
-            apps/desktop/out/make/Amical-macos-${{ matrix.arch }}.dmg
+            apps/desktop/out/make/Mumble-macos-${{ matrix.arch }}.dmg
             apps/desktop/out/make/zip/darwin/${{ matrix.arch }}/*.zip
 
       - name: Upload artifacts (Windows)
@@ -578,7 +578,7 @@ jobs:
         with:
           name: windows-${{ matrix.arch }}
           path: |
-            apps/desktop/out/make/squirrel.windows/${{ matrix.arch }}/Amical-windows-${{ matrix.arch }}.exe
+            apps/desktop/out/make/squirrel.windows/${{ matrix.arch }}/Mumble-windows-${{ matrix.arch }}.exe
             apps/desktop/out/make/squirrel.windows/${{ matrix.arch }}/*.nupkg
             apps/desktop/out/make/squirrel.windows/${{ matrix.arch }}/RELEASES*
 
@@ -710,7 +710,7 @@ jobs:
 
           # --- Build release notes ---
           {
-            echo "## Amical Desktop v${VERSION}"
+            echo "## Mumble Desktop v${VERSION}"
             echo ""
 
             # Features
@@ -771,8 +771,8 @@ jobs:
             echo "### Installation"
             echo ""
             echo "**macOS**:"
-            echo "- **DMG**: Download and open the DMG file, then drag Amical to your Applications folder"
-            echo "- **ZIP**: Download and extract the ZIP file, then drag Amical to your Applications folder"
+            echo "- **DMG**: Download and open the DMG file, then drag Mumble to your Applications folder"
+            echo "- **ZIP**: Download and extract the ZIP file, then drag Mumble to your Applications folder"
             echo ""
             echo "**Windows**:"
             echo "- Download and run the .exe installer"
@@ -896,7 +896,7 @@ jobs:
           prerelease: ${{ steps.release_context.outputs.is_prerelease == 'true' }}
           tag_name: ${{ steps.release_context.outputs.current_tag }}
           target_commitish: ${{ steps.release_context.outputs.current_sha }}
-          name: Amical Desktop v${{ steps.package_version.outputs.version }}
+          name: Mumble Desktop v${{ steps.package_version.outputs.version }}
           body_path: release-notes.md
           files: |
             release-notes.json
@@ -909,7 +909,7 @@ jobs:
             artifacts/windows-x64/RELEASES
             artifacts/windows-x64/RELEASES-windows-x64
             artifacts/windows-arm64/*.exe
-            artifacts/windows-arm64/Amical-windows-arm64-*-full.nupkg
+            artifacts/windows-arm64/Mumble-windows-arm64-*-full.nupkg
             artifacts/windows-arm64/RELEASES-windows-arm64
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -970,7 +970,7 @@ jobs:
             artifacts/windows-x64/RELEASES
             artifacts/windows-x64/RELEASES-windows-x64
             artifacts/windows-arm64/*.exe
-            artifacts/windows-arm64/Amical-windows-arm64-*-full.nupkg
+            artifacts/windows-arm64/Mumble-windows-arm64-*-full.nupkg
             artifacts/windows-arm64/RELEASES-windows-arm64
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

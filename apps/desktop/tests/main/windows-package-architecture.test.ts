@@ -22,7 +22,7 @@ function createPackage(arch: "x64" | "arm64") {
   const root = mkdtempSync(join(tmpdir(), "amical-windows-package-"));
   temporaryDirectories.push(root);
   const script = join(root, "scripts", "verify.ts");
-  const packagePath = join(root, "out", `Amical-win32-${arch}`);
+  const packagePath = join(root, "out", `Mumble-win32-${arch}`);
   mkdirSync(join(root, "scripts"));
   mkdirSync(packagePath, { recursive: true });
   copyFileSync(
@@ -36,7 +36,7 @@ function createPackage(arch: "x64" | "arm64") {
   pe.write("PE\u0000\u0000", 64);
   pe.writeUInt16LE(arch === "x64" ? 0x8664 : 0xaa64, 68);
   for (const name of [
-    "Amical.exe",
+    "Mumble.exe",
     "node.exe",
     "WindowsHelper.exe",
     "whisper.node",

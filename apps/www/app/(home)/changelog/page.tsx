@@ -3,7 +3,7 @@ import { SubscriptionForm } from "@/components/ui/subscription-form";
 
 export const metadata = {
   title: "Changelog",
-  description: "Get the latest product updates and changes to Amical.",
+  description: "Get the latest product updates and changes to Mumble.",
 };
 
 export default function ChangelogPage() {

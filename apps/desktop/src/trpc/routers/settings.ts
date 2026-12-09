@@ -819,7 +819,7 @@ export const settingsRouter = createRouter({
 
     const focusedWindow = BrowserWindow.getFocusedWindow();
     const saveOptions = {
-      defaultPath: `amical-logs-${new Date().toISOString().split("T")[0]}.log`,
+      defaultPath: `mumble-logs-${new Date().toISOString().split("T")[0]}.log`,
       filters: [{ name: "Log Files", extensions: ["log", "txt"] }],
     };
     const { filePath } = focusedWindow

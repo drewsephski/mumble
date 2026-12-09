@@ -35,14 +35,14 @@ export function packagedExecutablePath(): string {
   const dir = path.join(
     desktopRoot,
     "out",
-    `Amical-${process.platform}-${process.arch}`,
+    `Mumble-${process.platform}-${process.arch}`,
   );
   const executable =
     process.platform === "darwin"
-      ? path.join(dir, "Amical.app", "Contents", "MacOS", "Amical")
+      ? path.join(dir, "Mumble.app", "Contents", "MacOS", "Mumble")
       : process.platform === "win32"
-        ? path.join(dir, "Amical.exe")
-        : path.join(dir, "Amical");
+        ? path.join(dir, "Mumble.exe")
+        : path.join(dir, "Mumble");
   if (!existsSync(executable)) {
     throw new Error(
       `No packaged app at ${executable}. Build one with ` +

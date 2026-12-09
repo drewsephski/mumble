@@ -4,6 +4,7 @@ import { app } from "electron";
 import * as path from "path";
 import * as fs from "fs";
 import * as schema from "./schema";
+import { importLegacyProfile, LEGACY_APP_NAME } from "./legacy-profile";
 
 // Get the user data directory for storing the database. The e2e harness
 // (see e2e/) points userData at a throwaway profile; honor that in the
@@ -12,6 +13,15 @@ export const dbPath =
   app.isPackaged || process.env.AMICAL_E2E_USER_DATA_DIR
     ? path.join(app.getPath("userData"), "amical.db")
     : path.join(process.cwd(), "amical.db");
+
+// Must run before the database below is opened, which creates the file.
+const importedLegacyProfile =
+  app.isPackaged && !process.env.AMICAL_E2E_USER_DATA_DIR
+    ? importLegacyProfile(
+        path.join(app.getPath("appData"), LEGACY_APP_NAME),
+        app.getPath("userData"),
+      )
+    : false;
 
 export const db = drizzle(dbPath, {
   schema: {
@@ -28,6 +38,10 @@ import { logger } from "../main/logger";
 export async function initializeDatabase() {
   if (isInitialized) {
     return;
+  }
+
+  if (importedLegacyProfile) {
+    logger.db.info(`Copied the ${LEGACY_APP_NAME} profile on first launch`);
   }
 
   try {

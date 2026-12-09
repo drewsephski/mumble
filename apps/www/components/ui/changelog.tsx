@@ -18,7 +18,7 @@ export interface ChangelogProps {
 
 const Changelog = ({
   title = "Changelog",
-  description = "Get the latest product updates and changes to Amical.",
+  description = "Get the latest product updates and changes to Mumble.",
   entries = defaultChangelogData,
 }: ChangelogProps) => {
   return (
@@ -90,14 +90,14 @@ export const defaultChangelogData: ChangelogEntry[] = [
   {
     version: "Version 0.1.0",
     date: "28 April 2025",
-    title: "Amical 0.1 coming soon!",
+    title: "Mumble 0.1 coming soon!",
     description:
-      "First version of Amical is coming soon by end of May 2025! What to expect:",
+      "First version of Mumble is coming soon by end of May 2025! What to expect:",
     items: [
       "Mac",
       "Speech-to-Text",
       "Context-aware"
     ],
-    image: "https://placehold.co/1200x600/6b46c1/ffffff?text=Announcing+Amical+0.1",
+    image: "https://placehold.co/1200x600/6b46c1/ffffff?text=Announcing+Mumble+0.1",
   }
 ];

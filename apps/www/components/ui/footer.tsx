@@ -42,9 +42,9 @@ export function Footer() {
                 src="/amical-icon.svg"
                 width={32}
                 height={32}
-                alt="Amical Logo"
+                alt="Mumble Logo"
               />
-              <span className="font-medium">Amical</span>
+              <span className="font-medium">Mumble</span>
             </Link>
             <p className="mt-2 text-sm text-muted-foreground">
               Open source Speech-to-Text App

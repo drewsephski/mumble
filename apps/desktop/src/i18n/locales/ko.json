@@ -1,12 +1,12 @@
 {
   "app": {
-    "loading": "Amical을 불러오는 중..."
+    "loading": "Mumble을 불러오는 중..."
   },
   "errors": {
     "generic": "문제가 발생했습니다. 다시 시도해 주세요.",
     "renderer": {
       "title": "문제가 발생했습니다",
-      "description": "Amical에서 예기치 않은 오류가 발생했습니다.",
+      "description": "Mumble에서 예기치 않은 오류가 발생했습니다.",
       "tryAgain": "다시 시도",
       "reload": "창 새로고침",
       "supportNote": "문제가 계속되면 지원팀에 문의하세요."
@@ -27,8 +27,8 @@
     "version": "버전 {{version}}"
   },
   "tray": {
-    "tooltip": "Amical",
-    "openConsole": "Amical 열기",
+    "tooltip": "Mumble",
+    "openConsole": "Mumble 열기",
     "copyLastTranscript": "마지막 받아쓰기 내용 복사",
     "hideWidgetForHour": "위젯 1시간 숨기기",
     "showWidget": "위젯 표시",
@@ -38,8 +38,8 @@
   "updater": {
     "updateAvailable": "업데이트 가능",
     "requiredUpdate": "필수 업데이트",
-    "appBlocked": "이 버전의 Amical은 더 이상 지원되지 않습니다. 계속 사용하려면 지금 업데이트해 주세요.",
-    "finishingRecording": "현재 녹음을 마쳐 주세요. Amical이 업데이트 전에 녹음을 저장합니다.",
+    "appBlocked": "이 버전의 Mumble은 더 이상 지원되지 않습니다. 계속 사용하려면 지금 업데이트해 주세요.",
+    "finishingRecording": "현재 녹음을 마쳐 주세요. Mumble이 업데이트 전에 녹음을 저장합니다.",
     "requiredUpdateFailed": "업데이트를 완료하지 못했습니다. 다시 시도해 주세요.",
     "checking": "확인 중…",
     "downloading": "다운로드 중…",
@@ -48,7 +48,7 @@
     "updateNow": "지금 업데이트",
     "manualDownload": "수동 다운로드",
     "manualDownloadFailed": "다운로드 페이지를 열지 못했습니다. 다시 시도해 주세요.",
-    "quit": "Amical 종료",
+    "quit": "Mumble 종료",
     "versionAvailable": "사용 가능한 버전: {{version}}",
     "versionRequired": "필요한 버전: {{version}}",
     "restartAndUpdate": "재시작 후 업데이트",
@@ -74,7 +74,7 @@
       "resetFailed": "초기 설정을 다시 시작하지 못했습니다"
     },
     "welcome": {
-      "title": "Amical을 어떻게 사용하실 건가요?",
+      "title": "Mumble을 어떻게 사용하실 건가요?",
       "subtitle": "해당하는 항목을 모두 선택하세요.",
       "toast": {
         "selectAtLeastOne": "계속하려면 하나 이상 선택하세요"
@@ -104,17 +104,17 @@
       },
       "microphone": {
         "title": "마이크",
-        "description": "말하는 내용을 Amical이 들을 수 있도록 합니다",
-        "windowsBlocked": "Windows에서 Amical의 마이크 사용을 차단하고 있습니다. 설정을 열고 Amical이 마이크에 액세스하도록 허용하세요. Amical이 여러 개 표시되면 모두 켜세요."
+        "description": "말하는 내용을 Mumble이 들을 수 있도록 합니다",
+        "windowsBlocked": "Windows에서 Mumble의 마이크 사용을 차단하고 있습니다. 설정을 열고 Mumble이 마이크에 액세스하도록 허용하세요. Mumble이 여러 개 표시되면 모두 켜세요."
       },
       "accessibility": {
         "title": "손쉬운 사용",
-        "description": "Amical이 어떤 앱에든 텍스트를 붙여넣을 수 있도록 합니다"
+        "description": "Mumble이 어떤 앱에든 텍스트를 붙여넣을 수 있도록 합니다"
       }
     },
     "discovery": {
       "title": "저희를 어떻게 알게 되셨나요?",
-      "subtitle": "Amical이 더 많은 분들께 다가가는 데 도움이 됩니다.",
+      "subtitle": "Mumble이 더 많은 분들께 다가가는 데 도움이 됩니다.",
       "sources": {
         "searchEngine": "검색 엔진 (Google, Bing 등)",
         "reddit": "Reddit",
@@ -141,7 +141,7 @@
       "cards": {
         "cloud": {
           "name": "클라우드",
-          "tag": "Amical의 모든 기능을 한 번에",
+          "tag": "Mumble의 모든 기능을 한 번에",
           "bullets": [
             "가장 정확한 음성 인식",
             "AI가 문장을 자동으로 정리",
@@ -163,12 +163,12 @@
           "caveatLead": "AI 문장 정리 기능은 별도 설정이 필요합니다"
         }
       },
-      "title": "Amical 실행 방식 선택",
+      "title": "Mumble 실행 방식 선택",
       "subtitle": "대부분은 클라우드로 시작합니다. 설정에서 언제든 전환할 수 있습니다."
     },
     "signIn": {
-      "title": "Amical에 로그인",
-      "subtitle": "Amical Cloud를 사용하려면 계정이 필요합니다.",
+      "title": "Mumble에 로그인",
+      "subtitle": "Mumble Cloud를 사용하려면 계정이 필요합니다.",
       "button": "로그인",
       "fine": "브라우저에서 로그인 · 무료 요금제 제공 · 카드 등록 불필요",
       "waiting": "브라우저에서 로그인이 완료되기를 기다리는 중…",
@@ -183,14 +183,14 @@
       }
     },
     "telemetry": {
-      "title": "Amical 개선에 참여해 주세요",
-      "subtitle": "사용 데이터와 오류 보고서는 문제를 찾고 Amical을 개선하는 데 도움이 됩니다.",
+      "title": "Mumble 개선에 참여해 주세요",
+      "subtitle": "사용 데이터와 오류 보고서는 문제를 찾고 Mumble을 개선하는 데 도움이 됩니다.",
       "share": "익명 사용 데이터 공유",
       "decline": "공유 안 함"
     },
     "download": {
       "title": "모델 준비 중",
-      "subtitle": "Amical이 음성 모델을 다운로드하고 있습니다. 한 번만 진행되며, 이후 받아쓰기는 완전히 오프라인으로 실행됩니다.",
+      "subtitle": "Mumble이 음성 모델을 다운로드하고 있습니다. 한 번만 진행되며, 이후 받아쓰기는 완전히 오프라인으로 실행됩니다.",
       "modelTag": "빠르고 정확하며 기기에서 실행됨",
       "ready": "모델 준비 완료",
       "alreadyInstalled": "이미 설치됨",
@@ -224,7 +224,7 @@
       "email": {
         "title": "첫 메시지 받아쓰기",
         "subtitle": "단축키를 누른 채 자연스럽게 말하고, 끝나면 손을 떼세요.",
-        "tip": "동료에게 말하듯 이야기하세요. 문장 부호는 Amical이 처리합니다.",
+        "tip": "동료에게 말하듯 이야기하세요. 문장 부호는 Mumble이 처리합니다.",
         "cta": "{{keys}} 키를 누른 채 말해 보세요",
         "mockHeader": "이메일",
         "to": "받는 사람: John Doe",
@@ -233,7 +233,7 @@
       },
       "notes": {
         "title": "속삭이듯 말해보기",
-        "subtitle": "단축키를 누른 채 속삭여 보세요. Amical이 모든 단어를 정확히 인식합니다.",
+        "subtitle": "단축키를 누른 채 속삭여 보세요. Mumble이 모든 단어를 정확히 인식합니다.",
         "tip": "개방형 사무실이나 늦은 밤처럼 조용히 말해야 할 때 유용합니다.",
         "cta": "{{keys}} 키를 누른 채 속삭여 보세요",
         "mockHeader": "메모",
@@ -243,7 +243,7 @@
       "simple": {
         "title": "첫 받아쓰기 해보기",
         "subtitle": "단축키를 누른 채 자연스럽게 말하고, 끝나면 손을 떼세요.",
-        "tip": "나중에 설정에서 AI 모델을 연결하거나 Amical Cloud로 전환하면 AI 문장 정리를 사용할 수 있습니다.",
+        "tip": "나중에 설정에서 AI 모델을 연결하거나 Mumble Cloud로 전환하면 AI 문장 정리를 사용할 수 있습니다.",
         "cta": "{{keys}} 키를 누른 채 말해 보세요",
         "mockHeader": "메모",
         "ghost": "집에 가는 길에 물, 우유, 빵, 토스트를 사자."
@@ -257,7 +257,7 @@
         "contrast1Rest": "말한 내용을 그대로 입력합니다.",
         "contrast2Lead": "초안은",
         "contrast2Rest": "의도한 내용을 글로 작성합니다.",
-        "howTo": "전달하고 싶은 내용을 Amical에 말하면, 상황에 맞는 어조와 내용으로 메시지를 작성해 줍니다.",
+        "howTo": "전달하고 싶은 내용을 Mumble에 말하면, 상황에 맞는 어조와 내용으로 메시지를 작성해 줍니다.",
         "demoPlaceholder": "이렇게 말해보세요…",
         "demoInstruction": "John에게 제안서 검토 상황을 정중하게 물어보는 메시지를 작성해 줘",
         "demoDraft": "안녕하세요, John님.\n\n지난주에 보내드린 제안서와 관련해 다시 연락드립니다. 혹시 검토해 보실 시간이 있으셨을까요?\n\n감사합니다.\nAlex 드림",
@@ -272,7 +272,7 @@
       "compose": {
         "title": "첫 이메일 초안 작성하기",
         "subtitle": "초안 단축키를 누른 채 원하는 내용을 말하고 손을 떼세요.",
-        "tip": "이렇게 말해보세요: “Sarah에게 일정이 일주일 늦춰졌고 수정된 계획은 금요일에 나온다고 알려 줘.” Amical이 이메일을 작성하면 확인하기만 하면 됩니다.",
+        "tip": "이렇게 말해보세요: “Sarah에게 일정이 일주일 늦춰졌고 수정된 계획은 금요일에 나온다고 알려 줘.” Mumble이 이메일을 작성하면 확인하기만 하면 됩니다.",
         "cta": "{{keys}} 키를 누른 채 원하는 내용을 말해 보세요",
         "mockHeader": "이메일",
         "to": "받는 사람: Sarah Chen",
@@ -294,12 +294,12 @@
     "completion": {
       "title": "모든 준비가 끝났습니다",
       "subtitle": "어떤 앱에서든 단축키를 누른 채 말하면 됩니다. 설정은 나중에 언제든 변경할 수 있습니다.",
-      "start": "Amical 시작하기",
+      "start": "Mumble 시작하기",
       "summary": {
         "speechModel": "음성 모델",
         "shortcut": "받아쓰기 단축키",
         "microphone": "마이크",
-        "cloudModel": "Amical Cloud",
+        "cloudModel": "Mumble Cloud",
         "localModel": "{{model}}",
         "shortcutValue": "{{key}} 키 누르고 있기"
       }
@@ -339,7 +339,7 @@
         "noAudio": "\"{{microphone}}\"에서 오디오가 감지되지 않았습니다",
         "emptyTranscript": "\"{{microphone}}\"에서 음성이 감지되지 않았습니다",
         "transcriptionFailed": "음성 인식 중 오류가 발생했습니다",
-        "recordingDurationWarning": "Amical은 최대 {{maxMinutes}}분까지 연속 받아쓰기를 지원합니다. 필요하면 새 받아쓰기를 시작하세요.",
+        "recordingDurationWarning": "Mumble은 최대 {{maxMinutes}}분까지 연속 받아쓰기를 지원합니다. 필요하면 새 받아쓰기를 시작하세요.",
         "recordingAutoStopped": "최대 받아쓰기 시간에 도달했습니다. 필요하면 새 받아쓰기를 시작하세요."
       },
       "action": {
@@ -367,7 +367,7 @@
         },
         "recordingDurationWarning": {
           "title": "{{minutes}}분 후 받아쓰기가 자동으로 중지됩니다",
-          "description": "Amical은 최대 {{maxMinutes}}분까지 연속 받아쓰기를 지원합니다. 필요하면 새 받아쓰기를 시작하세요."
+          "description": "Mumble은 최대 {{maxMinutes}}분까지 연속 받아쓰기를 지원합니다. 필요하면 새 받아쓰기를 시작하세요."
         },
         "recordingAutoStopped": {
           "title": "받아쓰기가 자동으로 중지되었습니다",
@@ -436,11 +436,11 @@
         },
         "localTranscriptionUnsupported": {
           "title": "기기 내 음성 인식을 사용할 수 없음",
-          "description": "기기에서 실행하는 모델은 macOS 15 이상이 필요합니다. Amical Cloud로 전환하세요."
+          "description": "기기에서 실행하는 모델은 macOS 15 이상이 필요합니다. Mumble Cloud로 전환하세요."
         },
         "draftRequiresLanguageModel": {
           "title": "초안 기능에는 언어 모델이 필요합니다",
-          "description": "초안을 사용하려면 Amical Cloud로 전환하거나 받아쓰기 설정에서 문장 정리 모델을 선택하세요."
+          "description": "초안을 사용하려면 Mumble Cloud로 전환하거나 받아쓰기 설정에서 문장 정리 모델을 선택하세요."
         }
       }
     }
@@ -493,15 +493,15 @@
       },
       "about": {
         "title": "정보",
-        "description": "Amical 및 버전 정보"
+        "description": "Mumble 및 버전 정보"
       }
     },
     "sidebar": {
       "docs": "문서",
       "community": "커뮤니티",
       "discordAlt": "Discord",
-      "logoAlt": "Amical 로고",
-      "brand": "Amical",
+      "logoAlt": "Mumble 로고",
+      "brand": "Mumble",
       "backToApp": "앱으로 돌아가기",
       "account": "계정",
       "signOut": "로그아웃",
@@ -525,19 +525,19 @@
       },
       "logoutDialog": {
         "loggingOutTitle": "로그아웃 중…",
-        "loggingOutDescription": "Amical이 곧 재시작됩니다.",
+        "loggingOutDescription": "Mumble이 곧 재시작됩니다.",
         "unsyncedTitle": "동기화되지 않은 변경 사항이 있습니다",
         "unsyncedDescription": "동기화하지 않고 로그아웃하면 이 변경 사항이 영구적으로 삭제됩니다. 다시 로그인해도 복원되지 않습니다.",
         "syncingTitle": "저장되지 않은 변경 사항을 동기화하는 중…",
-        "syncingDescription": "최대 15초가 걸릴 수 있습니다. 동기화가 끝나면 로그아웃되고 Amical이 재시작됩니다.",
+        "syncingDescription": "최대 15초가 걸릴 수 있습니다. 동기화가 끝나면 로그아웃되고 Mumble이 재시작됩니다.",
         "cancel": "취소",
         "discardAndLogOut": "변경 사항 삭제 후 로그아웃"
       },
       "mobileApp": {
         "label": "모바일 앱 받기",
-        "title": "휴대폰에서 Amical 사용하기",
-        "description": "휴대폰 카메라로 스캔하여 iPhone 또는 Android용 Amical을 다운로드하세요.",
-        "qrAlt": "Amical 모바일 앱 다운로드용 QR 코드"
+        "title": "휴대폰에서 Mumble 사용하기",
+        "description": "휴대폰 카메라로 스캔하여 iPhone 또는 Android용 Mumble을 다운로드하세요.",
+        "qrAlt": "Mumble 모바일 앱 다운로드용 QR 코드"
       },
       "referral": {
         "label": "추천하고 혜택 받기",
@@ -557,8 +557,8 @@
         "openFailed": "브라우저에서 열 수 없습니다"
       },
       "starNudge": {
-        "title": "Amical로 {{words}}단어를 받아썼습니다",
-        "body": "Amical은 오픈 소스입니다. GitHub를 사용하신다면 스타를 눌러 주세요. 다른 사람들이 Amical을 찾는 데 도움이 됩니다.",
+        "title": "Mumble로 {{words}}단어를 받아썼습니다",
+        "body": "Mumble은 오픈 소스입니다. GitHub를 사용하신다면 스타를 눌러 주세요. 다른 사람들이 Mumble을 찾는 데 도움이 됩니다.",
         "cta": "GitHub에서 스타 누르기"
       }
     },
@@ -604,7 +604,7 @@
       },
       "language": {
         "label": "표시 언어",
-        "description": "Amical 화면에 표시할 언어입니다. 받아쓰기 언어는 바뀌지 않습니다.",
+        "description": "Mumble 화면에 표시할 언어입니다. 받아쓰기 언어는 바뀌지 않습니다.",
         "options": {
           "system": "시스템 설정 따름",
           "en": "English",
@@ -616,7 +616,7 @@
         },
         "restartDialog": {
           "title": "재시작 필요",
-          "description": "언어 변경 사항을 적용하려면 Amical을 재시작하세요. 다음 시작 시 적용할 수도 있습니다.",
+          "description": "언어 변경 사항을 적용하려면 Mumble을 재시작하세요. 다음 시작 시 적용할 수도 있습니다.",
           "restartNow": "지금 재시작",
           "later": "다음 시작 시 적용"
         },
@@ -641,7 +641,7 @@
         "label": "말로 정정하기",
         "description": "말하는 도중 내용을 고쳐 말하면, 그 정정 내용을 반영해 최종 텍스트를 작성합니다.",
         "cloudOnly": "클라우드 전용",
-        "cloudTooltip": "Amical Cloud 받아쓰기에만 적용됩니다. 기기 내 받아쓰기에는 영향을 주지 않습니다.",
+        "cloudTooltip": "Mumble Cloud 받아쓰기에만 적용됩니다. 기기 내 받아쓰기에는 영향을 주지 않습니다.",
         "ariaLabel": "말로 정정하기 켜기/끄기"
       }
     },
@@ -683,7 +683,7 @@
       },
       "telemetry": {
         "label": "익명 사용 데이터",
-        "description": "익명 사용 데이터를 공유하여 Amical을 개선하는 데 도움을 주세요.",
+        "description": "익명 사용 데이터를 공유하여 Mumble을 개선하는 데 도움을 주세요.",
         "learnMore": "자세히 알아보기"
       },
       "dataLocation": {
@@ -756,7 +756,7 @@
           "description": "릴리스 노트 및 업데이트 보기"
         },
         "github": {
-          "title": "GitHub에서 Amical에 스타 누르기",
+          "title": "GitHub에서 Mumble에 스타 누르기",
           "description": "소스 코드 확인 및 문제 보고",
           "alt": "GitHub"
         },
@@ -875,7 +875,7 @@
         "reorderHint": "마이크를 드래그해 사용 우선순위를 정하세요.",
         "dialog": {
           "title": "마이크 설정",
-          "description": "Amical은 연결된 마이크 중 가장 우선순위가 높은 것으로 녹음합니다."
+          "description": "Mumble은 연결된 마이크 중 가장 우선순위가 높은 것으로 녹음합니다."
         },
         "toast": {
           "changed": "사용할 마이크를 변경했습니다: {{deviceName}}",
@@ -887,11 +887,11 @@
         "label": "문장 정리",
         "badge": "알파",
         "description": "받아쓴 내용에 문장 부호를 넣고 문장 구조를 정리합니다.",
-        "cloudOptionLabel": "Amical Cloud",
-        "disabledTooltip": "문장 정리 기능을 사용하려면 언어 모델을 동기화하거나 Amical Cloud 음성 인식을 선택하세요.",
+        "cloudOptionLabel": "Mumble Cloud",
+        "disabledTooltip": "문장 정리 기능을 사용하려면 언어 모델을 동기화하거나 Mumble Cloud 음성 인식을 선택하세요.",
         "disabledReason": {
-          "cloudAndSignIn": "Amical Cloud 음성 인식 및 로그인이 필요합니다",
-          "cloud": "Amical Cloud 음성 인식이 필요합니다",
+          "cloudAndSignIn": "Mumble Cloud 음성 인식 및 로그인이 필요합니다",
+          "cloud": "Mumble Cloud 음성 인식이 필요합니다",
           "signIn": "로그인이 필요합니다",
           "notDownloaded": "다운로드되지 않았습니다. AI 모델 › 언어에서 다운로드하세요."
         },
@@ -900,12 +900,12 @@
         "modelDescription": "받아쓴 문장을 정리할 모델을 선택하세요.",
         "modelPlaceholder": "모델 선택...",
         "localGroup": "이 컴퓨터",
-        "requiresCloudSpeech": "Amical Cloud 음성 인식이 필요합니다.",
+        "requiresCloudSpeech": "Mumble Cloud 음성 인식이 필요합니다.",
         "switchSpeechModel": "음성 모델 전환",
-        "signInCloud": "Amical Cloud의 문장 정리 기능을 사용하려면 로그인하세요.",
+        "signInCloud": "Mumble Cloud의 문장 정리 기능을 사용하려면 로그인하세요.",
         "signIn": "로그인",
-        "cloudReadyFallback": "Amical Cloud의 문장 정리 기능을 사용 중입니다. 음성 모델을 변경하면 문장 정리에 다음 모델을 사용합니다: {{model}}",
-        "cloudReadyNoFallback": "Amical Cloud의 문장 정리 기능을 사용 중입니다. 음성 모델을 변경하면 다른 문장 정리 모델을 선택하세요.",
+        "cloudReadyFallback": "Mumble Cloud의 문장 정리 기능을 사용 중입니다. 음성 모델을 변경하면 문장 정리에 다음 모델을 사용합니다: {{model}}",
+        "cloudReadyNoFallback": "Mumble Cloud의 문장 정리 기능을 사용 중입니다. 음성 모델을 변경하면 다른 문장 정리 모델을 선택하세요.",
         "noLanguageModels": "사용 가능한 언어 모델이 없어 문장 정리 기능을 사용할 수 없습니다.",
         "noFormattingModel": "문장 정리 모델을 선택해야 문장 정리 기능을 사용할 수 있습니다.",
         "syncLanguageModels": "언어 모델 동기화",
@@ -951,7 +951,7 @@
       "allowInjectedKeys": {
         "label": "소프트웨어 키 입력 허용",
         "description": "소프트웨어가 생성한 키 입력으로도 단축키를 사용할 수 있습니다.",
-        "callout": "기본적으로 Amical은 키보드에서 직접 누른 키에만 반응합니다. 원격 데스크톱, KVM 스위치, 키 재지정 도구 등이 생성한 키 입력으로 단축키가 의도치 않게 실행되는 것을 막기 위해서입니다. 이런 도구를 사용할 때 단축키가 작동하지 않는다면 이 옵션을 켜세요.",
+        "callout": "기본적으로 Mumble은 키보드에서 직접 누른 키에만 반응합니다. 원격 데스크톱, KVM 스위치, 키 재지정 도구 등이 생성한 키 입력으로 단축키가 의도치 않게 실행되는 것을 막기 위해서입니다. 이런 도구를 사용할 때 단축키가 작동하지 않는다면 이 옵션을 켜세요.",
         "learnMore": "자세히 알아보기"
       },
       "validation": {
@@ -1272,7 +1272,7 @@
         },
         "loginDialog": {
           "title": "로그인 필요",
-          "description": "Amical Cloud 음성 인식을 사용하려면 Amical 계정으로 로그인해야 합니다. 클라우드에서 음성을 안전하고 정확하게 텍스트로 변환할 수 있습니다.",
+          "description": "Mumble Cloud 음성 인식을 사용하려면 Mumble 계정으로 로그인해야 합니다. 클라우드에서 음성을 안전하고 정확하게 텍스트로 변환할 수 있습니다.",
           "browserNotice": "\"로그인\"을 클릭하면 브라우저로 이동하여 로그인 과정을 완료하게 됩니다.",
           "cloudBenefit": "빠르고 정확한 클라우드 음성 인식",
           "cancel": "취소",
@@ -1283,7 +1283,7 @@
           "downloadStartFailed": "다운로드를 시작하지 못했습니다",
           "downloadCancelFailed": "다운로드 취소에 실패했습니다",
           "deleteFailed": "모델 삭제에 실패했습니다",
-          "cloudSelected": "Amical Cloud를 선택했습니다. 클라우드 문장 정리 기능이 켜졌습니다.",
+          "cloudSelected": "Mumble Cloud를 선택했습니다. 클라우드 문장 정리 기능이 켜졌습니다.",
           "selectFailed": "모델 선택에 실패했습니다",
           "loginInBrowser": "브라우저에서 로그인을 완료해 주세요",
           "loginStartFailed": "로그인 시작에 실패했습니다",
@@ -1292,7 +1292,7 @@
         },
         "loadAtStartup": {
           "label": "시작 시 음성 모델 불러오기",
-          "description": "Amical을 시작할 때 로컬 음성 모델을 불러와 음성 인식을 더 빠르게 시작합니다."
+          "description": "Mumble을 시작할 때 로컬 음성 모델을 불러와 음성 인식을 더 빠르게 시작합니다."
         }
       },
       "language": {

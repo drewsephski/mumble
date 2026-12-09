@@ -655,8 +655,8 @@ const config: ForgeConfig = {
       unpack:
         "{*.node,*.dylib,*.so,*.dll,*.metal,**/node_modules/@amical/whisper-wrapper/**,**/whisper.cpp/**,**/.vite/build/whisper-worker-fork.js,**/node_modules/@amical/llama-wrapper/**,**/.vite/build/llama-worker-fork.js,**/node_modules/jest-worker/**,**/onnxruntime-node/bin/**}",
     },
-    name: "Amical",
-    executableName: "Amical",
+    name: "Mumble",
+    executableName: "Mumble",
     icon: "./assets/logo", // Path to your icon file
     appBundleId: "ai.amical.desktop", // Proper bundle ID
     extraResource: [
@@ -677,7 +677,7 @@ const config: ForgeConfig = {
     },
     protocols: [
       {
-        name: "Amical",
+        name: "Mumble",
         schemes: ["amical"],
       },
     ],
@@ -819,10 +819,12 @@ const config: ForgeConfig = {
   rebuildConfig: { ignoreModules: ["better-sqlite3"] },
   makers: [
     new MakerSquirrel({
-      name: "Amical",
+      name: "Mumble",
+      // Publisher and Start menu folder; defaults to the package.json author.
+      authors: "Mumble",
       setupIcon: "./assets/logo.ico",
-      // Squirrel generates the app-launcher stub (Amical_ExecutionStub.exe →
-      // installed root Amical.exe) and Squirrel.exe (→ installed Update.exe)
+      // Squirrel generates the app-launcher stub (Mumble_ExecutionStub.exe →
+      // installed root Mumble.exe) and Squirrel.exe (→ installed Update.exe)
       // during `make`, after the packaged-app signing pass — so they can only
       // be signed inside releasify. CI sets these env vars (release.yml);
       // local and PR builds skip Squirrel signing entirely.
@@ -843,14 +845,14 @@ const config: ForgeConfig = {
     }),
     new MakerZIP(
       {
-        // macOS ZIP files will be named like: Amical-darwin-arm64-1.0.0.zip
+        // macOS ZIP files will be named like: Mumble-darwin-arm64-1.0.0.zip
         // The default naming includes platform and arch, which is good for auto-updates
       },
       ["darwin"],
     ), // Required for macOS auto-updates
     new MakerDMG(
       {
-        // macOS DMG files will be named like: Amical-0.0.1-arm64.dmg
+        // macOS DMG files will be named like: Mumble-0.0.1-arm64.dmg
         icon: "./assets/logo.icns",
         background: "./assets/dmg_bg.tiff",
       },

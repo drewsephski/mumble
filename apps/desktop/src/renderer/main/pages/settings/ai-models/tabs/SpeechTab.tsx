@@ -110,7 +110,7 @@ export default function SpeechTab() {
   const handleSelectModel = async (modelId: string) => {
     // Check if this is a cloud model
     const model = availableModels.find((m) => m.id === modelId);
-    const isCloudModel = model?.provider === "Amical Cloud";
+    const isCloudModel = model?.provider === "Mumble Cloud";
 
     // If cloud model and not authenticated, show login dialog
     if (isCloudModel && !isAuthenticated) {
@@ -198,7 +198,7 @@ export default function SpeechTab() {
                         const isDownloaded = !!downloadedModels[model.id];
                         const progress =
                           modelActions.downloadProgress[model.id];
-                        const isCloudModel = model.provider === "Amical Cloud";
+                        const isCloudModel = model.provider === "Mumble Cloud";
 
                         // Cloud models can be selected if authenticated, local models need to be
                         // downloaded — and local requires macOS 15+.

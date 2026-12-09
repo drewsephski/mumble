@@ -27,6 +27,8 @@ import {
 import { addRelease, step, up } from "../runtime/layer-helpers";
 
 const UPDATE_SERVER = "https://update.amical.ai";
+// The app the packages on UPDATE_SERVER install. Change both together.
+const UPDATE_PACKAGE_NAME = "Amical";
 const CHECK_INTERVAL_MS = 60 * 60 * 1000; // 60 minutes
 const CHECK_INTERVAL_AFTER_DOWNLOAD_MS = 9 * 60 * 60 * 1000; // 9 hours
 const IDLE_INSTALL_CHECK_INTERVAL_MS = 5 * 60 * 1000; // 5 minutes
@@ -63,6 +65,11 @@ function getErrorMessage(error: unknown): string {
     return error.message;
   }
   return String(error);
+}
+
+// An update from another app's feed would replace this app with that one.
+function isUpdateFeedForThisApp(): boolean {
+  return app.getName() === UPDATE_PACKAGE_NAME;
 }
 
 export function classifyUpdaterError(
@@ -206,6 +213,11 @@ export class AutoUpdaterService extends EventEmitter {
 
     if (process.env.AMICAL_E2E === "1") {
       logger.updater.info("Skipping auto-updater: e2e test run");
+      return;
+    }
+
+    if (!isUpdateFeedForThisApp()) {
+      logger.updater.info("Skipping auto-updater: no update feed for this app");
       return;
     }
 
@@ -649,6 +661,13 @@ export class AutoUpdaterService extends EventEmitter {
   async checkForUpdates(userInitiated = false): Promise<void> {
     if (!app.isPackaged) {
       logger.updater.info("Skipping update check: app is not packaged");
+      return;
+    }
+
+    if (!isUpdateFeedForThisApp()) {
+      logger.updater.info("Skipping update check: no update feed for this app");
+      // Do not answer a click on "Check for Updates" with "up to date".
+      if (userInitiated) this.setPhase("error");
       return;
     }
 

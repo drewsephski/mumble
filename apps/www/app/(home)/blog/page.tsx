@@ -11,7 +11,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "A blog about Amical, Productivity and AI",
+  description: "A blog about Mumble, Productivity and AI",
 };
 
 export default function Page(): React.ReactElement {

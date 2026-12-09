@@ -56,7 +56,7 @@ describe("detectApplicationType — Amical's own surfaces", () => {
   });
 
   it("recognizes its own app on Windows by process name (helper has no bundle ids)", () => {
-    const exe = "Amical";
+    const exe = "Mumble";
     expect(detectApplicationType(ctx(exe, TRY_IT_WINDOW_TITLES.email))).toBe(
       "email",
     );

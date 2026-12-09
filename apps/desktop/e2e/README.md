@@ -5,7 +5,7 @@ Electron support. Unit tests live in `tests/`; these specs boot the actual app.
 
 ## Targets
 
-- `packaged` (default) — launches `out/Amical-<platform>-<arch>`. Truest to
+- `packaged` (default) — launches `out/Mumble-<platform>-<arch>`. Truest to
   what ships; catches packaged-only startup regressions. Requires a package
   built with `AMICAL_E2E_PACKAGE=1` (flips the `EnableNodeCliInspectArguments`
   fuse so Playwright can attach — release builds keep it off).

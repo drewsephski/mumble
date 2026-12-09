@@ -26,7 +26,7 @@ function buildDiagnostics(
   logPath: string,
 ): string {
   return [
-    "Amical startup failure",
+    "Mumble startup failure",
     `Time: ${occurredAt.toISOString()}`,
     `Version: ${app.getVersion()}`,
     `Platform: ${process.platform} ${process.arch}`,
@@ -45,11 +45,11 @@ function buildSupportUrl(
 ): string {
   const errorMessage = error instanceof Error ? error.message : String(error);
   const query = new URLSearchParams({
-    subject: `Amical startup failure (${app.getVersion()})`,
+    subject: `Mumble startup failure (${app.getVersion()})`,
     body: [
-      "Hi Amical support,",
+      "Hi Mumble support,",
       "",
-      "Amical failed to start.",
+      "Mumble failed to start.",
       `Time: ${occurredAt.toISOString()}`,
       `Version: ${app.getVersion()}`,
       `Platform: ${process.platform} ${process.arch}`,
@@ -79,10 +79,10 @@ export async function showFatalStartupDialog(
     while (true) {
       const { response } = await dialog.showMessageBox({
         type: "error",
-        title: "Amical failed to start",
-        message: "Amical couldn’t start",
+        title: "Mumble failed to start",
+        message: "Mumble couldn’t start",
         detail: [
-          "A required component failed during startup. Amical must close.",
+          "A required component failed during startup. Mumble must close.",
           status,
           diagnostics,
         ]
@@ -111,7 +111,7 @@ export async function showFatalStartupDialog(
       }
 
       if (response === 1) {
-        const filename = `amical-startup-diagnostics-${occurredAt
+        const filename = `mumble-startup-diagnostics-${occurredAt
           .toISOString()
           .replace(/[:.]/g, "-")}.txt`;
         const { canceled, filePath } = await dialog.showSaveDialog({
@@ -148,6 +148,6 @@ export async function showFatalStartupDialog(
     // showErrorBox is explicitly safe before app.ready, so preserve it as the
     // final fallback if the richer native dialog cannot be displayed.
     console.error("Failed to show startup failure dialog", dialogError);
-    dialog.showErrorBox("Amical failed to start", formatError(error));
+    dialog.showErrorBox("Mumble failed to start", formatError(error));
   }
 }

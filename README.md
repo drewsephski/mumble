@@ -1,9 +1,9 @@
 <!-- Markdown with HTML -->
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://amical.ai/github-readme-header-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="https://amical.ai/github-readme-header-light.png">
-  <img alt="Amical: free, open source voice typing and dictation app for macOS and Windows" src="https://amical.ai/github-readme-header-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="apps/www/public/github-readme-header-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="apps/www/public/github-readme-header-light.png">
+  <img alt="Mumble: free, open source voice typing and dictation app for macOS and Windows" src="apps/www/public/github-readme-header-light.png">
 </picture>
 </div>
 
@@ -42,10 +42,10 @@
 
 <p>
   <a href="https://github.com/amicalhq/amical/releases/latest/download/Amical-macos-arm64.dmg">
-    <img src="https://amical.ai/download_button_macos.png" alt="Download Amical for macOS" height="60">
+    <img src="https://amical.ai/download_button_macos.png" alt="Download Mumble for macOS" height="60">
   </a>
   <a href="https://github.com/amicalhq/amical/releases/latest/download/Amical-windows-x64.exe">
-    <img src="https://amical.ai/download_button_windows.png" alt="Download Amical for Windows" height="60">
+    <img src="https://amical.ai/download_button_windows.png" alt="Download Mumble for Windows" height="60">
   </a>
 </p>
 
@@ -64,14 +64,14 @@ brew install --cask amical
 📱 Also on [iOS](https://amical.ai/ios) and [Android](https://amical.ai/android).
 
 <p align="center">
-  <img src="https://amical.ai/demo/dictation-demo-component.gif" alt="Amical dictation demo" width="600">
+  <img src="https://amical.ai/demo/dictation-demo-component.gif" alt="Mumble dictation demo" width="600">
 </p>
 
 ## ✨ Features
 
 🎙️ **Dictate into any app.** Hold a key to talk (push-to-talk), press once for hands-free, or click the floating widget.
 
-🧠 **Fit the app you are in.** Connect your own language model, and Amical formats for the active app: paragraphs and a sign-off in email, short replies in chat, lists in notes.
+🧠 **Fit the app you are in.** Connect your own language model, and Mumble formats for the active app: paragraphs and a sign-off in email, short replies in chat, lists in notes.
 
 📖 **Teach it your words.** Add names, terms, and spellings to your vocabulary, and set replacements.
 
@@ -81,15 +81,15 @@ brew install --cask amical
 
 🕘 **History.** Replay, copy, or retry any transcription. One shortcut pastes your last transcript.
 
-🎚️ **Microphone priority.** Set the order of microphones that Amical uses.
+🎚️ **Microphone priority.** Set the order of microphones that Mumble uses.
 
 🌐 **Six interface languages.** English, German, Spanish, Japanese, Korean, and Traditional Chinese.
 
-> ⭐ **Like Amical? [Star the repo](https://github.com/amicalhq/amical).** It helps other people find it.
+> ⭐ **Like Mumble? [Star the repo](https://github.com/amicalhq/amical).** It helps other people find it.
 
 ## 🆓 Local Speech Models: Whisper and Parakeet
 
-Amical downloads a speech model once, then transcribes on your computer, also
+Mumble downloads a speech model once, then transcribes on your computer, also
 when you are offline. Choose a model during setup, and change it at any time in
 **Settings → AI Models**.
 
@@ -114,7 +114,7 @@ Not sure which one? Start with **Parakeet v3** for European languages, or
 
 </details>
 
-Amical runs these models with [whisper.cpp](https://github.com/ggml-org/whisper.cpp),
+Mumble runs these models with [whisper.cpp](https://github.com/ggml-org/whisper.cpp),
 with GPU acceleration through Metal on macOS and Vulkan on Windows. Speed and
 accuracy depend on your hardware.
 
@@ -181,7 +181,7 @@ Seeing that submodule marked as modified in `git status` afterward is expected.
 
 ### Start the desktop app
 
-Quit any installed copy of Amical first; Electron allows only one Amical
+Quit any installed copy of Mumble first; Electron allows only one Mumble
 instance at a time. Then run:
 
 ```bash
@@ -223,7 +223,7 @@ Contributions are welcome! Reach out to the team in our [Discord server](https:/
 
 - **🐛 [Report an Issue][issues]**: Found a bug? Let us know!
 - **💬 [Chat on Discord][discussions]**: Have ideas or suggestions? We'd love to hear from you.
-- **⭐ [Star Amical on GitHub][repo]**: A star helps other people find Amical.
+- **⭐ [Star Mumble on GitHub][repo]**: A star helps other people find Mumble.
 
 ## 🙏 Acknowledgments
 

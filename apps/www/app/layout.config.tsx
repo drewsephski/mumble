@@ -18,9 +18,9 @@ export const baseOptions: BaseLayoutProps = {
           src="/amical-icon.svg"
           width={32}
           height={32}
-          alt="Amical Logo"
+          alt="Mumble Logo"
         />
-        Amical
+        Mumble
       </>
     ),
   },

@@ -136,9 +136,9 @@ export function detectApplicationType(
   // demo formats like the surface it depicts instead of as Markdown notes.
   // The rest of the setup wizard is a generic surface. On Windows the helper
   // reports the process name (no path, no .exe) instead of a bundle id, so our
-  // own app is "Amical"; dev runs are "electron" and fall through to "default".
+  // own app is "Mumble"; dev runs are "electron" and fall through to "default".
   const isOwnApp =
-    bundleId === "ai.amical.desktop" || bundleId.toLowerCase() === "amical";
+    bundleId === "ai.amical.desktop" || bundleId.toLowerCase() === "mumble";
   if (isOwnApp) {
     const title = accessibilityContext.context?.windowInfo?.title ?? "";
     if (title === TRY_IT_WINDOW_TITLES.email) return "email";

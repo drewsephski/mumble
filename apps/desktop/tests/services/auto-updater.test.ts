@@ -97,6 +97,8 @@ describe("AutoUpdaterService", () => {
     autoUpdater.removeAllListeners();
     vi.clearAllMocks();
     vi.mocked(app.getVersion).mockReturnValue("0.1.0-test");
+    // The app the update feed's packages install; see UPDATE_PACKAGE_NAME.
+    vi.mocked(app.getName).mockReturnValue("Amical");
 
     emitUpdateChannelChanged = null;
     telemetry = {
@@ -924,5 +926,30 @@ describe("AutoUpdaterService", () => {
 
       expect(vi.mocked(autoUpdater.quitAndInstall)).toHaveBeenCalledOnce();
     });
+  });
+});
+
+describe("AutoUpdaterService under a name the update feed does not serve", () => {
+  it("never contacts the feed, and does not report a manual check as up to date", async () => {
+    (app as unknown as { isPackaged: boolean }).isPackaged = true;
+    vi.clearAllMocks();
+    vi.mocked(app.getName).mockReturnValue("Mumble");
+    const service = AutoUpdaterService.createForTests();
+
+    await service.initialize(
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+    );
+    await service.checkForUpdates();
+    expect(service.getUpdateState()).toBe("not-available");
+    await service.checkForUpdates(true);
+    expect(service.getUpdateState()).toBe("error");
+
+    expect(net.fetch).not.toHaveBeenCalled();
+    expect(autoUpdater.setFeedURL).not.toHaveBeenCalled();
+    expect(autoUpdater.checkForUpdates).not.toHaveBeenCalled();
+    service.cleanup();
   });
 });

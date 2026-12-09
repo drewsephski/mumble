@@ -1,12 +1,12 @@
 {
   "app": {
-    "loading": "Loading Amical..."
+    "loading": "Loading Mumble..."
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
     "renderer": {
       "title": "Something went wrong",
-      "description": "Amical encountered an unexpected error.",
+      "description": "Mumble encountered an unexpected error.",
       "tryAgain": "Try again",
       "reload": "Reload window",
       "supportNote": "If this keeps happening, contact support."
@@ -27,8 +27,8 @@
     "version": "Version {{version}}"
   },
   "tray": {
-    "tooltip": "Amical",
-    "openConsole": "Open Amical",
+    "tooltip": "Mumble",
+    "openConsole": "Open Mumble",
     "copyLastTranscript": "Copy Last Transcript",
     "hideWidgetForHour": "Hide Widget for 1 Hour",
     "showWidget": "Show Widget",
@@ -38,8 +38,8 @@
   "updater": {
     "updateAvailable": "Update Available",
     "requiredUpdate": "Required Update",
-    "appBlocked": "This version of Amical is no longer supported. Please update now to continue.",
-    "finishingRecording": "Finish your current recording. Amical will save it before you update.",
+    "appBlocked": "This version of Mumble is no longer supported. Please update now to continue.",
+    "finishingRecording": "Finish your current recording. Mumble will save it before you update.",
     "requiredUpdateFailed": "The update could not complete. Please try again.",
     "checking": "Checking…",
     "downloading": "Downloading…",
@@ -48,7 +48,7 @@
     "updateNow": "Update now",
     "manualDownload": "Download manually",
     "manualDownloadFailed": "Couldn’t open the download page. Please try again.",
-    "quit": "Quit Amical",
+    "quit": "Quit Mumble",
     "versionAvailable": "Version {{version}} is available.",
     "versionRequired": "Version {{version}} is required.",
     "restartAndUpdate": "Restart & Update",
@@ -74,7 +74,7 @@
       "resetFailed": "Failed to reset onboarding"
     },
     "welcome": {
-      "title": "How will you use Amical?",
+      "title": "How will you use Mumble?",
       "subtitle": "Select all that apply.",
       "toast": {
         "selectAtLeastOne": "Pick at least one to continue"
@@ -93,7 +93,7 @@
     },
     "permissions": {
       "title": "Enable core features",
-      "subtitle": "Amical needs a couple of permissions to listen and type.",
+      "subtitle": "Mumble needs a couple of permissions to listen and type.",
       "status": {
         "granted": "Permission granted"
       },
@@ -104,17 +104,17 @@
       },
       "microphone": {
         "title": "Microphone",
-        "description": "So Amical can hear your dictation",
-        "windowsBlocked": "Windows blocks Amical from using the microphone. Open settings and allow microphone access for Amical. If Amical is listed more than once, turn on each entry."
+        "description": "So Mumble can hear your dictation",
+        "windowsBlocked": "Windows blocks Mumble from using the microphone. Open settings and allow microphone access for Mumble. If Mumble is listed more than once, turn on each entry."
       },
       "accessibility": {
         "title": "Accessibility",
-        "description": "So Amical can paste text into any app"
+        "description": "So Mumble can paste text into any app"
       }
     },
     "discovery": {
       "title": "How did you hear about us?",
-      "subtitle": "It helps Amical reach more people like you.",
+      "subtitle": "It helps Mumble reach more people like you.",
       "sources": {
         "searchEngine": "Search engine (Google, Bing, etc.)",
         "reddit": "Reddit",
@@ -141,7 +141,7 @@
       "cards": {
         "cloud": {
           "name": "Cloud",
-          "tag": "The full Amical experience",
+          "tag": "The full Mumble experience",
           "bullets": [
             "Most accurate transcription",
             "AI formatting built in",
@@ -160,12 +160,12 @@
           "caveatLead": "AI formatting needs extra setup"
         }
       },
-      "title": "Choose how Amical runs",
+      "title": "Choose how Mumble runs",
       "subtitle": "Most people start with Cloud. You can switch anytime in Settings."
     },
     "signIn": {
-      "title": "Sign in to Amical",
-      "subtitle": "An account is needed to use Amical Cloud.",
+      "title": "Sign in to Mumble",
+      "subtitle": "An account is needed to use Mumble Cloud.",
       "button": "Sign in",
       "fine": "Sign-in opens in your browser · Free plan included · no card required",
       "waiting": "Waiting for sign-in to finish in your browser…",
@@ -180,14 +180,14 @@
       }
     },
     "telemetry": {
-      "title": "Help improve Amical",
-      "subtitle": "Usage data and crash reports help us find problems and make Amical better.",
+      "title": "Help improve Mumble",
+      "subtitle": "Usage data and crash reports help us find problems and make Mumble better.",
       "share": "Share anonymous usage data",
       "decline": "Don't share"
     },
     "download": {
       "title": "Getting your model ready",
-      "subtitle": "Amical is downloading a speech model. This happens once, then dictation runs fully offline.",
+      "subtitle": "Mumble is downloading a speech model. This happens once, then dictation runs fully offline.",
       "modelTag": "Fast, accurate, runs on-device",
       "ready": "Model ready",
       "alreadyInstalled": "Already installed",
@@ -221,7 +221,7 @@
       "email": {
         "title": "Dictate your first message",
         "subtitle": "Hold your shortcut, speak naturally, and release when you're done.",
-        "tip": "Speak as if you're talking to a colleague. Amical handles the punctuation.",
+        "tip": "Speak as if you're talking to a colleague. Mumble handles the punctuation.",
         "cta": "Hold {{keys}} and speak",
         "mockHeader": "Email",
         "to": "To: John Doe",
@@ -230,7 +230,7 @@
       },
       "notes": {
         "title": "Try whispering",
-        "subtitle": "Hold your shortcut and whisper. Amical still catches every word.",
+        "subtitle": "Hold your shortcut and whisper. Mumble still catches every word.",
         "tip": "Great for open offices, late nights, or anywhere you'd rather keep it quiet.",
         "cta": "Hold {{keys}} and whisper",
         "mockHeader": "Notes",
@@ -240,7 +240,7 @@
       "simple": {
         "title": "Try your first dictation",
         "subtitle": "Hold your shortcut, speak naturally, and release when you're done.",
-        "tip": "You can set up AI formatting by connecting an AI model in Settings later or switching to Amical Cloud.",
+        "tip": "You can set up AI formatting by connecting an AI model in Settings later or switching to Mumble Cloud.",
         "cta": "Hold {{keys}} and speak",
         "mockHeader": "Notes",
         "ghost": "Pick up water, milk, bread, and toast on the way home."
@@ -254,7 +254,7 @@
         "contrast1Rest": "types what you say.",
         "contrast2Lead": "Draft",
         "contrast2Rest": "writes what you mean.",
-        "howTo": "Tell Amical what you want to communicate, and it writes the message for you in the right tone and context.",
+        "howTo": "Tell Mumble what you want to communicate, and it writes the message for you in the right tone and context.",
         "demoPlaceholder": "You say…",
         "demoInstruction": "Write a polite follow-up to John about the proposal",
         "demoDraft": "Hi John,\n\nJust following up on the proposal I sent over last week. Have you had a chance to take a look?\n\nBest,\nAlex",
@@ -269,7 +269,7 @@
       "compose": {
         "title": "Draft your first email",
         "subtitle": "Hold your Draft shortcut, say what you want, and release.",
-        "tip": "Try: “Tell Sarah the timeline slipped a week and the updated plan lands Friday.” Amical writes the email. You just approve it.",
+        "tip": "Try: “Tell Sarah the timeline slipped a week and the updated plan lands Friday.” Mumble writes the email. You just approve it.",
         "cta": "Hold {{keys}} and say what you want",
         "mockHeader": "Email",
         "to": "To: Sarah Chen",
@@ -291,12 +291,12 @@
     "completion": {
       "title": "You're all set",
       "subtitle": "Hold your shortcut anywhere to start. You can change any of this in Settings.",
-      "start": "Start using Amical",
+      "start": "Start using Mumble",
       "summary": {
         "speechModel": "Speech model",
         "shortcut": "Dictation shortcut",
         "microphone": "Microphone",
-        "cloudModel": "Amical Cloud",
+        "cloudModel": "Mumble Cloud",
         "localModel": "{{model}}",
         "shortcutValue": "Hold {{key}}"
       }
@@ -336,7 +336,7 @@
         "noAudio": "No audio from \"{{microphone}}\"",
         "emptyTranscript": "No speech detected from \"{{microphone}}\"",
         "transcriptionFailed": "An error occurred during transcription",
-        "recordingDurationWarning": "Amical supports up to {{maxMinutes}} minutes of continuous dictation. Start a new dictation if needed.",
+        "recordingDurationWarning": "Mumble supports up to {{maxMinutes}} minutes of continuous dictation. Start a new dictation if needed.",
         "recordingAutoStopped": "Max dictation duration reached. Start a new dictation if needed."
       },
       "action": {
@@ -364,7 +364,7 @@
         },
         "recordingDurationWarning": {
           "title": "Dictation will auto-stop in {{minutes}} minutes",
-          "description": "Amical supports up to {{maxMinutes}} minutes of continuous dictation. Start a new dictation if needed."
+          "description": "Mumble supports up to {{maxMinutes}} minutes of continuous dictation. Start a new dictation if needed."
         },
         "recordingAutoStopped": {
           "title": "Dictation auto-stopped",
@@ -433,11 +433,11 @@
         },
         "localTranscriptionUnsupported": {
           "title": "Local transcription unavailable",
-          "description": "On-device models require macOS 15 or later. Switch to Amical Cloud."
+          "description": "On-device models require macOS 15 or later. Switch to Mumble Cloud."
         },
         "draftRequiresLanguageModel": {
           "title": "Draft needs a language model",
-          "description": "Switch to Amical Cloud, or choose a formatting model in Dictation settings, to use Draft."
+          "description": "Switch to Mumble Cloud, or choose a formatting model in Dictation settings, to use Draft."
         }
       }
     }
@@ -490,15 +490,15 @@
       },
       "about": {
         "title": "About",
-        "description": "About Amical and version information"
+        "description": "About Mumble and version information"
       }
     },
     "sidebar": {
       "docs": "Docs",
       "community": "Community",
       "discordAlt": "Discord",
-      "logoAlt": "Amical Logo",
-      "brand": "Amical",
+      "logoAlt": "Mumble Logo",
+      "brand": "Mumble",
       "backToApp": "Back to app",
       "account": "Account",
       "signOut": "Sign Out",
@@ -522,19 +522,19 @@
       },
       "logoutDialog": {
         "loggingOutTitle": "Signing out…",
-        "loggingOutDescription": "Amical will restart shortly.",
+        "loggingOutDescription": "Mumble will restart shortly.",
         "unsyncedTitle": "You have unsynced changes",
         "unsyncedDescription": "Signing out without syncing will permanently discard these changes. They won’t be restored when you sign back in.",
         "syncingTitle": "Syncing unsaved changes…",
-        "syncingDescription": "This can take up to 15 seconds. Amical will sign out and restart when syncing finishes.",
+        "syncingDescription": "This can take up to 15 seconds. Mumble will sign out and restart when syncing finishes.",
         "cancel": "Cancel",
         "discardAndLogOut": "Discard changes and sign out"
       },
       "mobileApp": {
         "label": "Get the mobile app",
-        "title": "Get Amical on your phone",
-        "description": "Scan with your phone's camera to download Amical for iPhone or Android.",
-        "qrAlt": "QR code to download the Amical mobile app"
+        "title": "Get Mumble on your phone",
+        "description": "Scan with your phone's camera to download Mumble for iPhone or Android.",
+        "qrAlt": "QR code to download the Mumble mobile app"
       },
       "referral": {
         "label": "Refer & earn",
@@ -554,8 +554,8 @@
         "openFailed": "Couldn't open in browser"
       },
       "starNudge": {
-        "title": "You've dictated {{words}} words with Amical",
-        "body": "Amical is open source. If you use GitHub, a star helps other people find it.",
+        "title": "You've dictated {{words}} words with Mumble",
+        "body": "Mumble is open source. If you use GitHub, a star helps other people find it.",
         "cta": "Star on GitHub"
       }
     },
@@ -601,7 +601,7 @@
       },
       "language": {
         "label": "Display language",
-        "description": "Amical's interface language, not your dictation language.",
+        "description": "Mumble's interface language, not your dictation language.",
         "options": {
           "system": "System",
           "en": "English",
@@ -613,7 +613,7 @@
         },
         "restartDialog": {
           "title": "Restart required",
-          "description": "Restart Amical to apply language changes. You can also apply on next start.",
+          "description": "Restart Mumble to apply language changes. You can also apply on next start.",
           "restartNow": "Restart now",
           "later": "Apply on next start"
         },
@@ -638,7 +638,7 @@
         "label": "Self correction",
         "description": "Applies spoken corrections and revisions so your final dictation reflects what you meant.",
         "cloudOnly": "Cloud only",
-        "cloudTooltip": "Applies to Amical Cloud dictation only. Local dictation is unchanged.",
+        "cloudTooltip": "Applies to Mumble Cloud dictation only. Local dictation is unchanged.",
         "ariaLabel": "Toggle self correction"
       }
     },
@@ -680,7 +680,7 @@
       },
       "telemetry": {
         "label": "Anonymous Telemetry",
-        "description": "Help improve Amical by sharing anonymous usage data.",
+        "description": "Help improve Mumble by sharing anonymous usage data.",
         "learnMore": "Learn more"
       },
       "dataLocation": {
@@ -753,7 +753,7 @@
           "description": "View release notes and updates"
         },
         "github": {
-          "title": "Star Amical on GitHub",
+          "title": "Star Mumble on GitHub",
           "description": "Source code and issue tracking",
           "alt": "GitHub"
         },
@@ -869,10 +869,10 @@
         "reorder": "Reorder",
         "reorderDone": "Done",
         "reorderHandle": "Drag to reorder",
-        "reorderHint": "Drag to set the order Amical falls back through.",
+        "reorderHint": "Drag to set the order Mumble falls back through.",
         "dialog": {
           "title": "Configure microphone",
-          "description": "Amical records with the highest-ranked microphone that's connected."
+          "description": "Mumble records with the highest-ranked microphone that's connected."
         },
         "toast": {
           "changed": "Microphone changed to {{deviceName}}",
@@ -884,11 +884,11 @@
         "label": "Formatting",
         "badge": "Alpha",
         "description": "Apply punctuation and structure to your transcriptions.",
-        "cloudOptionLabel": "Amical Cloud",
-        "disabledTooltip": "Sync a language model or select Amical Cloud transcription to enable formatting.",
+        "cloudOptionLabel": "Mumble Cloud",
+        "disabledTooltip": "Sync a language model or select Mumble Cloud transcription to enable formatting.",
         "disabledReason": {
-          "cloudAndSignIn": "Requires Amical Cloud transcription and sign in",
-          "cloud": "Requires Amical Cloud transcription",
+          "cloudAndSignIn": "Requires Mumble Cloud transcription and sign in",
+          "cloud": "Requires Mumble Cloud transcription",
           "signIn": "Requires sign in",
           "notDownloaded": "Not downloaded. Download it in AI Models › Language."
         },
@@ -897,12 +897,12 @@
         "modelDescription": "Choose the model used to format your transcription.",
         "modelPlaceholder": "Select a model...",
         "localGroup": "On this computer",
-        "requiresCloudSpeech": "Requires Amical Cloud transcription.",
+        "requiresCloudSpeech": "Requires Mumble Cloud transcription.",
         "switchSpeechModel": "Switch speech model",
-        "signInCloud": "Sign in to use Amical Cloud formatting.",
+        "signInCloud": "Sign in to use Mumble Cloud formatting.",
         "signIn": "Sign in",
-        "cloudReadyFallback": "Using Amical Cloud formatting. If you change the speech model, formatting uses {{model}}.",
-        "cloudReadyNoFallback": "Using Amical Cloud formatting. If you change the speech model, choose another formatting model.",
+        "cloudReadyFallback": "Using Mumble Cloud formatting. If you change the speech model, formatting uses {{model}}.",
+        "cloudReadyNoFallback": "Using Mumble Cloud formatting. If you change the speech model, choose another formatting model.",
         "noLanguageModels": "Formatting won't run - no language model available.",
         "noFormattingModel": "Formatting won't run - choose a formatting model.",
         "syncLanguageModels": "Sync language models",
@@ -948,7 +948,7 @@
       "allowInjectedKeys": {
         "label": "Allow injected keystrokes",
         "description": "Let injected keystrokes trigger your shortcuts.",
-        "callout": "By default, Amical only responds to physical key presses, to prevent unexpected interference from key-injecting tools like remote desktop, KVM switches, or key remappers. Turn it on if that's keeping your shortcuts from firing.",
+        "callout": "By default, Mumble only responds to physical key presses, to prevent unexpected interference from key-injecting tools like remote desktop, KVM switches, or key remappers. Turn it on if that's keeping your shortcuts from firing.",
         "learnMore": "Learn more"
       },
       "validation": {
@@ -1269,7 +1269,7 @@
         },
         "loginDialog": {
           "title": "Sign In Required",
-          "description": "To use Amical Cloud transcription, you need to sign in with your Amical account. This enables secure cloud-based transcription with high accuracy.",
+          "description": "To use Mumble Cloud transcription, you need to sign in with your Mumble account. This enables secure cloud-based transcription with high accuracy.",
           "browserNotice": "After clicking \"Sign In\", you'll be redirected to your browser to complete the sign-in process.",
           "cloudBenefit": "Fast, accurate cloud transcription",
           "cancel": "Cancel",
@@ -1280,7 +1280,7 @@
           "downloadStartFailed": "Failed to start download",
           "downloadCancelFailed": "Failed to cancel download",
           "deleteFailed": "Failed to delete model",
-          "cloudSelected": "Amical Cloud selected. Cloud formatting enabled.",
+          "cloudSelected": "Mumble Cloud selected. Cloud formatting enabled.",
           "selectFailed": "Failed to select model",
           "loginInBrowser": "Please complete sign-in in your browser",
           "loginStartFailed": "Failed to start sign-in process",
@@ -1289,7 +1289,7 @@
         },
         "loadAtStartup": {
           "label": "Load speech model at startup",
-          "description": "Load the local speech model when Amical starts, for faster transcription."
+          "description": "Load the local speech model when Mumble starts, for faster transcription."
         }
       },
       "language": {

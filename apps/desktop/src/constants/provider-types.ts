@@ -53,7 +53,7 @@ export function getSystemProviderInstanceId(
 export function getProviderDisplayName(providerType: ProviderType): string {
   switch (providerType) {
     case PROVIDER_TYPES.amical:
-      return "Amical";
+      return "Mumble";
     case PROVIDER_TYPES.localWhisper:
     case PROVIDER_TYPES.localLlama:
       return "Local";

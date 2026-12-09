@@ -66,7 +66,7 @@ export default function PersonalizationSettingsPage() {
           </Badge>
         </div>
         <p className="mt-1 text-sm text-muted-foreground">
-          How Amical personalizes your dictation. Defaults apply automatically
+          How Mumble personalizes your dictation. Defaults apply automatically
           based on the active app.
         </p>
       </div>
