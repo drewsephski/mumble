@@ -21,7 +21,8 @@ const formatMB = (bytes: number) => `${(bytes / (1024 * 1024)).toFixed(0)}`;
 /**
  * Local setup step: download the recommended on-device speech model. Auto-starts
  * if no whisper model is present, streams progress, and unlocks Continue at
- * 100% (or immediately if a model is already installed). (Absorbs the local
+ * 100% (or immediately if a model is already installed). The download goes on
+ * when the user leaves this screen; coming back joins it. (Absorbs the local
  * branch of the former ModelSetupModal.)
  */
 export function DownloadScreen({ onNext, onBack }: DownloadScreenProps) {
@@ -37,7 +38,9 @@ export function DownloadScreen({ onNext, onBack }: DownloadScreenProps) {
   const { data: recommendedModelId } =
     api.onboarding.getRecommendedLocalModel.useQuery();
   const downloadModelMutation = api.models.downloadModel.useMutation();
-  const { data: downloadedModels } = api.models.getDownloadedModels.useQuery();
+  const utils = api.useUtils();
+  const { data: downloadedModels, isFetching: checkingModels } =
+    api.models.getDownloadedModels.useQuery();
 
   const installedModel = findInstalledLocalModel(downloadedModels);
   const ready = progress >= 100 || !!installedModel;
@@ -65,23 +68,26 @@ export function DownloadScreen({ onNext, onBack }: DownloadScreenProps) {
     setError(null);
     try {
       await downloadModelMutation.mutateAsync({ modelId: recommendedModelId });
+      await utils.models.getDownloadedModels.invalidate();
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       setError(t("onboarding.download.error", { message }));
     }
-  }, [downloadModelMutation, recommendedModelId, t]);
+  }, [downloadModelMutation, recommendedModelId, t, utils]);
 
   // Auto-start the download once, unless a whisper model is already installed.
   // Waits for the recommendation to resolve — starting against a fallback id
   // would download the wrong model and leave the progress subscription
-  // filtering on the real one.
+  // filtering on the real one. Also waits for a fresh list of models: the
+  // cached one can be from before a download that finished on another screen.
   useEffect(() => {
-    if (!downloadedModels || !recommendedModelId || startedRef.current) return;
+    if (checkingModels || !downloadedModels) return;
+    if (!recommendedModelId || startedRef.current) return;
     startedRef.current = true;
     if (!findInstalledLocalModel(downloadedModels)) {
       void startDownload();
     }
-  }, [downloadedModels, recommendedModelId, startDownload]);
+  }, [checkingModels, downloadedModels, recommendedModelId, startDownload]);
 
   const pct = Math.round(progress);
 
@@ -137,10 +143,10 @@ export function DownloadScreen({ onNext, onBack }: DownloadScreenProps) {
             </div>
             <div className="mt-[9px] flex justify-between text-[13px] tabular-nums text-muted-foreground">
               <span>
-                {installedModel
-                  ? t("onboarding.download.alreadyInstalled")
-                  : ready
-                    ? t("onboarding.download.ready")
+                {progress >= 100
+                  ? t("onboarding.download.ready")
+                  : installedModel
+                    ? t("onboarding.download.alreadyInstalled")
                     : `${pct}%`}
               </span>
               <span>

@@ -261,6 +261,8 @@ interface ModelManagerEvents {
 
 class ModelService extends EventEmitter {
   private state: ModelManagerState;
+  /** The running downloads by model id, for callers that join one. */
+  private downloads = new Map<string, Promise<void>>();
   private modelsDirectory: string;
   private settingsService: SettingsService;
   private authService: AuthService;
@@ -547,22 +549,44 @@ class ModelService extends EventEmitter {
     return Array.from(this.state.activeDownloads.values());
   }
 
-  // Download a model
+  /**
+   * Download a model. If it is downloading already, join that download: the
+   * caller gets its current progress and its result.
+   */
   async downloadModel(modelId: string): Promise<void> {
     const found = findLocalCatalogModel(modelId);
     if (!found) {
       throw new Error(`Model not found: ${modelId}`);
     }
-    const { model, target } = found;
 
     if (await this.isModelDownloaded(modelId)) {
       throw new Error(`Model already downloaded: ${modelId}`);
     }
 
-    if (this.state.activeDownloads.has(modelId)) {
-      throw new Error(`Download already in progress: ${modelId}`);
+    const active = this.state.activeDownloads.get(modelId);
+    const running = this.downloads.get(modelId);
+    if (active && running) {
+      this.emit("download-progress", modelId, { ...active });
+      return running;
     }
 
+    const download = this.runDownload(found);
+    this.downloads.set(modelId, download);
+    try {
+      await download;
+    } finally {
+      // After a cancel, a newer download may have taken this place.
+      if (this.downloads.get(modelId) === download) {
+        this.downloads.delete(modelId);
+      }
+    }
+  }
+
+  private async runDownload({
+    model,
+    target,
+  }: NonNullable<ReturnType<typeof findLocalCatalogModel>>): Promise<void> {
+    const modelId = model.id;
     const abortController = new AbortController();
     const downloadPath = path.join(this.modelsDirectory, model.filename);
     const partialPath = downloadPath + PARTIAL_DOWNLOAD_SUFFIX;
