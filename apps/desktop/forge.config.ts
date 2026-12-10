@@ -228,7 +228,8 @@ const config: ForgeConfig = {
         }
       }
 
-      // Prune heavy native sources that trigger MAX_PATH on Windows packages.
+      // Prune build leftovers. The native sources also trigger MAX_PATH on
+      // Windows packages.
       // Must stay AFTER the symlink-dereference pass above: before it,
       // node_modules/@amical/<wrapper> is a pnpm symlink into
       // packages/<wrapper>, and rmSync would follow it and delete the real
@@ -243,6 +244,10 @@ const config: ForgeConfig = {
           join(wrapperPath, "build"),
           join(wrapperPath, ".cmake-js"),
           join(wrapperPath, ".home"),
+          // Build tools only. Its @amical/typescript-config link points into
+          // the source checkout, and macOS rejects the signature of an app
+          // with a link that leads out of it (codesign --verify --strict).
+          join(wrapperPath, "node_modules"),
         ]) {
           if (existsSync(target)) {
             console.log(`Pruning ${target} from packaged output`);
