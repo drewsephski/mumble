@@ -315,7 +315,6 @@
       "finish": "Fertig"
     },
     "notifications": {
-      "discordAlt": "Discord",
       "copyErrorId": "Fehler-ID kopieren",
       "recordingSaved": "Deine Aufnahme wurde gespeichert. Du findest sie im Verlauf.",
       "dismiss": "Benachrichtigung schließen",
@@ -495,8 +494,7 @@
     },
     "sidebar": {
       "docs": "Dokumentation",
-      "community": "Community",
-      "discordAlt": "Discord",
+      "reportIssue": "Problem melden",
       "logoAlt": "Mumble-Logo",
       "brand": "Mumble",
       "backToApp": "Zurück zur App",
@@ -757,16 +755,10 @@
           "description": "Quellcode und Issue-Tracking",
           "alt": "GitHub"
         },
-        "discord": {
-          "title": "Discord-Community",
-          "description": "Tritt unserer Community für Support und Diskussionen bei",
-          "alt": "Discord"
+        "issues": {
+          "title": "Problem melden",
+          "description": "Hilfe erhalten oder einen Fehler melden"
         }
-      },
-      "contact": {
-        "title": "Kontakt",
-        "description": "Setze dich mit unserem Team für Support und Anfragen in Verbindung",
-        "emailCta": "Sende uns eine E-Mail"
       }
     },
     "history": {
@@ -948,8 +940,7 @@
       "allowInjectedKeys": {
         "label": "Injizierte Tastenanschläge zulassen",
         "description": "Lass injizierte Tastenanschläge deine Tastenkürzel auslösen.",
-        "callout": "Standardmäßig reagiert Mumble nur auf physische Tastendrücke, um unerwartete Störungen durch Tools zu vermeiden, die Tastenanschläge einspeisen – etwa Remotedesktop, KVM-Switches oder Tasten-Remapper. Aktiviere die Option, wenn dadurch deine Tastenkürzel nicht ausgelöst werden.",
-        "learnMore": "Mehr erfahren"
+        "callout": "Standardmäßig reagiert Mumble nur auf physische Tastendrücke, um unerwartete Störungen durch Tools zu vermeiden, die Tastenanschläge einspeisen – etwa Remotedesktop, KVM-Switches oder Tasten-Remapper. Aktiviere die Option, wenn dadurch deine Tastenkürzel nicht ausgelöst werden."
       },
       "validation": {
         "noKeysDetected": "Keine Tasten erkannt",

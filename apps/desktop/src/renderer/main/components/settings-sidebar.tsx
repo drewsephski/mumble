@@ -1,7 +1,7 @@
 import * as React from "react";
 import {
   IconBookFilled,
-  IconBrandDiscordFilled,
+  IconBrandGithubFilled,
   IconChevronLeft,
   IconDownload,
   IconInfoCircle,
@@ -25,6 +25,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { GITHUB_ISSUES_URL, GITHUB_README_URL } from "@/constants/github";
 import { useFeatureFlag } from "@/hooks/useFeatureFlag";
 import { useUpdateState } from "@/hooks/useUpdateState";
 import {
@@ -82,14 +83,14 @@ export function SettingsSidebar({
     {
       id: "docs",
       title: t("settings.sidebar.docs"),
-      url: "https://amical.ai/docs",
+      url: GITHUB_README_URL,
       icon: IconBookFilled,
     },
     {
-      id: "community",
-      title: t("settings.sidebar.community"),
-      url: "https://amical.ai/community",
-      icon: IconBrandDiscordFilled,
+      id: "report-issue",
+      title: t("settings.sidebar.reportIssue"),
+      url: GITHUB_ISSUES_URL,
+      icon: IconBrandGithubFilled,
     },
   ];
 

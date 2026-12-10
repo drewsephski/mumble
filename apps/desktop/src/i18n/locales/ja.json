@@ -315,7 +315,6 @@
       "finish": "完了"
     },
     "notifications": {
-      "discordAlt": "Discord",
       "copyErrorId": "エラーIDをコピー",
       "recordingSaved": "録音が保存されました。履歴からアクセスできます。",
       "dismiss": "通知を閉じる",
@@ -495,8 +494,7 @@
     },
     "sidebar": {
       "docs": "ドキュメント",
-      "community": "コミュニティ",
-      "discordAlt": "Discord",
+      "reportIssue": "問題を報告",
       "logoAlt": "Mumble ロゴ",
       "brand": "Mumble",
       "backToApp": "アプリに戻る",
@@ -757,16 +755,10 @@
           "description": "ソースコードと課題管理",
           "alt": "GitHub"
         },
-        "discord": {
-          "title": "Discordコミュニティ",
-          "description": "サポートやディスカッションのためにコミュニティに参加",
-          "alt": "Discord"
+        "issues": {
+          "title": "問題を報告",
+          "description": "ヘルプを受ける、または不具合を知らせる"
         }
-      },
-      "contact": {
-        "title": "お問い合わせ",
-        "description": "サポートやお問い合わせはチームまでご連絡ください",
-        "emailCta": "メールを送る"
       }
     },
     "history": {
@@ -948,8 +940,7 @@
       "allowInjectedKeys": {
         "label": "注入されたキー入力を許可",
         "description": "注入されたキー入力でショートカットをトリガーできるようにします。",
-        "callout": "デフォルトでは、Mumble はリモートデスクトップ、KVM スイッチ、キーリマッパーなどのキーを注入するツールによる予期しない干渉を防ぐため、物理的なキー入力のみに反応します。それが原因でショートカットが動作しない場合は、オンにしてください。",
-        "learnMore": "詳細を見る"
+        "callout": "デフォルトでは、Mumble はリモートデスクトップ、KVM スイッチ、キーリマッパーなどのキーを注入するツールによる予期しない干渉を防ぐため、物理的なキー入力のみに反応します。それが原因でショートカットが動作しない場合は、オンにしてください。"
       },
       "validation": {
         "noKeysDetected": "キーが検出されません",

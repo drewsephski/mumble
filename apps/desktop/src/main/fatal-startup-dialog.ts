@@ -2,7 +2,10 @@ import { app, clipboard, dialog, shell } from "electron";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const SUPPORT_EMAIL = "help@amical.ai";
+import { GITHUB_ISSUES_URL } from "../constants/github";
+
+// GitHub rejects very long prefilled issue links.
+const MAX_ERROR_LENGTH = 1000;
 
 export type StartupFailureStage = "module_load" | "app_initialize";
 
@@ -45,21 +48,20 @@ function buildSupportUrl(
 ): string {
   const errorMessage = error instanceof Error ? error.message : String(error);
   const query = new URLSearchParams({
-    subject: `Mumble startup failure (${app.getVersion()})`,
+    title: `Mumble startup failure (${app.getVersion()})`,
     body: [
-      "Hi Mumble support,",
-      "",
       "Mumble failed to start.",
+      "",
       `Time: ${occurredAt.toISOString()}`,
       `Version: ${app.getVersion()}`,
       `Platform: ${process.platform} ${process.arch}`,
       `Stage: ${stage}`,
-      `Error: ${errorMessage}`,
+      `Error: ${errorMessage.slice(0, MAX_ERROR_LENGTH)}`,
       "",
-      "Please describe what happened before the failure:",
+      "What happened before the failure:",
     ].join("\n"),
   });
-  return `mailto:${SUPPORT_EMAIL}?${query.toString()}`;
+  return `${GITHUB_ISSUES_URL}/new?${query.toString()}`;
 }
 
 export async function showFatalStartupDialog(
@@ -88,7 +90,7 @@ export async function showFatalStartupDialog(
         ]
           .filter(Boolean)
           .join("\n\n"),
-        buttons: ["Email Support", "Save Diagnostics…", "Quit"],
+        buttons: ["Report Issue", "Save Diagnostics…", "Quit"],
         defaultId: 0,
         cancelId: 2,
         noLink: true,
@@ -99,13 +101,13 @@ export async function showFatalStartupDialog(
           await shell.openExternal(buildSupportUrl(error, stage, occurredAt));
           return;
         } catch (supportError) {
-          console.error("Failed to open support email", supportError);
+          console.error("Failed to open the issue page", supportError);
           try {
             await clipboard.writeText(diagnostics);
           } catch {
-            // The address remains visible in the status message below.
+            // The link remains visible in the status message below.
           }
-          status = `Couldn’t open your email app. Diagnostics were copied when possible; email ${SUPPORT_EMAIL}.`;
+          status = `Couldn’t open your browser. Diagnostics were copied when possible; report the problem at ${GITHUB_ISSUES_URL}.`;
         }
         continue;
       }

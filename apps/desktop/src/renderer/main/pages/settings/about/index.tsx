@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   AlertCircle,
   Download,
+  LifeBuoy,
   type LucideIcon,
 } from "lucide-react";
 import { api } from "@/trpc/react";
@@ -16,13 +17,13 @@ import type { ParseKeys } from "i18next";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { useUpdateState } from "@/hooks/useUpdateState";
 import type { UpdateState } from "@/main/services/auto-updater";
-import { GITHUB_REPO_URL } from "@/constants/github";
+import {
+  GITHUB_ISSUES_URL,
+  GITHUB_RELEASES_URL,
+  GITHUB_REPO_URL,
+} from "@/constants/github";
 
 const routeApi = getRouteApi("/_app/settings/about");
-
-const CHANGELOG_URL = "https://github.com/amicalhq/amical/releases";
-const DISCORD_URL = "https://amical.ai/community";
-const CONTACT_EMAIL = "contact@amical.ai";
 
 const UPDATE_STATUS: Record<
   UpdateState,
@@ -206,7 +207,7 @@ export default function AboutSettingsPage() {
               </p>
             </div>
             <div className="divide-y">
-              <ExternalLink href={CHANGELOG_URL}>
+              <ExternalLink href={GITHUB_RELEASES_URL}>
                 <div className="flex items-center justify-between py-4 group cursor-pointer">
                   <div>
                     <div className="flex items-center gap-2 font-semibold text-base group-hover:underline">
@@ -237,50 +238,20 @@ export default function AboutSettingsPage() {
                   </div>
                 </div>
               </ExternalLink>
-              <ExternalLink href={DISCORD_URL}>
+              <ExternalLink href={GITHUB_ISSUES_URL}>
                 <div className="flex items-center justify-between py-4 group cursor-pointer">
                   <div>
                     <div className="flex items-center gap-2 font-semibold text-base group-hover:underline">
-                      {/* Discord icon as image */}
-                      <img
-                        src="icons/integrations/discord.svg"
-                        alt={t("settings.about.resources.discord.alt")}
-                        className="w-5 h-5 inline-block align-middle"
-                      />
-                      {t("settings.about.resources.discord.title")}
+                      <LifeBuoy className="w-5 h-5 text-muted-foreground" />
+                      {t("settings.about.resources.issues.title")}
                     </div>
                     <div className="text-muted-foreground text-xs">
-                      {t("settings.about.resources.discord.description")}
+                      {t("settings.about.resources.issues.description")}
                     </div>
                   </div>
                 </div>
               </ExternalLink>
             </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="space-y-4">
-            <div className="space-y-1">
-              <div className="text-lg font-semibold text-foreground">
-                {t("settings.about.contact.title")}
-              </div>
-              <p className="text-xs text-muted-foreground">
-                {t("settings.about.contact.description")}
-              </p>
-            </div>
-            <ExternalLink href={`mailto:${CONTACT_EMAIL}`}>
-              <div className="flex items-center justify-between group cursor-pointer">
-                <div>
-                  <div className="font-semibold text-base group-hover:underline">
-                    {CONTACT_EMAIL}
-                  </div>
-                  <div className="text-muted-foreground text-xs">
-                    {t("settings.about.contact.emailCta")}
-                  </div>
-                </div>
-              </div>
-            </ExternalLink>
           </CardContent>
         </Card>
       </div>

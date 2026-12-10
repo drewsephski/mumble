@@ -315,7 +315,6 @@
       "finish": "완료"
     },
     "notifications": {
-      "discordAlt": "Discord",
       "copyErrorId": "오류 ID 복사",
       "recordingSaved": "녹음이 저장되었습니다. 기록에서 확인할 수 있습니다.",
       "dismiss": "알림 닫기",
@@ -495,8 +494,7 @@
     },
     "sidebar": {
       "docs": "문서",
-      "community": "커뮤니티",
-      "discordAlt": "Discord",
+      "reportIssue": "문제 신고",
       "logoAlt": "Mumble 로고",
       "brand": "Mumble",
       "backToApp": "앱으로 돌아가기",
@@ -757,16 +755,10 @@
           "description": "소스 코드 확인 및 문제 보고",
           "alt": "GitHub"
         },
-        "discord": {
-          "title": "Discord 커뮤니티",
-          "description": "커뮤니티에서 도움을 받고 의견을 나누세요",
-          "alt": "Discord"
+        "issues": {
+          "title": "문제 신고",
+          "description": "도움을 받거나 문제를 알려 주세요"
         }
-      },
-      "contact": {
-        "title": "문의",
-        "description": "지원 및 문의 사항은 저희 팀에 연락하세요",
-        "emailCta": "이메일 보내기"
       }
     },
     "history": {
@@ -948,8 +940,7 @@
       "allowInjectedKeys": {
         "label": "소프트웨어 키 입력 허용",
         "description": "소프트웨어가 생성한 키 입력으로도 단축키를 사용할 수 있습니다.",
-        "callout": "기본적으로 Mumble은 키보드에서 직접 누른 키에만 반응합니다. 원격 데스크톱, KVM 스위치, 키 재지정 도구 등이 생성한 키 입력으로 단축키가 의도치 않게 실행되는 것을 막기 위해서입니다. 이런 도구를 사용할 때 단축키가 작동하지 않는다면 이 옵션을 켜세요.",
-        "learnMore": "자세히 알아보기"
+        "callout": "기본적으로 Mumble은 키보드에서 직접 누른 키에만 반응합니다. 원격 데스크톱, KVM 스위치, 키 재지정 도구 등이 생성한 키 입력으로 단축키가 의도치 않게 실행되는 것을 막기 위해서입니다. 이런 도구를 사용할 때 단축키가 작동하지 않는다면 이 옵션을 켜세요."
       },
       "validation": {
         "noKeysDetected": "감지된 키가 없습니다",

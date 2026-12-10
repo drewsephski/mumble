@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { XIcon } from "lucide-react";
+import { LifeBuoy, XIcon } from "lucide-react";
 import type {
   LocalizedText,
   WidgetNotificationAction,
@@ -105,12 +105,8 @@ export const WidgetToast: React.FC<WidgetToastProps> = ({
               size="sm"
               onClick={() => onActionClick(secondaryAction)}
             >
-              {secondaryAction.icon === "discord" && (
-                <img
-                  src="assets/discord-icon.svg"
-                  alt={t("widget.notifications.discordAlt")}
-                  className="size-3.5"
-                />
+              {secondaryAction.icon === "support" && (
+                <LifeBuoy className="size-3.5" aria-hidden />
               )}
               {resolveText(secondaryAction.label)}
             </Button>
@@ -122,12 +118,8 @@ export const WidgetToast: React.FC<WidgetToastProps> = ({
               className="flex-1"
               onClick={() => onActionClick(primaryAction)}
             >
-              {primaryAction.icon === "discord" && (
-                <img
-                  src="assets/discord-icon.svg"
-                  alt={t("widget.notifications.discordAlt")}
-                  className="size-3.5"
-                />
+              {primaryAction.icon === "support" && (
+                <LifeBuoy className="size-3.5" aria-hidden />
               )}
               {resolveText(primaryAction.label)}
             </Button>

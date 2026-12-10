@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { OnboardingLayout } from "../shared/OnboardingLayout";
 import { NavigationButtons } from "../shared/NavigationButtons";
 import { ChoiceCard } from "../shared/ui";
+import { TELEMETRY_INFO_URL } from "@/constants/github";
 
 interface TelemetryScreenProps {
   onNext: () => void;
@@ -76,9 +77,7 @@ export function TelemetryScreen({ onNext, onBack }: TelemetryScreenProps) {
         ))}
         <button
           type="button"
-          onClick={() =>
-            openExternal.mutate({ url: "https://amical.ai/docs/telemetry" })
-          }
+          onClick={() => openExternal.mutate({ url: TELEMETRY_INFO_URL })}
           className="mt-1 self-start text-[13px] font-semibold text-muted-foreground underline decoration-foreground/30 underline-offset-4 hover:text-foreground"
         >
           {t("settings.advanced.telemetry.learnMore")}

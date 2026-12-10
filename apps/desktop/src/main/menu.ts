@@ -1,5 +1,6 @@
 import { app, Menu, MenuItemConstructorOptions, shell } from "electron";
 import { initMainI18n } from "../i18n/main";
+import { GITHUB_ISSUES_URL, GITHUB_README_URL } from "../constants/github";
 
 export const setupApplicationMenu = async ({
   openSettings,
@@ -160,11 +161,11 @@ export const setupApplicationMenu = async ({
         },
         {
           label: t("settings.sidebar.docs"),
-          click: () => void shell.openExternal("https://amical.ai/docs"),
+          click: () => void shell.openExternal(GITHUB_README_URL),
         },
         {
-          label: t("settings.sidebar.community"),
-          click: () => void shell.openExternal("https://amical.ai/community"),
+          label: t("settings.sidebar.reportIssue"),
+          click: () => void shell.openExternal(GITHUB_ISSUES_URL),
         },
       ],
     },

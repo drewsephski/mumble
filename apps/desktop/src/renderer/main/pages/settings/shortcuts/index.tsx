@@ -143,12 +143,6 @@ export function ShortcutsSettingsPage() {
   const handleAllowInjectedKeysChange = (checked: boolean) => {
     updatePreferencesMutation.mutate({ allowInjectedKeys: checked });
   };
-  const handleOpenInjectedKeysDocs = () => {
-    window.electronAPI.openExternal(
-      "https://amical.ai/docs/custom-hotkeys#allow-injected-keystrokes-windows",
-    );
-  };
-
   const restoreCachedShortcuts = () => {
     const cached = utils.settings.getShortcuts.getData();
     if (cached) {
@@ -418,16 +412,7 @@ export function ShortcutsSettingsPage() {
               <Alert>
                 <Info />
                 <AlertDescription>
-                  <p>
-                    {t("settings.shortcuts.allowInjectedKeys.callout")}{" "}
-                    <button
-                      type="button"
-                      onClick={handleOpenInjectedKeysDocs}
-                      className="text-foreground underline underline-offset-2 decoration-foreground/35 hover:decoration-foreground"
-                    >
-                      {t("settings.shortcuts.allowInjectedKeys.learnMore")}
-                    </button>
-                  </p>
+                  <p>{t("settings.shortcuts.allowInjectedKeys.callout")}</p>
                 </AlertDescription>
               </Alert>
             </CardContent>

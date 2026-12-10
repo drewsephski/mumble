@@ -427,7 +427,7 @@ describe("recordingRouter capture lifecycle", () => {
           returnPath: "/organization/billing?from=quota",
         },
       });
-      const support = expect.objectContaining({ icon: "discord" });
+      const support = expect.objectContaining({ icon: "support" });
       expect(emitted).toEqual([
         expect.objectContaining(
           upgradeShown

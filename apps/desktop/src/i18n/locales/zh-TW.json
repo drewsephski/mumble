@@ -305,7 +305,6 @@
       "finish": "完成"
     },
     "notifications": {
-      "discordAlt": "Discord",
       "copyErrorId": "複製錯誤 ID",
       "recordingSaved": "您的錄音已儲存，您可以在歷史紀錄中存取它。",
       "dismiss": "關閉通知",
@@ -485,8 +484,7 @@
     },
     "sidebar": {
       "docs": "說明文件",
-      "community": "社群",
-      "discordAlt": "Discord",
+      "reportIssue": "回報問題",
       "logoAlt": "Mumble 標誌",
       "brand": "Mumble",
       "backToApp": "返回應用程式",
@@ -747,16 +745,10 @@
           "description": "原始碼與問題追蹤",
           "alt": "GitHub"
         },
-        "discord": {
-          "title": "Discord 社群",
-          "description": "加入我們的社群以獲得支援與交流",
-          "alt": "Discord"
+        "issues": {
+          "title": "回報問題",
+          "description": "取得協助或回報錯誤"
         }
-      },
-      "contact": {
-        "title": "聯絡我們",
-        "description": "聯絡我們的團隊以取得支援或提出問題",
-        "emailCta": "發送電子郵件"
       }
     },
     "history": {
@@ -938,8 +930,7 @@
       "allowInjectedKeys": {
         "label": "允許注入的按鍵",
         "description": "讓注入的按鍵觸發您的快速鍵。",
-        "callout": "預設情況下，Mumble 只會回應實體按鍵，以避免遠端桌面、KVM 切換器或按鍵重新對應工具等注入按鍵的工具造成非預期的干擾。如果這導致您的快速鍵無法觸發，請開啟此選項。",
-        "learnMore": "了解更多"
+        "callout": "預設情況下，Mumble 只會回應實體按鍵，以避免遠端桌面、KVM 切換器或按鍵重新對應工具等注入按鍵的工具造成非預期的干擾。如果這導致您的快速鍵無法觸發，請開啟此選項。"
       },
       "validation": {
         "noKeysDetected": "未偵測到任何按鍵",

@@ -32,6 +32,7 @@ import { DEFAULT_HISTORY_RETENTION_PERIOD } from "@/constants/history-retention"
 import { api } from "@/trpc/react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
+import { TELEMETRY_INFO_URL } from "@/constants/github";
 
 export default function AdvancedSettingsPage() {
   const { t } = useTranslation();
@@ -167,7 +168,7 @@ export default function AdvancedSettingsPage() {
   };
 
   const handleOpenTelemetryDocs = () => {
-    window.electronAPI.openExternal("https://amical.ai/docs/telemetry");
+    window.electronAPI.openExternal(TELEMETRY_INFO_URL);
   };
 
   const handleCopyMachineId = async () => {

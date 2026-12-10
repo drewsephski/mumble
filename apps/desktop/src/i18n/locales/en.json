@@ -315,7 +315,6 @@
       "finish": "Finish"
     },
     "notifications": {
-      "discordAlt": "Discord",
       "copyErrorId": "Copy Error ID",
       "recordingSaved": "Your recording is saved. You can access it in History.",
       "dismiss": "Dismiss notification",
@@ -495,8 +494,7 @@
     },
     "sidebar": {
       "docs": "Docs",
-      "community": "Community",
-      "discordAlt": "Discord",
+      "reportIssue": "Report an issue",
       "logoAlt": "Mumble Logo",
       "brand": "Mumble",
       "backToApp": "Back to app",
@@ -757,16 +755,10 @@
           "description": "Source code and issue tracking",
           "alt": "GitHub"
         },
-        "discord": {
-          "title": "Discord Community",
-          "description": "Join our community for support and discussions",
-          "alt": "Discord"
+        "issues": {
+          "title": "Report an issue",
+          "description": "Get help or tell us what's broken"
         }
-      },
-      "contact": {
-        "title": "Contact",
-        "description": "Get in touch with our team for support and inquiries",
-        "emailCta": "Send us an email"
       }
     },
     "history": {
@@ -948,8 +940,7 @@
       "allowInjectedKeys": {
         "label": "Allow injected keystrokes",
         "description": "Let injected keystrokes trigger your shortcuts.",
-        "callout": "By default, Mumble only responds to physical key presses, to prevent unexpected interference from key-injecting tools like remote desktop, KVM switches, or key remappers. Turn it on if that's keeping your shortcuts from firing.",
-        "learnMore": "Learn more"
+        "callout": "By default, Mumble only responds to physical key presses, to prevent unexpected interference from key-injecting tools like remote desktop, KVM switches, or key remappers. Turn it on if that's keeping your shortcuts from firing."
       },
       "validation": {
         "noKeysDetected": "No keys detected",

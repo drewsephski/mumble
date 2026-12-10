@@ -1,5 +1,6 @@
 import type { ParseKeys } from "i18next";
 import { BILLING_RETURN_PATH } from "../constants/web-app";
+import { GITHUB_ISSUES_URL } from "../constants/github";
 import { ErrorCodes, type ErrorCode } from "./error";
 
 export type WidgetNotificationType =
@@ -15,7 +16,7 @@ export type WidgetNotificationType =
 // "info": a neutral tip (plain title, no error chime).
 export type WidgetNotificationTone = "error" | "success" | "info";
 
-export type WidgetNotificationActionIcon = "discord";
+export type WidgetNotificationActionIcon = "support";
 
 export type I18nText = {
   key: ParseKeys;
@@ -123,8 +124,8 @@ export const buildNotificationDescription = (
   return { ...fallback, params: { ...fallback.params, ...data.params } };
 };
 
-// Discord support server URL (same as sidebar Community link)
-export const DISCORD_SUPPORT_URL = "https://amical.ai/community";
+// Where "Support" buttons lead (same as the sidebar's "Report an issue" link).
+export const SUPPORT_URL = GITHUB_ISSUES_URL;
 // Billing, opened from the cap toast; `from` tells the page where the click came from.
 export const QUOTA_BILLING_PATH = `${BILLING_RETURN_PATH}?from=quota`;
 export const OPENROUTER_CREDITS_URL = "https://openrouter.ai/settings/credits";
@@ -140,8 +141,8 @@ const MICROPHONE_NOTIFICATION_CONFIG: WidgetNotificationConfig = {
   },
   secondaryAction: {
     label: { key: "widget.notifications.action.support" },
-    icon: "discord",
-    externalUrl: DISCORD_SUPPORT_URL,
+    icon: "support",
+    externalUrl: SUPPORT_URL,
   },
 };
 
@@ -159,8 +160,8 @@ export const ERROR_CODE_CONFIG: Record<ErrorCode, WidgetNotificationConfig> = {
     },
     secondaryAction: {
       label: { key: "widget.notifications.action.support" },
-      icon: "discord",
-      externalUrl: DISCORD_SUPPORT_URL,
+      icon: "support",
+      externalUrl: SUPPORT_URL,
     },
   },
   [ErrorCodes.RATE_LIMIT_EXCEEDED]: {
@@ -175,8 +176,8 @@ export const ERROR_CODE_CONFIG: Record<ErrorCode, WidgetNotificationConfig> = {
     },
     secondaryAction: {
       label: { key: "widget.notifications.action.support" },
-      icon: "discord",
-      externalUrl: DISCORD_SUPPORT_URL,
+      icon: "support",
+      externalUrl: SUPPORT_URL,
     },
   },
   [ErrorCodes.QUOTA_EXCEEDED]: {
@@ -191,8 +192,8 @@ export const ERROR_CODE_CONFIG: Record<ErrorCode, WidgetNotificationConfig> = {
     },
     secondaryAction: {
       label: { key: "widget.notifications.action.support" },
-      icon: "discord",
-      externalUrl: DISCORD_SUPPORT_URL,
+      icon: "support",
+      externalUrl: SUPPORT_URL,
     },
   },
   [ErrorCodes.INTERNAL_SERVER_ERROR]: {
@@ -203,8 +204,8 @@ export const ERROR_CODE_CONFIG: Record<ErrorCode, WidgetNotificationConfig> = {
     subDescription: { key: "widget.notifications.recordingSaved" },
     primaryAction: {
       label: { key: "widget.notifications.action.support" },
-      icon: "discord",
-      externalUrl: DISCORD_SUPPORT_URL,
+      icon: "support",
+      externalUrl: SUPPORT_URL,
     },
     secondaryAction: {
       label: { key: "widget.notifications.action.viewHistory" },
@@ -223,8 +224,8 @@ export const ERROR_CODE_CONFIG: Record<ErrorCode, WidgetNotificationConfig> = {
     },
     secondaryAction: {
       label: { key: "widget.notifications.action.support" },
-      icon: "discord",
-      externalUrl: DISCORD_SUPPORT_URL,
+      icon: "support",
+      externalUrl: SUPPORT_URL,
     },
   },
   [ErrorCodes.UNKNOWN]: {
@@ -237,8 +238,8 @@ export const ERROR_CODE_CONFIG: Record<ErrorCode, WidgetNotificationConfig> = {
     },
     secondaryAction: {
       label: { key: "widget.notifications.action.support" },
-      icon: "discord",
-      externalUrl: DISCORD_SUPPORT_URL,
+      icon: "support",
+      externalUrl: SUPPORT_URL,
     },
   },
   [ErrorCodes.OPENROUTER_KEY_REQUIRED]: {
@@ -290,8 +291,8 @@ export const ERROR_CODE_CONFIG: Record<ErrorCode, WidgetNotificationConfig> = {
     },
     secondaryAction: {
       label: { key: "widget.notifications.action.support" },
-      icon: "discord",
-      externalUrl: DISCORD_SUPPORT_URL,
+      icon: "support",
+      externalUrl: SUPPORT_URL,
     },
   },
   [ErrorCodes.MODEL_MISSING]: {
@@ -305,8 +306,8 @@ export const ERROR_CODE_CONFIG: Record<ErrorCode, WidgetNotificationConfig> = {
     },
     secondaryAction: {
       label: { key: "widget.notifications.action.support" },
-      icon: "discord",
-      externalUrl: DISCORD_SUPPORT_URL,
+      icon: "support",
+      externalUrl: SUPPORT_URL,
     },
   },
   [ErrorCodes.RETRY_IN_PROGRESS]: {
@@ -325,8 +326,8 @@ export const ERROR_CODE_CONFIG: Record<ErrorCode, WidgetNotificationConfig> = {
     subDescription: { key: "widget.notifications.recordingSaved" },
     primaryAction: {
       label: { key: "widget.notifications.action.support" },
-      icon: "discord",
-      externalUrl: DISCORD_SUPPORT_URL,
+      icon: "support",
+      externalUrl: SUPPORT_URL,
     },
   },
   [ErrorCodes.WORKER_CRASHED]: {
@@ -337,8 +338,8 @@ export const ERROR_CODE_CONFIG: Record<ErrorCode, WidgetNotificationConfig> = {
     subDescription: { key: "widget.notifications.recordingSaved" },
     primaryAction: {
       label: { key: "widget.notifications.action.support" },
-      icon: "discord",
-      externalUrl: DISCORD_SUPPORT_URL,
+      icon: "support",
+      externalUrl: SUPPORT_URL,
     },
   },
   [ErrorCodes.LOCAL_TRANSCRIPTION_FAILED]: {
@@ -355,8 +356,8 @@ export const ERROR_CODE_CONFIG: Record<ErrorCode, WidgetNotificationConfig> = {
     },
     secondaryAction: {
       label: { key: "widget.notifications.action.support" },
-      icon: "discord",
-      externalUrl: DISCORD_SUPPORT_URL,
+      icon: "support",
+      externalUrl: SUPPORT_URL,
     },
   },
   [ErrorCodes.LOCAL_TRANSCRIPTION_UNSUPPORTED]: {
@@ -373,8 +374,8 @@ export const ERROR_CODE_CONFIG: Record<ErrorCode, WidgetNotificationConfig> = {
     },
     secondaryAction: {
       label: { key: "widget.notifications.action.support" },
-      icon: "discord",
-      externalUrl: DISCORD_SUPPORT_URL,
+      icon: "support",
+      externalUrl: SUPPORT_URL,
     },
   },
   [ErrorCodes.MICROPHONE_CAPTURE_FAILED]: MICROPHONE_NOTIFICATION_CONFIG,
@@ -409,8 +410,8 @@ export const WIDGET_NOTIFICATION_CONFIG: Record<
     },
     secondaryAction: {
       label: { key: "widget.notifications.action.support" },
-      icon: "discord",
-      externalUrl: DISCORD_SUPPORT_URL,
+      icon: "support",
+      externalUrl: SUPPORT_URL,
     },
   },
   recording_duration_warning: {

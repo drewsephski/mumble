@@ -4,6 +4,7 @@ import { observable } from "@trpc/server/observable";
 import { createRouter, procedure } from "../trpc";
 import type { UpdateState } from "../../main/services/auto-updater";
 import type { UpdatePrompt } from "../../main/services/update-prompt";
+import { GITHUB_RELEASES_URL } from "../../constants/github";
 
 interface UpdateStateUpdate {
   state: UpdateState;
@@ -30,7 +31,7 @@ export const updaterRouter = createRouter({
     });
   }),
   openDownloadPage: procedure.mutation(async () => {
-    await shell.openExternal("https://amical.ai/download");
+    await shell.openExternal(GITHUB_RELEASES_URL);
   }),
   quit: procedure.mutation(() => {
     app.quit();

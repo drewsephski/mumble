@@ -217,6 +217,20 @@ with no app.
 
 </details>
 
+## Telemetry
+
+Mumble sends nothing unless you pick "Share anonymous usage data" during setup,
+and you can switch it off again in Settings. A copy you build yourself sends
+nothing either way unless you give it a PostHog project (`POSTHOG_API_KEY` and
+`POSTHOG_HOST` in `apps/desktop/.env`).
+
+When it's on, Mumble sends usage events (setup steps, which features and models
+you use, how long dictations take and whether they worked), error and crash
+reports, basic details about your computer, and a device ID. If you report a
+transcription from History, the note you write goes with it. Every event is
+listed in
+[`telemetry-events.ts`](apps/desktop/src/types/telemetry-events.ts).
+
 ## Hack on it
 
 | Where                          | What                                                                                                     |

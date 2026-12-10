@@ -132,7 +132,7 @@ describe("StarNudge", () => {
     act(() => screen.getByText("settings.sidebar.starNudge.cta").click());
 
     expect(openExternal).toHaveBeenCalledWith(
-      "https://github.com/amicalhq/amical",
+      "https://github.com/drewsephski/mumble",
     );
     expect(outcomes()).toEqual(["shown", "clicked"]);
     expect(screen.queryByText(TITLE)).toBeNull();

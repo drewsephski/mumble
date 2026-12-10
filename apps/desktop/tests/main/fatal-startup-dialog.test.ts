@@ -9,7 +9,7 @@ describe("fatal startup dialog", () => {
       .mockResolvedValueOnce({ response: 0, checkboxChecked: false })
       .mockResolvedValueOnce({ response: 2, checkboxChecked: false });
     vi.mocked(shell.openExternal).mockRejectedValueOnce(
-      new Error("No email application"),
+      new Error("No browser"),
     );
   });
 
@@ -32,8 +32,10 @@ describe("fatal startup dialog", () => {
     expect(dialog.showMessageBox).toHaveBeenCalledTimes(2);
     expect(dialog.showMessageBox).toHaveBeenLastCalledWith(
       expect.objectContaining({
-        detail: expect.stringContaining("email help@amical.ai"),
-        buttons: ["Email Support", "Save Diagnostics…", "Quit"],
+        detail: expect.stringContaining(
+          "https://github.com/drewsephski/mumble/issues",
+        ),
+        buttons: ["Report Issue", "Save Diagnostics…", "Quit"],
       }),
     );
     expect(dialog.showErrorBox).not.toHaveBeenCalled();

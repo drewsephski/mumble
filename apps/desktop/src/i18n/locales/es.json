@@ -315,7 +315,6 @@
       "finish": "Terminar"
     },
     "notifications": {
-      "discordAlt": "Discord",
       "copyErrorId": "Copiar ID de error",
       "recordingSaved": "Tu grabación fue guardada. Puedes acceder a ella en el Historial.",
       "dismiss": "Descartar notificación",
@@ -495,8 +494,7 @@
     },
     "sidebar": {
       "docs": "Documentación",
-      "community": "Comunidad",
-      "discordAlt": "Discord",
+      "reportIssue": "Informar de un problema",
       "logoAlt": "Logo de Mumble",
       "brand": "Mumble",
       "backToApp": "Volver a la app",
@@ -757,16 +755,10 @@
           "description": "Código fuente y seguimiento de problemas",
           "alt": "GitHub"
         },
-        "discord": {
-          "title": "Comunidad de Discord",
-          "description": "Únete a nuestra comunidad para soporte y discusiones",
-          "alt": "Discord"
+        "issues": {
+          "title": "Informar de un problema",
+          "description": "Obtén ayuda o cuéntanos qué falla"
         }
-      },
-      "contact": {
-        "title": "Contacto",
-        "description": "Ponte en contacto con nuestro equipo para soporte y consultas",
-        "emailCta": "Envíanos un correo electrónico"
       }
     },
     "history": {
@@ -948,8 +940,7 @@
       "allowInjectedKeys": {
         "label": "Permitir pulsaciones inyectadas",
         "description": "Permite que las pulsaciones inyectadas activen tus atajos.",
-        "callout": "De forma predeterminada, Mumble solo responde a pulsaciones físicas para evitar interferencias inesperadas de herramientas que inyectan teclas, como el escritorio remoto, los conmutadores KVM o los reasignadores de teclas. Actívalo si eso impide que tus atajos funcionen.",
-        "learnMore": "Más información"
+        "callout": "De forma predeterminada, Mumble solo responde a pulsaciones físicas para evitar interferencias inesperadas de herramientas que inyectan teclas, como el escritorio remoto, los conmutadores KVM o los reasignadores de teclas. Actívalo si eso impide que tus atajos funcionen."
       },
       "validation": {
         "noKeysDetected": "No se detectaron teclas",
