@@ -17,6 +17,8 @@ export function OpenRouterKeyForm({ onSaved }: { onSaved?: () => void }) {
   const [error, setError] = useState<string | null>(null);
   const validate = api.models.validateOpenRouterConnection.useMutation();
   const save = api.settings.setOpenRouterConfig.useMutation();
+  // Not window.electronAPI.openExternal: the setup window does not have it.
+  const openExternal = api.onboarding.openExternal.useMutation();
   const busy = validate.isPending || save.isPending;
 
   const handleSubmit = async (event: React.FormEvent) => {
@@ -81,9 +83,7 @@ export function OpenRouterKeyForm({ onSaved }: { onSaved?: () => void }) {
           type="button"
           variant="link"
           className="px-0"
-          onClick={() =>
-            void window.electronAPI.openExternal(OPENROUTER_KEYS_URL)
-          }
+          onClick={() => openExternal.mutate({ url: OPENROUTER_KEYS_URL })}
         >
           {t("openRouterKey.getKey")}
           <ExternalLink className="size-4" />
