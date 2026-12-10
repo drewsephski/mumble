@@ -339,18 +339,23 @@ export class OnboardingService extends EventEmitter {
         }
         await this.modelService.setDefaultCleanupEnabled(true);
       } else if (modelType === "local") {
-        // A new install starts on OpenRouter. Choosing Local keeps the text on
-        // this computer too, not only the recording.
-        await this.modelService.setDefaultCleanupEnabled(false);
-        // Keep an existing local selection, otherwise use the first downloaded model
-        if (current && !currentIsOpenRouter) return;
+        // Keep a downloaded model the user already picked, otherwise use the
+        // first one. The current model can be an online one: OpenRouter on a
+        // new install, Amical Cloud in settings copied from Amical.
         const downloadedIds = Object.keys(
           await this.modelService.getDownloadedModels(),
         );
-        if (downloadedIds.length > 0) {
+        if (
+          downloadedIds.length > 0 &&
+          !(current && downloadedIds.includes(current))
+        ) {
           await this.modelService.setSelectedModel(downloadedIds[0]);
           logger.main.info(`Set default speech model to ${downloadedIds[0]}`);
         }
+        // Choosing Local keeps the text on this computer too, not only the
+        // recording. Last, as leaving Amical Cloud also clears its cleanup
+        // model, which would otherwise count as one the user chose.
+        await this.modelService.setDefaultCleanupEnabled(false);
       }
     } catch (error) {
       logger.main.error("Failed to apply selected speech model:", error);

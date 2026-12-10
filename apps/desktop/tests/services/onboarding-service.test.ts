@@ -130,6 +130,38 @@ describe("OnboardingService.completeOnboarding", () => {
     expect(modelService.setDefaultCleanupEnabled).toHaveBeenCalledWith(false);
   });
 
+  it("replaces Amical Cloud, left in settings copied from Amical, for Local", async () => {
+    const { service, modelService } = createService(null);
+    modelService.getSelectedModel.mockResolvedValue("amical-cloud");
+
+    await service.completeOnboarding(
+      finalState({ selectedModelType: ModelType.Local }),
+    );
+
+    expect(modelService.setSelectedModel).toHaveBeenCalledWith(
+      "whisper-medium",
+    );
+    expect(modelService.setDefaultCleanupEnabled).toHaveBeenCalledWith(false);
+    // Cleanup with Amical Cloud counts as the user's own choice until the
+    // speech model changes.
+    expect(
+      modelService.setSelectedModel.mock.invocationCallOrder[0],
+    ).toBeLessThan(
+      modelService.setDefaultCleanupEnabled.mock.invocationCallOrder[0],
+    );
+  });
+
+  it("keeps a downloaded model the user already picked for Local", async () => {
+    const { service, modelService } = createService(null);
+    modelService.getSelectedModel.mockResolvedValue("whisper-medium");
+
+    await service.completeOnboarding(
+      finalState({ selectedModelType: ModelType.Local }),
+    );
+
+    expect(modelService.setSelectedModel).not.toHaveBeenCalled();
+  });
+
   it("leaves the models alone when onboarding was completed before", async () => {
     const { service, modelService } = createService({ completedVersion: 1 });
 

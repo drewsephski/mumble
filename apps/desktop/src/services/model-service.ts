@@ -375,10 +375,12 @@ class ModelService extends EventEmitter {
       const savedSelection = await this.getSelectedModel();
 
       if (savedSelection) {
-        // Amical Cloud needs a sign-in; every other model works without one.
+        // Amical Cloud needs a sign-in and a build that can reach it; every
+        // other model works without them. Settings copied from Amical can name
+        // it in a build that cannot.
         if (
           savedSelection === AMICAL_CLOUD_MODEL_ID &&
-          (mumbleCloudUrl() ||
+          (!amicalCloudAvailable() ||
             !(await runAuthEffect(this.authService.isAuthenticated())))
         ) {
           await this.leaveAmicalCloud();
@@ -455,8 +457,8 @@ class ModelService extends EventEmitter {
   }
 
   /**
-   * Amical Cloud cannot be used without a sign-in: use the best downloaded
-   * model, or the default one when nothing is downloaded.
+   * Amical Cloud cannot be used, for want of a sign-in or of its servers: use
+   * the best downloaded model, or the default one when nothing is downloaded.
    */
   private async leaveAmicalCloud(): Promise<void> {
     const downloaded = Object.keys(await this.getValidDownloadedModels());
@@ -469,7 +471,7 @@ class ModelService extends EventEmitter {
       "manual",
       AMICAL_CLOUD_MODEL_ID,
     );
-    logger.main.info("Signed out of Amical Cloud, switched speech model", {
+    logger.main.info("Amical Cloud is unavailable, switched speech model", {
       to: nextModelId,
     });
   }
